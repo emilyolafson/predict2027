@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 <div style="display:flex;flex-wrap:wrap;gap:10px"><select id="who-sel" style="width:min(360px,100%)"></select><input id="who-new" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" hidden style="width:min(360px,100%)"><button class="main" type="submit">Enter</button></div>
 <p id="startMsg" class="soft" role="status"></p></form></div></section>
 <section id="v-picks"><div class="wrap">
-<div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button></div>
+<div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button><button class="clr" id="clearAll" type="button">Clear all my picks</button></div>
 <p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
 <div id="list"></div>
 <div id="codeOut" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before December 31. Your latest submission counts.</p></div>
@@ -112,7 +112,7 @@ const ok=v=>typeof v==="number"&&v>=0&&v<=100;
 const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura Bell","Nate","OJ","parker","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
-let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,o:clean({n:"x",o:d.o}).o}}catch{}
+let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),o:clean({n:"x",o:d.o}).o}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
 let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
@@ -135,7 +135,8 @@ const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name<
 $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
-draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
+if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
+$("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
