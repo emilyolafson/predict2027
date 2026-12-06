@@ -365,7 +365,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Players pick their display name from the interest-form list. No emails are collected.
-const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura B","Nate","OJ","parker","Reyno","Tyler"];
+const NAMES=["Ash","Ashley A","Ben","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura B","Nate","OJ","parker","Reyno","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanDates=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(typeof o[id]==="string"&&/^\d{4}-\d\d-\d\d$/.test(o[id]))r[id]=o[id];return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
