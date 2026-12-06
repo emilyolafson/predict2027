@@ -114,6 +114,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .bar{position:sticky;bottom:0;z-index:5;margin-top:30px;background:var(--ink);color:#fff;border-top:4px solid var(--lime)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
 .meter{display:flex;align-items:center;gap:12px;font:400 26px var(--num);color:var(--lime)}
+#sstat{font:400 18px var(--caps);text-transform:uppercase;padding:2px 10px;border-radius:8px;border:2px solid currentColor}#sstat.no{color:#ffd23f}#sstat.yes{color:var(--lime)}
 .segs{display:flex;gap:3px}.segs i{width:8px;height:20px;background:#ffffff22;border-radius:2px}.segs i.on{background:var(--lime);box-shadow:0 0 8px #b6f22a99}
 .bar .btn{border-color:#fff;box-shadow:0 4px 0 #ffffff55}
 .bar .btn.go{color:var(--ink);font-size:19px;padding-inline:24px}
@@ -133,6 +134,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .rulesLink{margin:14px 0 0;text-align:center}.rulesLink a{font-weight:700;color:var(--ink);background:var(--lime);padding:4px 10px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;display:inline-block}
 .rules a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#howto{border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:0;max-width:760px;width:calc(100vw - 24px);max-height:calc(100vh - 24px);background:var(--bg,#f7f8f2)}
+#howto::backdrop{background:#15171fb3}
+#howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
+#howto .lowest{margin:10px 0 12px}.hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
+#howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
 .rh{font:400 24px var(--caps);text-transform:uppercase;margin:18px 0 6px}
 .range3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.range3>div{border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}.range3>div:first-child{background:#f1fbd9}.range3>div:last-child{background:#ffe2ee}.range3 b{display:block;font:400 40px/1 var(--num)}.range3 span{font-size:14px;color:var(--soft)}
 @media (max-width:560px){.range3{grid-template-columns:1fr}}
@@ -150,7 +156,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out.yes{background:#f1fbd9}.out.no{background:#ffe2ee}
 .out small{font:400 16px var(--caps);letter-spacing:.1em;text-transform:uppercase}
 .pen{font:400 44px/1 var(--num);margin:6px 0}
-.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
+.out .bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.out .bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
 .math{font:400 19px var(--num);color:var(--soft);margin-top:6px}
 .cheat{max-width:460px;margin:8px 0}.cheat td{padding:6px 8px}
 .twox{display:flex;gap:14px;align-items:flex-start;background:#ffe2ee;border:3px solid var(--ink);border-radius:14px;padding:14px}.twox p{margin:0}
@@ -223,12 +229,24 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <p class="rulesLink"><a href="#rules">New here? See how it works and how scoring works →</a></p>
 </form></div></section>
 
+<dialog id="howto" aria-labelledby="howtoH"><div class="hw">
+<h2 id="howtoH">How it works</h2>
+<ol class="steps">
+<li><span class="stepic">🎚️</span><b>1. Slide your odds</b><span>For each prediction. 0% means no way it happens by the end of 2027; 100% means it definitely will.</span></li>
+<li><span class="stepic">🚀</span><b>2. Hit Submit</b><span>The Submit button is always at the bottom of your screen. Submit by Saturday, December 12.</span></li>
+<li><span class="stepic">🏆</span><b>3. Watch 2027 happen</b><span>Standings update live as predictions come true or don't.</span></li>
+</ol>
+<h2>How does scoring work?</h2>
+<div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Each prediction earns a penalty: the gap between your odds and what happened, squared. Bonus questions count 2x.</div></div>
+<div class="range3"><div><b>0</b><span>Best: 100% sure and right.</span></div><div><b>0.25</b><span>Saying 50%, or skipping.</span></div><div><b>1</b><span>Worst: 100% sure and wrong.</span></div></div>
+<div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full rules</a></div>
+</div></dialog>
 <section id="v-picks"><div class="wrap">
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
 <p class="intro">How likely is each one, from 0 to 100%? Drag the slider or type a number. Blanks count as 50%. Unless it says otherwise, it has to happen in 2027.</p>
 <div id="list"></div>
 <div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Saturday, December 12. Your latest submission counts.</p></div>
-</div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
+</div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span><span id="sstat"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
 
 <section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="race"></div><div class="range3 overall"><div><b>0</b><span>Best possible score: right with 100% confidence on every question.</span></div><div><b>0.25</b><span>Score for saying 50% to everything.</span></div><div><b>1</b><span>Worst possible score: wrong with 100% confidence on every question.</span></div></div><div id="st" hidden>
 <div id="board"></div><p class="soft">Score is your average penalty so far. Lower is better: 0 is perfect, 1 is the worst possible. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
@@ -238,7 +256,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2>How it works</h2>
 <ol class="steps">
 <li><span class="stepic">🎚️</span><b>1. Slide your odds</b><span>Do it for each prediction. 0% means no way it happens by the end of 2027. 100% means it definitely will.</span></li>
-<li><span class="stepic">🚀</span><b>2. Hit submit</b><span>The button is at the bottom of the page. Do it by Saturday, December 12; submit again before then to change your picks.</span></li>
+<li><span class="stepic">🚀</span><b>2. Hit Submit</b><span>The Submit button is always at the bottom of your screen. Submit by Saturday, December 12, and again any time before then to change your picks.</span></li>
 <li><span class="stepic">🏆</span><b>3. Watch 2027 happen</b><span>Standings update live as each prediction comes true or doesn't.</span></li>
 </ol>
 
@@ -392,7 +410,8 @@ $("segs").innerHTML=ids.map(()=>"<i></i>").join("");
 const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".q").forEach(el=>io?io.observe(el):el.classList.add("in"));
 const paint=id=>{const v=draft.o[id],has=ok(v);$(id).classList.toggle("done",has);$(id+"r").value=has?v:50;$(id+"r").style.setProperty("--v",(has?v:50)+"%");if(document.activeElement!==$(id+"n"))$(id+"n").value=has?v:"";$(id+"c").style.visibility=has?"visible":"hidden"};
-const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length;[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
+const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
+const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length+" picked";const st=$("sstat"),cur=readable(draft.o);if(!draft.sent){st.textContent="Not submitted yet";st.className="no"}else if(draft.sent!==cur){st.textContent="Changes not submitted";st.className="no"}else{st.textContent="Submitted ✓";st.className="yes"}[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
 const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true;const q=$(id);q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")};
 for(const id of ids){paint(id);
 $(id+"r").addEventListener("input",e=>put(id,+e.target.value));
@@ -406,7 +425,8 @@ const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name�
 $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
-if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();scrollTo(0,0)});
+if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();scrollTo(0,0);$("howto").showModal()});
+$("howtoGo").addEventListener("click",()=>$("howto").close());$("howtoRules").addEventListener("click",()=>$("howto").close());
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
@@ -415,12 +435,11 @@ const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c
 // Entries go to a Google Form; responses land in the organizer's private Google Sheet.
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020"};
 // Readable copy for the Sheet, e.g. "Q1=62; Q2=42; Q3b=25". Blanks are left out (they score as 50).
-const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
 const confetti=()=>{if(reduce)return;const box=document.createElement("div");box.className="confetti";const cols=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#15171f"];
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
 const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
+let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
