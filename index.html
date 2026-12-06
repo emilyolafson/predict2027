@@ -140,7 +140,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 html.modal-open,html.modal-open body{overflow:hidden}
 @media (max-width:560px){#howto{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}#howto .hw{padding:16px 16px 28px}#howto .steps{gap:8px}#howto .steps li{padding:10px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}#howto .stepic{font-size:26px}#howto .steps li span:last-child{flex-basis:100%}#howto .lowest b{font-size:24px}#howto .range3{grid-template-columns:repeat(3,1fr);gap:6px}#howto .range3 b{font-size:28px}#howto .range3 span{font-size:12px}#howto .hwbtns{position:sticky;bottom:0;background:var(--bg,#f7f8f2);padding:10px 0;margin-bottom:-28px}}
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
-#howto .lowest{margin:10px 0 12px}.hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
+#howto .lowest{margin:10px 0 12px}.confused{display:block;width:100%;margin-top:12px;background:#fff6d6;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font:700 16px var(--sans);text-align:left;cursor:pointer;color:var(--ink)}.confused:hover{background:#ffd23f}
+#try{scroll-margin-top:16px}
+.hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
 #howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
 .pay{margin:14px 0 0;background:#fff6d6;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
 .rh{font:400 24px var(--caps);text-transform:uppercase;margin:18px 0 6px}
@@ -244,6 +246,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Each prediction earns a penalty: the gap between your odds and what happened, squared. Bonus questions count 2x.</div></div>
 <div class="range3"><div><b>0</b><span>Best: 100% sure and right.</span></div><div><b>0.25</b><span>Saying 50%, or skipping.</span></div><div><b>1</b><span>Worst: 100% sure and wrong.</span></div></div>
 <div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full rules</a></div>
+<button class="confused" id="howtoTry" type="button">🤔 I'm still confused about the scoring →</button>
 </div></dialog>
 <section id="v-picks"><div class="wrap">
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
@@ -271,7 +274,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div class="range3"><div><b>0</b><span>Best possible. You said 100% and it happened, or 0% and it didn't.</span></div><div><b>0.25</b><span>What you get for saying 50%, or skipping it.</span></div><div><b>1</b><span>Worst possible. You said 100% and it didn't happen, or 0% and it did.</span></div></div>
 <h3 class="rh">Your score for the whole competition</h3>
 <p>Your score is the average penalty across every question, so it also runs from <b>0</b> (perfect on everything) to <b>1</b> (confidently wrong on everything). Saying 50% to everything gets you 0.25.</p>
-<h2>Try the scoring</h2>
+<h2 id="try">Try the scoring</h2>
 <p>Drag the slider to see what each outcome would cost you on one prediction.</p>
 <div class="demo">
 <div class="set"><input type="range" id="dr" min="0" max="100" value="70" aria-label="Example prediction"><label class="read"><output id="dn">70</output><span>%</span></label></div>
@@ -433,7 +436,8 @@ if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.own
 const toTop=()=>{scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,0);setTimeout(()=>scrollTo(0,0),60)})};
 const openHowto=()=>{document.documentElement.classList.add("modal-open");const d=$("howto");d.showModal();d.scrollTop=0;$("howtoGo").focus({preventScroll:true})};
 $("howto").addEventListener("close",()=>{document.documentElement.classList.remove("modal-open");toTop()});
-$("howtoGo").addEventListener("click",()=>$("howto").close());$("howtoRules").addEventListener("click",()=>$("howto").close());
+$("howtoGo").addEventListener("click",()=>$("howto").close());
+$("howtoTry").addEventListener("click",()=>{$("howto").close();location.hash="rules";setTimeout(()=>{$("try").scrollIntoView({block:"start"});$("dr").focus({preventScroll:true})},250)});$("howtoRules").addEventListener("click",()=>$("howto").close());
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
