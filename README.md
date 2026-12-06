@@ -1,9 +1,9 @@
 # AI 2027 Forecasting Tournament
 
-Static site for predict2027.emilyolafson.io.
+Static site at https://emilyolafson.github.io/predict2027/
 
 ## Running the tournament
-1. Visit `/#organizer` once in your own browser; the Organizer tab then stays visible there.
+1. Visit `https://emilyolafson.github.io/predict2027/#organizer` once in your own browser; the Organizer tab then stays visible there.
 2. Paste entry codes (`AI27:...`) people send you.
 3. After entries close, click **Download results.json**, replace `results.json` here, commit and push.
 4. During 2027, record results in the Organizer tab and re-publish the same way.
