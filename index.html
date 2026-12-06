@@ -144,7 +144,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .perfect.on{opacity:1;transform:scale(1) rotate(-4deg);animation:wobble 1.6s ease-in-out infinite}
 .ends2{display:flex;justify-content:space-between;gap:10px;margin:4px 82px 0 0;font-size:13px;color:var(--soft)}.ends2 b{font:400 18px var(--num);color:var(--ink);margin-right:4px}.ends2 span:last-child{text-align:right}
 #howto .lead{margin:0 0 12px;font-size:16px}#howto .demo{margin:0}
-.out .perfect{position:static;display:none;margin:6px 0 0;width:max-content}.out .perfect.on{display:inline-block}
+.slot{position:relative;height:30px;margin:2px 0 4px}.out .perfect{position:absolute;left:0;top:2px;display:inline-block;width:max-content;max-width:100%;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1);animation:none}.out .perfect.on{opacity:1;transform:none;animation:wobble 2.4s ease-in-out .5s infinite}
 @media (max-width:560px){.out small{font-size:17px}.outs{grid-template-columns:1fr 1fr!important;gap:8px}.out{padding:10px}.out em{font-size:13px;font-weight:400}.pen{font-size:36px}.math{font-size:14px}.exq p{font-size:13px}.out .perfect{font-size:14px;max-width:100%}}
 .fn{font-size:13px;color:var(--soft);margin:-4px 0 8px}
 .confused{display:block;width:100%;margin-top:12px;background:#fff6d6;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font:700 16px var(--sans);text-align:left;cursor:pointer;color:var(--ink)}.confused:hover{background:#ffd23f}
@@ -167,7 +167,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .cheat th{font:400 17px var(--caps)!important}
 .twox .bonus{flex-shrink:0;white-space:nowrap}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out.yes{background:#f1fbd9}.out.no{background:#ffe2ee}
+.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out{background:#fffbea;transition:background-color .35s ease,border-color .35s ease}.out.good{background:#e6f9c4}.out.bad{background:#ffe2e2}.pen{transition:color .3s}.pen.ouch{color:#b3122e}
 .out small{display:block;font:400 22px/1.05 var(--caps);text-transform:uppercase}.out em{display:block;font-style:italic;font-weight:400;font-size:15px;color:var(--soft);margin-top:4px}
 .pen{font:400 44px/1 var(--num);margin:6px 0}
 .out .bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.out .bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
@@ -505,12 +505,13 @@ const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">E
 <div class="set"><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
 <div class="outs">
-<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><div class="pen dy"></div><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
-<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><div class="pen dno"></div><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span><div class="bar"><i class="bn"></i></div><div class="math mn"></div></div>
+<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><div class="pen dy"></div><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
+<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><div class="pen dno"></div><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div><div class="bar"><i class="bn"></i></div><div class="math mn"></div></div>
 </div><p class="soft dtip"></p>`;
 for(const box of document.querySelectorAll("[data-demo]")){box.innerHTML=DEMO;const q=c=>box.querySelector("."+c);
 const demo=()=>{const p=+q("dr").value;q("dn").value=p;const a=pen(p,1),b=pen(p,0);
 q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
+const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",v>.25)};tone(q("yes"),a);tone(q("no"),b);q("dy").classList.toggle("ouch",a>=.5);q("dno").classList.toggle("ouch",b>=.5);
 q("by").style.width=a*100+"%";q("bn").style.width=b*100+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
 q("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":p>50?`You're betting she does it. Right costs ${f2(a)}, wrong costs ${f2(b)}.`:`You're betting she doesn't. Right costs ${f2(b)}, wrong costs ${f2(a)}.`};
 q("dr").addEventListener("input",demo);demo()}
