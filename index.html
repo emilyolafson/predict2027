@@ -41,10 +41,14 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 </style></head><body>
 <header class="wrap"><h1>AI 2027 Forecasting Tournament</h1>
 <div class="sub"><span>$5 buy-in</span><span>Top three split the pot 60/30/10</span><span>Entries close December 31, 2026</span></div>
-<nav aria-label="Sections"><a href="#picks">Make your picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav></header>
+<nav aria-label="Sections" id="nav"><a href="#picks">Make your picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav></header>
 <main>
+<section id="v-start" hidden><div class="wrap" style="padding-block:40px 80px">
+<form id="startForm" novalidate><label for="email"><h2 style="border:0;padding:0;margin:0 0 12px">Enter your email</h2></label>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><input id="email" type="email" autocomplete="email" inputmode="email" required style="width:min(360px,100%)"><button class="main" type="submit">Enter</button></div>
+<p id="emailMsg" class="soft" role="status"></p></form></div></section>
 <section id="v-picks"><div class="wrap">
-<div id="who"><label for="pname"><b>Your name</b></label><input id="pname" type="text" maxlength="40" autocomplete="nickname"><span class="soft">Saved in this browser as you go.</span></div>
+<div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button></div>
 <p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
 <div id="list"></div>
 <div id="codeOut" hidden><h2>Last step: send this to Em</h2><p id="codeMsg" role="status"></p><textarea id="codeBox" readonly aria-label="Your entry code"></textarea><p class="soft">You're not entered until Em has it. To change your picks before the deadline, send a new one under the same name.</p></div>
@@ -104,9 +108,11 @@ const Q=[
 const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
-const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
+const isEmail=s=>typeof s==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)&&s.length<=120;
+const userOf=em=>em.split("@")[0].split("+")[0].slice(0,40)||em.split("@")[0].slice(0,40);
+const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);const r={n:e.n.trim().slice(0,40),o};if(isEmail(e.e))r.e=e.e.trim().toLowerCase();return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
-let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:String(d.n||""),o:clean({n:"x",o:d.o}).o}}catch{}
+let draft={n:"",e:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:String(d.n||""),e:isEmail(d.e)?d.e:"",o:clean({n:"x",o:d.o}).o}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
 let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
@@ -123,11 +129,15 @@ $(id+"r").addEventListener("click",e=>put(id,+e.target.value));
 $(id+"n").addEventListener("input",e=>{const s=e.target.value;put(id,s===""?null:Math.max(0,Math.min(100,Math.round(+s)))) });
 $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
-tally();$("pname").value=draft.n;$("pname").addEventListener("input",e=>{draft.n=e.target.value;keep();$("codeOut").hidden=true});
-const named=()=>{if(draft.n.trim())return true;$("pname").focus();$("pname").scrollIntoView({block:"center"});$("count").textContent="Add your name first";return false};
+tally();
+const greet=()=>{$("welcome").textContent="Welcome "+draft.n};
+$("startForm").addEventListener("submit",ev=>{ev.preventDefault();const em=$("email").value.trim().toLowerCase();if(!isEmail(em)){$("emailMsg").textContent="That doesn't look like an email address.";$("email").focus();return}
+draft.e=em;draft.n=userOf(em);keep();$("emailMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
+$("notMe").addEventListener("click",()=>{draft.e="";draft.n="";keep();$("email").value="";go();$("email").focus()});
+const named=()=>!!draft.e;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
-$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;$("codeBox").value=c;$("codeOut").hidden=false;let m="Copied. Paste it into a text or email to Em.";try{await navigator.clipboard.writeText(c)}catch{m="Select the text below, copy it, and send it to Em."}
+$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),e:draft.e,o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;$("codeBox").value=c;$("codeOut").hidden=false;let m="Copied. Paste it into a text or email to Em.";try{await navigator.clipboard.writeText(c)}catch{m="Select the text below, copy it, and send it to Em."}
 $("codeMsg").textContent=m+(left?" You left "+left+" blank; those count as 50%.":"");$("codeOut").scrollIntoView({block:"center"});tally()});
 // scoring
 const score=o=>{let s=0,w=0;for(const id of ids)if(outcomes[id]===0||outcomes[id]===1){const p=(ok(o[id])?o[id]:50)/100;s+=wt(id)*(p-outcomes[id])**2;w+=wt(id)}return w?s/w:null};
@@ -141,21 +151,23 @@ $("hl").addEventListener("change",drawSt);
 const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
-const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
+const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}${e.e?`<div class="soft">${esc(e.e)}</div>`:""}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
 const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">${q[0]}. ${esc(q[1])}</p><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
-const addAll=list=>{for(const e of list){const k=e.n.toLowerCase();org.entries=org.entries.filter(x=>x.n.toLowerCase()!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
+const who=x=>x.e||"name:"+x.n.toLowerCase();
+const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
 $("add").addEventListener("click",()=>{const codes=$("paste").value.match(/AI27:[A-Za-z0-9+/=]+/g)||[],good=[];let bad=0;for(const c of codes){try{const e=dec(c.slice(5));if(e)good.push(e);else bad++}catch{bad++}}
 if(!good.length){say("orgMsg","No valid entry code found. Codes start with AI27:");return}addAll(good);$("paste").value="";say("orgMsg","Added "+good.map(e=>e.n).join(", ")+"."+(bad?" "+bad+" code couldn't be read; ask for it again.":""))});
 $("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added to the pool")});
 $("ents").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really remove?";return}org.entries.splice(+b.dataset.del,1);drawOrg()});
 $("outs").addEventListener("change",e=>{const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v==="")delete org.outcomes[id];else org.outcomes[id]=+v;drawOrg()});
-$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
+$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o}))/* emails stay private */,outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="results.json";a.click();say("pubMsg","Downloaded results.json with "+data.players.length+" entries. Commit it to the repo to go live.")});
 $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
+const gate=!draft.e&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
 for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=v!==h;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.hash==="#"+h);useView()};
 addEventListener("hashchange",()=>{go();scrollTo(0,0)});
