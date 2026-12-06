@@ -44,9 +44,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 <nav aria-label="Sections" id="nav"><a href="#picks">Make your picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav></header>
 <main>
 <section id="v-start" hidden><div class="wrap" style="padding-block:40px 80px">
-<form id="startForm" novalidate><label for="email"><h2 style="border:0;padding:0;margin:0 0 12px">Enter your email</h2></label>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><input id="email" type="email" autocomplete="email" inputmode="email" required style="width:min(360px,100%)"><button class="main" type="submit">Enter</button></div>
-<p id="emailMsg" class="soft" role="status"></p></form></div></section>
+<form id="startForm" novalidate><label for="who-sel"><h2 style="border:0;padding:0;margin:0 0 12px">Who are you?</h2></label>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><select id="who-sel" style="width:min(360px,100%)"></select><input id="who-new" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" hidden style="width:min(360px,100%)"><button class="main" type="submit">Enter</button></div>
+<p id="startMsg" class="soft" role="status"></p></form></div></section>
 <section id="v-picks"><div class="wrap">
 <div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button></div>
 <p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 <h2>Deadlines</h2><p>Send Em your entry by the end of December 31, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
 <section id="v-organizer" hidden><div class="wrap" style="padding-bottom:60px">
 <p class="soft">Everything here is saved only in this browser. Nothing goes live until you download <b>results.json</b> and commit it to the site's repo.</p>
-<h2>Add entries</h2><p>Copy the whole <b>Picks</b> column from the <a href="https://docs.google.com/spreadsheets/d/14DGukmCxupuFnga2w6SMS3a6kKUIks9HEeIsmshpt14/edit" target="_blank" rel="noopener">responses Sheet</a> and paste it here. Each person's latest submission replaces their earlier ones.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
+<h2>Add entries</h2><p>Copy the whole <b>Picks</b> column from the <a href="https://docs.google.com/spreadsheets/d/14DGukmCxupuFnga2w6SMS3a6kKUIks9HEeIsmshpt14/edit" target="_blank" rel="noopener">responses Sheet</a> and paste it here. The latest submission under each name replaces earlier ones.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
 <h2>Who's in</h2><div id="ents"></div>
 <h2>Record results</h2><p>The standings preview here updates as soon as you change one.</p><div id="outs"></div>
 <h2>Publish</h2><p>Downloads <b>results.json</b> with everyone's picks and the results so far. Replace the file in the repo and push; the site updates in a minute or two. Wait until entries close before the first publish, so nobody can copy.</p>
@@ -108,11 +108,11 @@ const Q=[
 const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
-const isEmail=s=>typeof s==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)&&s.length<=120;
-const userOf=em=>em.split("@")[0].split("+")[0].slice(0,40)||em.split("@")[0].slice(0,40);
-const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);const r={n:e.n.trim().slice(0,40),o};if(isEmail(e.e))r.e=e.e.trim().toLowerCase();return r};
+// Players pick their display name from the interest-form list. No emails are collected.
+const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura Bell","Nate","OJ","parker","Tyler"];
+const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
-let draft={n:"",e:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:String(d.n||""),e:isEmail(d.e)?d.e:"",o:clean({n:"x",o:d.o}).o}}catch{}
+let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,o:clean({n:"x",o:d.o}).o}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
 let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
@@ -131,16 +131,21 @@ $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
 const greet=()=>{$("welcome").textContent="Welcome "+draft.n};
-$("startForm").addEventListener("submit",ev=>{ev.preventDefault();const em=$("email").value.trim().toLowerCase();if(!isEmail(em)){$("emailMsg").textContent="That doesn't look like an email address.";$("email").focus();return}
-draft.e=em;draft.n=userOf(em);keep();$("emailMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
-$("notMe").addEventListener("click",()=>{draft.e="";draft.n="";keep();$("email").value="";go();$("email").focus()});
-const named=()=>!!draft.e;
+const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
+$("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
+$("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
+if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
+draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
+$("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
+const named=()=>!!draft.who&&!!draft.n;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
 // Entries go to a Google Form; responses land in Em's private Google Sheet.
-const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={e:"entry.482085929",n:"entry.200026965",o:"entry.1296978970"};
-$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),e:draft.e,o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
-const b=$("copy");b.disabled=true;b.textContent="Submitting…";const body=new URLSearchParams({[F.e]:draft.e,[F.n]:draft.n.trim(),[F.o]:c});
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020"};
+// Readable copy for the Sheet, e.g. "Q1=62; Q2=42; Q3b=25". Blanks are left out (they score as 50).
+const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
+$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
+const b=$("copy");b.disabled=true;b.textContent="Submitting…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
 try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n;$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
 catch{$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit my picks again."}
 b.disabled=false;b.textContent="Submit my picks";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally()});
@@ -156,23 +161,23 @@ $("hl").addEventListener("change",drawSt);
 const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
-const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}${e.e?`<div class="soft">${esc(e.e)}</div>`:""}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
+const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
 const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">${q[0]}. ${esc(q[1])}</p><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
-const who=x=>x.e||"name:"+x.n.toLowerCase();
+const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
 $("add").addEventListener("click",()=>{const codes=$("paste").value.match(/AI27:[A-Za-z0-9+/=]+/g)||[],good=[];let bad=0;for(const c of codes){try{const e=dec(c.slice(5));if(e)good.push(e);else bad++}catch{bad++}}
 if(!good.length){say("orgMsg","No valid entry code found. Codes start with AI27:");return}addAll(good);$("paste").value="";say("orgMsg","Added "+good.map(e=>e.n).join(", ")+"."+(bad?" "+bad+" code couldn't be read; ask for it again.":""))});
 $("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added to the pool")});
 $("ents").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really remove?";return}org.entries.splice(+b.dataset.del,1);drawOrg()});
 $("outs").addEventListener("change",e=>{const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v==="")delete org.outcomes[id];else org.outcomes[id]=+v;drawOrg()});
-$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o}))/* emails stay private */,outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
+$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="results.json";a.click();say("pubMsg","Downloaded results.json with "+data.players.length+" entries. Commit it to the repo to go live.")});
 $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
-const gate=!draft.e&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
+const gate=!named()&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
 for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=v!==h;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.hash==="#"+h);useView()};
 addEventListener("hashchange",()=>{go();scrollTo(0,0)});
