@@ -51,8 +51,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 <div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button></div>
 <p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
 <div id="list"></div>
-<div id="codeOut" hidden><h2>Last step: send this to Em</h2><p id="codeMsg" role="status"></p><textarea id="codeBox" readonly aria-label="Your entry code"></textarea><p class="soft">You're not entered until Em has it. To change your picks before the deadline, send a new one under the same name.</p></div>
-</div><div class="bar"><div class="wrap"><span id="count" role="status"></span><span><button id="addOwn" hidden>Add to pool</button> <button class="main" id="copy">Copy my entry</button></span></div></div></section>
+<div id="codeOut" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before December 31. Your latest submission counts.</p></div>
+</div><div class="bar"><div class="wrap"><span id="count" role="status"></span><span><button id="addOwn" hidden>Add to pool</button> <button class="main" id="copy">Submit my picks</button></span></div></div></section>
 <section id="v-standings" hidden><div class="wrap" style="padding-bottom:60px"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="st" hidden>
 <table id="tbl"><thead><tr><th>Rank</th><th>Player</th><th class="r">Score</th></tr></thead><tbody></tbody></table><p class="soft">Lower is better. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
 <h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px
 <h2>Deadlines</h2><p>Send Em your entry by the end of December 31, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
 <section id="v-organizer" hidden><div class="wrap" style="padding-bottom:60px">
 <p class="soft">Everything here is saved only in this browser. Nothing goes live until you download <b>results.json</b> and commit it to the site's repo.</p>
-<h2>Add entries</h2><p>Paste one or more entry codes. A new code under the same name replaces the old one.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
+<h2>Add entries</h2><p>Copy the whole <b>Picks</b> column from the <a href="https://docs.google.com/spreadsheets/d/14DGukmCxupuFnga2w6SMS3a6kKUIks9HEeIsmshpt14/edit" target="_blank" rel="noopener">responses Sheet</a> and paste it here. Each person's latest submission replaces their earlier ones.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
 <h2>Who's in</h2><div id="ents"></div>
 <h2>Record results</h2><p>The standings preview here updates as soon as you change one.</p><div id="outs"></div>
 <h2>Publish</h2><p>Downloads <b>results.json</b> with everyone's picks and the results so far. Replace the file in the repo and push; the site updates in a minute or two. Wait until entries close before the first publish, so nobody can copy.</p>
@@ -137,8 +137,13 @@ $("notMe").addEventListener("click",()=>{draft.e="";draft.n="";keep();$("email")
 const named=()=>!!draft.e;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
-$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),e:draft.e,o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;$("codeBox").value=c;$("codeOut").hidden=false;let m="Copied. Paste it into a text or email to Em.";try{await navigator.clipboard.writeText(c)}catch{m="Select the text below, copy it, and send it to Em."}
-$("codeMsg").textContent=m+(left?" You left "+left+" blank; those count as 50%.":"");$("codeOut").scrollIntoView({block:"center"});tally()});
+// Entries go to a Google Form; responses land in Em's private Google Sheet.
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={e:"entry.482085929",n:"entry.200026965",o:"entry.1296978970"};
+$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),e:draft.e,o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
+const b=$("copy");b.disabled=true;b.textContent="Submitting…";const body=new URLSearchParams({[F.e]:draft.e,[F.n]:draft.n.trim(),[F.o]:c});
+try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n;$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
+catch{$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit my picks again."}
+b.disabled=false;b.textContent="Submit my picks";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally()});
 // scoring
 const score=o=>{let s=0,w=0;for(const id of ids)if(outcomes[id]===0||outcomes[id]===1){const p=(ok(o[id])?o[id]:50)/100;s+=wt(id)*(p-outcomes[id])**2;w+=wt(id)}return w?s/w:null};
 const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean);if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
