@@ -55,7 +55,7 @@ nav a.on{background:var(--ink);color:var(--lime)}
 .select-card h2{font-size:clamp(40px,9vw,72px);margin:6px 0 22px}
 .select-card h2 span{color:var(--pink)}
 .pick-row{display:grid;gap:14px}
-#who-sel,#who-new{width:100%;font:400 clamp(29px,4vw,39px) var(--caps);min-height:76px;padding:10px 54px 10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+#who-sel,#who-new{width:100%;font:400 clamp(22px,3vw,26px) var(--caps);min-height:60px;padding:10px 54px 10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
 #who-sel{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z' fill='%2315171f'/%3E%3C/svg%3E") no-repeat right 18px center/22px 13px}
 #who-sel:focus,#who-new:focus{outline:0;box-shadow:0 6px 0 var(--ink),0 0 0 6px var(--lime)}
 #who-new{cursor:text}
@@ -139,6 +139,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
 #howto .lowest{margin:10px 0 12px}.hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
 #howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
+.pay{margin:14px 0 0;background:#fff6d6;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
 .rh{font:400 24px var(--caps);text-transform:uppercase;margin:18px 0 6px}
 .range3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.range3>div{border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}.range3>div:first-child{background:#f1fbd9}.range3>div:last-child{background:#ffe2ee}.range3 b{display:block;font:400 40px/1 var(--num)}.range3 span{font-size:14px;color:var(--soft)}
 @media (max-width:560px){.range3{grid-template-columns:1fr}}
@@ -225,8 +226,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <div class="kicker">PLAYER SELECT</div>
  <label for="who-sel"><h2>Who are <span>you?</span></h2></label>
  <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden><button class="btn go enter" type="submit">ENTER ▶</button></div>
+ <p id="payNote" class="pay" hidden>Welcome! Please send Emily $5 when you submit: Venmo <b>@Emily-Olafson-1</b></p>
  <p id="startMsg" role="status"></p>
- <p class="rulesLink"><a href="#rules">New here? See how it works and how scoring works →</a></p>
 </form></div></section>
 
 <dialog id="howto" aria-labelledby="howtoH"><div class="hw">
@@ -361,7 +362,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Players pick their display name from the interest-form list. No emails are collected.
-const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura Bell","Nate","OJ","parker","Tyler"];
+const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura B","Nate","OJ","parker","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanDates=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(typeof o[id]==="string"&&/^\d{4}-\d\d-\d\d$/.test(o[id]))r[id]=o[id];return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
@@ -422,7 +423,7 @@ $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
 const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>"};
 const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name…</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
-$("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
+$("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
 if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();scrollTo(0,0);$("howto").showModal()});
@@ -439,7 +440,7 @@ const confetti=()=>{if(reduce)return;const box=document.createElement("div");box
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
 const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
+let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send Emily $5 on Venmo: @Emily-Olafson-1.")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
