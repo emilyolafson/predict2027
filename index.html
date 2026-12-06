@@ -45,7 +45,7 @@ header.wrap{padding-top:18px;padding-bottom:8px;max-width:1100px}
 .lcd .split{font:400 16px/1.2 var(--caps);color:#fff;letter-spacing:.08em}
 .lcd.pink b{color:var(--pink);text-shadow:0 0 10px #ff4f9a88}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-nav a{font:700 15px var(--px);color:var(--ink);text-decoration:none;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);letter-spacing:.04em}
+nav a{font:400 21px var(--caps);text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);letter-spacing:.04em}
 nav a.on{background:var(--ink);color:var(--lime)}
 
 /* player select */
@@ -129,13 +129,15 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 /* standings, rules, organizer */
 .page{padding-bottom:70px}
 .page h2{font-size:30px;margin:34px 0 8px}
-.rules h2{margin-top:34px}
+.rules h2,#v-standings h2{margin-top:34px;font:400 clamp(30px,4.5vw,40px)/1 var(--caps);text-transform:uppercase;letter-spacing:.02em}
 .rulesLink{margin:14px 0 0;text-align:center}.rulesLink a{font-weight:700;color:var(--ink);background:var(--lime);padding:4px 10px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;display:inline-block}
 .rules a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
-.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.range3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.range3>div{border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}.range3>div:first-child{background:#f1fbd9}.range3>div:last-child{background:#ffe2ee}.range3 b{display:block;font:400 40px/1 var(--num)}.range3 span{font-size:14px;color:var(--soft)}
+@media (max-width:560px){.range3{grid-template-columns:1fr}}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
 .steps li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:4px}
-.steps li:nth-child(1){background:#f1fbd9}.steps li:nth-child(2){background:#fff6d6}.steps li:nth-child(3){background:#e3eaff}.steps li:nth-child(4){background:#ffe2ee}
+.steps li:nth-child(1){background:#fff6d6}.steps li:nth-child(2){background:#e3eaff}.steps li:nth-child(3){background:#ffe2ee}
 .stepic{font-size:34px;line-height:1}.steps b{font:400 20px var(--caps);letter-spacing:.04em}.steps span:last-child{font-size:15px;color:var(--soft)}
 .lowest{display:flex;gap:14px;align-items:center;margin:26px 0 4px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 5px 0 var(--lime2)}
 .lowest>span{font-size:40px}.lowest b{display:block;font:400 clamp(29px,4vw,42px) var(--caps);color:var(--lime);letter-spacing:.04em}
@@ -152,7 +154,24 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .cheat{max-width:460px;margin:8px 0}.cheat td{padding:6px 8px}
 .twox{display:flex;gap:14px;align-items:flex-start;background:#ffe2ee;border:3px solid var(--ink);border-radius:14px;padding:14px}.twox p{margin:0}
 @media (max-width:560px){.outs{grid-template-columns:1fr}}
-.crit b,.by,.bonus,.kicker,.lcd small,.lcd .split,.steps b,.out small,th,.btn,.sec,.qno{text-transform:uppercase}
+.crit b,.by,.bonus,.kicker,.lcd small,.lcd .split,.steps b,.out small,th,.btn,.sec{text-transform:uppercase}
+#race{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:12px 8px 6px;margin:12px 0 18px;position:relative}
+#race svg{display:block;width:100%;height:auto;overflow:visible}
+#race .ex{position:absolute;top:10px;right:12px;font:400 17px var(--caps);text-transform:uppercase;background:var(--yellow,#ffd23f);border:2px solid var(--ink);border-radius:8px;padding:0 8px}
+#race .lb{margin:10px 6px 6px}
+.art .jk{width:96px;height:96px}.q.child .art .jk{width:66px;height:66px}
+#race .ln{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawln 1.6s ease-out forwards}
+@keyframes drawln{to{stroke-dashoffset:0}}
+#race .av{opacity:0;animation:pop .4s 1.4s forwards}@keyframes pop{to{opacity:1}}
+#race text{font-family:var(--num);font-size:16px;fill:var(--soft)}
+#race .avt{font:400 18px var(--caps);fill:#15171f;text-anchor:middle;dominant-baseline:central}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lb li{display:grid;grid-template-columns:44px 38px 1fr auto;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px}
+.lb li:nth-child(-n+3){box-shadow:0 4px 0 var(--ink)}
+.lb .pl{font:400 30px var(--caps);text-align:center}
+.lb .ini{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:400 20px var(--caps)}
+.lb .nm2{font-weight:700;font-size:17px}.lb .pts{font:400 32px var(--num)}
+.lb .pz{font:400 15px var(--caps);color:var(--soft);text-transform:uppercase;margin-left:8px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:400 17px var(--caps);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
 #tbl td:first-child{font:400 34px/1 var(--num);width:56px;color:var(--lime2)}
 .strip{border-top:2px solid var(--line);padding:16px 0}.strip p{margin:0;font-weight:600;max-width:none}
@@ -210,24 +229,24 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Saturday, December 12. Your latest submission counts.</p></div>
 </div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
 
-<section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="st" hidden>
-<table id="tbl"><thead><tr><th>Rank</th><th>Player</th><th class="r">Score</th></tr></thead><tbody></tbody></table><p class="soft">Lower is better. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
+<section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="race"></div><div id="st" hidden>
+<div id="board"></div><p class="soft">Score is your average penalty so far. Lower is better: 0 is perfect, 1 is the worst possible. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
 <h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
 
 <section id="v-rules" hidden><div class="wrap page rules">
 <h2>How it works</h2>
 <ol class="steps">
-<li><span class="stepic">👤</span><b>1. Pick your name</b><span>From the dropdown on the picks page.</span></li>
-<li><span class="stepic">🎚️</span><b>2. Slide your odds</b><span>0% means "no way", 100% means "definitely". Say what you actually believe.</span></li>
-<li><span class="stepic">🚀</span><b>3. Hit submit</b><span>By Saturday, December 12. Submit again any time before then to change your picks.</span></li>
-<li><span class="stepic">🏆</span><b>4. Watch 2027 happen</b><span>Each question resolves YES or NO by December 31, 2027.</span></li>
+<li><span class="stepic">🎚️</span><b>1. Slide your odds</b><span>Do it for each prediction. 0% means no way it happens by the end of 2027. 100% means it definitely will.</span></li>
+<li><span class="stepic">🚀</span><b>2. Hit submit</b><span>The button is at the bottom of the page. Do it by Saturday, December 12; submit again before then to change your picks.</span></li>
+<li><span class="stepic">🏆</span><b>3. Watch 2027 happen</b><span>Standings update live as each prediction comes true or doesn't.</span></li>
 </ol>
-<p><a class="btn go" href="#picks">Make my picks →</a></p>
 
+<h2>How does scoring work?</h2>
 <div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Every prediction earns a penalty, and you want as little as possible.</div></div>
-
+<p>Each prediction gets a penalty: the gap between your odds and what happened, squared. Your score is the average penalty across all your predictions. This is called a <b>Brier score</b>, and it's what forecasters use to grade each other.</p>
+<div class="range3"><div><b>0</b><span>Best possible. You were 100% sure of everything, and right every time.</span></div><div><b>0.25</b><span>What you'd get saying 50% to everything.</span></div><div><b>1</b><span>Worst possible. You were 100% sure of everything, and wrong every time.</span></div></div>
 <h2>Try the scoring</h2>
-<p>Your penalty is the gap between your odds and what happened, squared. Drag the slider to see what each outcome would cost you.</p>
+<p>Drag the slider to see what each outcome would cost you on one prediction.</p>
 <div class="demo">
 <div class="set"><input type="range" id="dr" min="0" max="100" value="70" aria-label="Example prediction"><label class="read"><output id="dn">70</output><span>%</span></label></div>
 <div class="outs">
@@ -276,7 +295,7 @@ const Q=[
 ["24", "Top university sunsets its math department", "A university in the top 50 of the QS World University Rankings 2027 announces it will close or phase out its mathematics department. A merger counts only if math stops being its own department.", [], "parker"],
 ["1","Scientists use AI to predict worm behavior","A paper or preprint reports an AI model that explains at least 75% of the explainable variance (the part that isn't noise) in whole-brain C. elegans responses to stimulating neurons that were never stimulated in its training data.",[],"Tyler (feedback)"],
 ["Companies and markets"],
-["7","Anthropic pulls a model","By June 30, 2027, Anthropic withdraws a publicly released model from all customers.",[],""],
+["7","Anthropic pulls a model","By June 30, 2027, Anthropic withdraws a publicly released model from all customers.",["This has happened before. The bet is that it happens again"],""],
 ["8","Jensen Huang steps down","Jensen Huang stops being Nvidia's CEO in 2027.",[],"parker"],
 ["8b","…for health reasons","Jensen Huang stops being Nvidia's CEO for health reasons, mental or physical.",[],""],
 ["9","Apple glasses that can film","Apple announces smart glasses at WWDC 2027 that can record both video and audio.",["They're rumored for WWDC, but it's unclear whether they'll record video"],""],
@@ -322,12 +341,13 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Players pick their display name from the interest-form list. No emails are collected.
 const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura Bell","Nate","OJ","parker","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
+const cleanDates=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(typeof o[id]==="string"&&/^\d{4}-\d\d-\d\d$/.test(o[id]))r[id]=o[id];return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
 let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),o:clean({n:"x",o:d.o}).o}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
-let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
-try{const s=JSON.parse(localStorage.getItem("ai27org"));if(s){org.entries=(s.entries||[]).map(clean).filter(Boolean);org.outcomes=cleanOut(s.outcomes);admin=true}}catch{}
+let admin=false,org={entries:[],outcomes:{},dates:{}},live={players:[],outcomes:{},dates:{}},board=null,outcomes={},dates={};
+try{const s=JSON.parse(localStorage.getItem("ai27org"));if(s){org.entries=(s.entries||[]).map(clean).filter(Boolean);org.outcomes=cleanOut(s.outcomes);org.dates=cleanDates(s.dates);admin=true}}catch{}
 const saveOrg=()=>{try{localStorage.setItem("ai27org",JSON.stringify(org))}catch{}};
 
 // Art: Microsoft Fluent 3D emoji (MIT license), loaded from the jsDelivr CDN.
@@ -338,7 +358,16 @@ q15:["Detective","sneak","","Detective/Default/3D/detective_3d_default.png"],q15
 q18:["Bellhop bell","ring"],q19:["Microphone","bob"],q20:["Clapper board","shake"],q21:["Cloud with lightning","shake"],q33:["Ring","float"],q36:["Guitar","sway"],q34:["Headstone","bob"],q34b:["Wilted flower","sway"],q35:["Money with wings","float"],q22:["Newspaper","sway"]};
 const artUrl=k=>{const a=ART[k];return EMO+encodeURI(a[3]||`${a[0]}/3D/${a[0].toLowerCase().replace(/ /g,"_")}_3d.png`)};
 const CAR=`<svg class="car m-drive" viewBox="0 0 200 90" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".55" stop-color="#e8202f"/><stop offset="1" stop-color="#9c0f1c"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe6ff"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><radialGradient id="cw"><stop offset=".55" stop-color="#d9dde6"/><stop offset=".62" stop-color="#2a2d38"/><stop offset="1" stop-color="#15171f"/></radialGradient></defs><ellipse cx="102" cy="80" rx="88" ry="6" fill="#15171f" opacity=".18"/><path d="M8 64c0-9 8-14 24-16l40-5 26-14c14-6 40-6 56 3l24 12c10 3 16 8 16 16v6c0 3-2 5-5 5H13c-3 0-5-2-5-5z" fill="url(#cb)" stroke="#15171f" stroke-width="3" stroke-linejoin="round"/><path d="M76 44l24-13c12-5 32-5 45 2l14 11z" fill="url(#cg)" stroke="#15171f" stroke-width="2.5" stroke-linejoin="round"/><path d="M118 31v13" stroke="#15171f" stroke-width="2.5"/><path d="M84 41l14-7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M20 58h150" stroke="#fff" stroke-width="2.5" opacity=".55"/><path d="M178 52h12" stroke="#ffe98a" stroke-width="5" stroke-linecap="round"/><path d="M10 56h8" stroke="#ff2b4a" stroke-width="5" stroke-linecap="round"/><path d="M62 47l-6-10h10" fill="none" stroke="#15171f" stroke-width="2.5" stroke-linejoin="round"/>${[52,156].map(x=>`<g><circle cx="${x}" cy="70" r="15" fill="url(#cw)" stroke="#15171f" stroke-width="3"/><g class="wheel"><circle cx="${x}" cy="70" r="7" fill="#b6bcc8"/><path d="M${x} 63v14M${x-7} 70h14M${x-5} 65l10 10M${x+5} 65l-10 10" stroke="#5b6070" stroke-width="2"/></g></g>`).join("")}<path d="M0 40h22M4 50h14M0 30h10" stroke="#15171f" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`;
-const sprite=(key,cls="")=>key==="q4"?CAR:ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
+const JACKET=`<svg class="jk m-sway" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d57"/><stop offset=".45" stop-color="#1b1c22"/><stop offset="1" stop-color="#050507"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M38 14l22 8 22-8 24 12 8 74c0 4-3 6-6 6H12c-3 0-6-2-6-6l8-74z" fill="url(#lj)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 20l10 14 10-14" fill="#2b2d33" stroke="#000" stroke-width="2.5"/>
+<path d="M38 14l-6 30 20 10-8 12 22-30zM82 14l6 30-20 10 8 12-22-30z" fill="#26282f" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M66 34L48 106" stroke="#c9ccd4" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="66" cy="36" r="3.5" fill="#d9dce3" stroke="#000" stroke-width="1.5"/>
+<path d="M22 70h24M74 72h22" stroke="#c9ccd4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M14 98h92" stroke="#000" stroke-width="3"/><circle cx="20" cy="98" r="2.5" fill="#d9dce3"/><circle cx="100" cy="98" r="2.5" fill="#d9dce3"/>
+<path d="M20 40c4 10 4 30 2 46" stroke="url(#ls)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M92 36c4 12 5 28 4 40" stroke="url(#ls)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const sprite=(key,cls="")=>key==="q4"?CAR:key==="q8"?JACKET:ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
 
 // header: pot + countdown
 const potPlayers=()=>Math.max(NAMES.length,(live.players||[]).length);
@@ -391,19 +420,43 @@ let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeH
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
-const score=o=>{let s=0,w=0;for(const id of ids)if(outcomes[id]===0||outcomes[id]===1){const p=(ok(o[id])?o[id]:50)/100;s+=wt(id)*(p-outcomes[id])**2;w+=wt(id)}return w?s/w:null};
-const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean);if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
-$("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;$("stMsg").textContent=(admin?"Preview from this browser. ":"")+ps.length+(ps.length===1?" player":" players")+", $"+ps.length*BUY_IN+" pot. "+done+" of "+ids.length+" questions resolved.";
-const rows=ps.map(p=>({...p,s:score(p.o)})).sort((a,b)=>(a.s??0)-(b.s??0)||a.n.localeCompare(b.n));
-$("tbl").tBodies[0].innerHTML=rows.map(p=>`<tr><td>${done?1+rows.filter(x=>x.s<p.s-1e-9).length:"–"}</td><td>${esc(p.n)}</td><td class="r">${p.s===null?"–":p.s.toFixed(3)}</td></tr>`).join("");
+const scoreAt=(o,outs,dates,until)=>{let t=0,w=0;for(const id of ids)if((outs[id]===0||outs[id]===1)&&(!until||(dates[id]||"0")<=until)){const p=(ok(o[id])?o[id]:50)/100;t+=wt(id)*(p-outs[id])**2;w+=wt(id)}return w?t/w:null};
+const score=o=>scoreAt(o,outcomes,{},null);
+const PAL=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#ff8a3d","#9b5cff","#2ec4b6","#ff5a5a","#7bd389","#f7a8d8","#5ad1ff","#c9a227"];
+const START=new Date(2026,11,13),END=new Date(2027,11,31),iso=d=>d.toISOString().slice(0,10);
+// Example race shown until real results exist, so people can see what's coming.
+const sample=()=>{let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const pick=ids.slice(0,14),outs={},dates={};pick.forEach((id,i)=>{outs[id]=rnd()<.45?1:0;dates[id]=iso(new Date(2027,Math.floor(i*11/pick.length),3+Math.floor(rnd()*24)))});
+const ps=[.85,.6,.4,.2,0,-.3].map((k,j)=>{const o={};for(const id of pick)o[id]=Math.round(Math.min(98,Math.max(2,50+k*(outs[id]?45:-45)+(rnd()-.5)*50)));return{n:"Player "+"ABCDEF"[j],o}});return{ps,outs,dates,until:iso(new Date(2027,10,1))}};
+const drawRace=(ps,outs,dates,example,until)=>{const W=760,H=320,L=48,R=W-150,T=18,B=H-34;
+const evs=[...new Set(ids.filter(i=>(outs[i]===0||outs[i]===1)).map(i=>dates[i]||iso(new Date())))].sort();
+const now=until||iso(new Date()),xd=d=>L+(R-L)*Math.min(1,Math.max(0,(new Date(d)-START)/(END-START)));
+const series=ps.map((p,i)=>({n:p.n,c:PAL[i%PAL.length],pts:evs.map(d=>[d,scoreAt(p.o,outs,dates,d)]).filter(x=>x[1]!=null)}));
+const ymax=Math.max(.4,...series.flatMap(s=>s.pts.map(x=>x[1])))*1.08,yv=v=>T+(B-T)*v/ymax;
+let g="";for(let m=0;m<=12;m++){const d=new Date(2027,m-1,1),x=m?xd(iso(d)):L;g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" stroke="#15171f14"/><text x="${x}" y="${B+20}" text-anchor="middle">${m?d.toLocaleString("en",{month:"short"})+(m===1?" '27":""):""}</text>`}
+for(const v of [0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].filter(v=>v<=ymax))g+=`<line x1="${L}" x2="${R}" y1="${yv(v)}" y2="${yv(v)}" stroke="#15171f14"/><text x="${L-8}" y="${yv(v)+5}" text-anchor="end">${v.toFixed(1)}</text>`;
+g+=`<text x="${L}" y="${T-4}" style="font-size:14px">penalty ↓ better</text>`;
+const nx=xd(now);g+=`<line x1="${nx}" x2="${nx}" y1="${T}" y2="${B}" stroke="#ff4f9a" stroke-dasharray="4 4"/>`;
+let lines="",avs="";const ends=[];series.forEach(s=>{if(!s.pts.length)return;let path="",py=null;for(const[d,v]of s.pts){const x=xd(d),y=yv(v);path+=py==null?`M${x} ${y}`:`H${x}V${y}`;py=y}path+=`H${nx}`;
+lines+=`<path class="ln" d="${path}" stroke="${s.c}" style="--len:4000"/>`;ends.push({s,py,ay:py})});
+ends.sort((a,b)=>a.py-b.py);for(let i=1;i<ends.length;i++)ends[i].ay=Math.max(ends[i].ay,ends[i-1].ay+30);const over=ends.length?Math.max(0,ends[ends.length-1].ay-(B+10)):0;ends.forEach(e=>e.ay-=over);for(let i=ends.length-2;i>=0;i--)ends[i].ay=Math.min(ends[i].ay,ends[i+1].ay-30);
+const ax=nx+26;for(const{s,py,ay}of ends)avs+=`<g class="av"><path d="M${nx} ${py}L${ax-14} ${ay}" stroke="${s.c}" stroke-width="2.5" fill="none"/><circle cx="${ax}" cy="${ay}" r="14" fill="${s.c}" stroke="#15171f" stroke-width="3"/><text class="avt" x="${ax}" y="${ay+1}">${esc(s.n.replace(/^Player /,"")[0].toUpperCase())}</text><text x="${ax+20}" y="${ay+5}" style="fill:#15171f;font-size:17px">${esc(s.n)}</text></g>`;
+$("race").innerHTML=(example?'<span class="ex">Example</span>':"")+`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Penalty over time for each player">${g}${lines}${avs}</svg>`+(example?'<p class="soft" style="margin:4px 8px">This is what the race will look like. Real lines start when the first prediction resolves.</p>':"");
+return series};
+const drawBoard=(ps,outs,dates,example)=>{const rows=ps.map((p,i)=>({...p,c:PAL[i%PAL.length],s:scoreAt(p.o,outs,dates,null)})).sort((a,b)=>(a.s??9)-(b.s??9)||a.n.localeCompare(b.n));
+$("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>`<li><span class="pl">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="ini" style="background:${r.c}">${esc(r.n.replace(/^Player /,"")[0].toUpperCase())}</span><span class="nm2">${esc(r.n)}${i<3&&!example?`<span class="pz">${[60,30,10][i]}% of pot</span>`:""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`).join("")}</ol>`};
+const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean),done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;
+if(!ps.length||!done){const ex=sample();drawRace(ex.ps,ex.outs,ex.dates,true,ex.until);drawBoard(ex.ps,ex.outs,ex.dates,true);$("race").insertAdjacentHTML("beforeend",$("board").innerHTML);$("board").innerHTML=""}else drawRace(ps,outcomes,dates,false,null);
+if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
+$("st").hidden=false;$("stMsg").textContent=(admin?"Preview from this browser. ":"")+ps.length+(ps.length===1?" player":" players")+", $"+ps.length*BUY_IN+" pot. "+done+" of "+ids.length+" questions resolved.";
+drawBoard(ps,outcomes,dates,false);
 const cur=$("hl").value;$("hl").innerHTML='<option value="">Nobody</option>'+ps.map(p=>`<option>${esc(p.n)}</option>`).join("");$("hl").value=ps.some(p=>p.n===cur)?cur:ps.some(p=>p.n===draft.n.trim())?draft.n.trim():"";
 $("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
 $("hl").addEventListener("change",drawSt);
-const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
+const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes;dates=org.dates}else{board=live;outcomes=live.outcomes;dates=live.dates}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
 const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
-const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
+const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select>${v===0||v===1?` <label>on <input type="date" data-date="${id}" value="${org.dates[id]||""}" min="2026-12-13" max="2027-12-31"></label>`:""}</div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
 const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
@@ -411,10 +464,10 @@ $("add").addEventListener("click",()=>{const codes=$("paste").value.match(/AI27:
 if(!good.length){say("orgMsg","No valid entry code found. Codes start with AI27:");return}addAll(good);$("paste").value="";say("orgMsg","Added "+good.map(e=>e.n).join(", ")+"."+(bad?" "+bad+" code couldn't be read; ask for it again.":""))});
 $("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added")});
 $("ents").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really remove?";return}org.entries.splice(+b.dataset.del,1);drawOrg()});
-$("outs").addEventListener("change",e=>{const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v==="")delete org.outcomes[id];else org.outcomes[id]=+v;drawOrg()});
-$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
+$("outs").addEventListener("change",e=>{const dId=e.target.dataset.date;if(dId){if(e.target.value)org.dates[dId]=e.target.value;else delete org.dates[dId];drawOrg();return}const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v===""){delete org.outcomes[id];delete org.dates[id]}else{org.outcomes[id]=+v;if(!org.dates[id])org.dates[id]=new Date().toLocaleDateString("en-CA")}drawOrg();drawOuts()});
+$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,dates:org.dates,updated:new Date().toISOString().slice(0,10)};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="results.json";a.click();say("pubMsg","Downloaded results.json with "+data.players.length+" entries. Commit it to the repo to go live.")});
-$("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
+$("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes),dates:{...live.dates}};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
 const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
@@ -429,7 +482,7 @@ const gate=!named()&&h!=="organizer"&&h!=="rules";$("v-start").hidden=!gate;$("n
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
 for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=v!==h;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.hash==="#"+h);useView()};
 addEventListener("hashchange",()=>{go();scrollTo(0,0)});
-fetch("results.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){live={players:Array.isArray(d.players)?d.players:[],outcomes:cleanOut(d.outcomes)}}useView()}).catch(()=>{if(!admin)say("stMsg","Standings can't be loaded right now.")});
+fetch("results.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){live={players:Array.isArray(d.players)?d.players:[],outcomes:cleanOut(d.outcomes),dates:cleanDates(d.dates)}}useView()}).catch(()=>{if(!admin)say("stMsg","Standings can't be loaded right now.")});
 go();
 }
 </script></body></html>

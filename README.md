@@ -13,3 +13,5 @@ Art: Microsoft Fluent 3D emoji (MIT license), loaded from jsDelivr.
 4. During 2027, record results in the Organizer tab and re-publish the same way.
 
 Organizer data lives only in that browser's localStorage. Use **Load the live results.json** to restore it on another device.
+
+When you mark a question as happened or not in the Organizer tab, a "resolved on" date is filled in with today (edit it if needed). Standings use those dates to draw the penalty-over-time race chart. Until the first question resolves, Standings shows an example chart with sample players.
