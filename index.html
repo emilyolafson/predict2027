@@ -142,6 +142,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
 #howto .lowest{margin:10px 0 12px}.confused{display:block;width:100%;margin-top:12px;background:#fff6d6;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font:700 16px var(--sans);text-align:left;cursor:pointer;color:var(--ink)}.confused:hover{background:#ffd23f}
 #try{scroll-margin-top:16px}
+.exq{margin-bottom:12px}.exq h3{font:400 clamp(24px,3.4vw,30px)/1.05 var(--caps);margin:8px 0 4px}.exq p{margin:0;font-size:15px;color:var(--soft)}
 .hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
 #howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
 .pay{margin:14px 0 0;background:#fff6d6;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
@@ -277,6 +278,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2 id="try">Try the scoring</h2>
 <p>Drag the slider to see what each outcome would cost you on one prediction.</p>
 <div class="demo">
+<div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3><p>Resolves YES if, before September 1, 2027, seven days pass in a row with no mention of AI by Emily, as verified by friends.</p></div>
 <div class="set"><input type="range" id="dr" min="0" max="100" value="70" aria-label="Example prediction"><label class="read"><output id="dn">70</output><span>%</span></label></div>
 <div class="outs">
 <div class="out yes"><small>If it happens</small><div class="pen" id="dy"></div><div class="bar"><i id="by"></i></div><div class="math" id="my"></div></div>
