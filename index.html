@@ -130,8 +130,10 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .page{padding-bottom:70px}
 .page h2{font-size:30px;margin:34px 0 8px}
 .rules h2{margin-top:34px}
+.rulesLink{margin:14px 0 0;text-align:center}.rulesLink a{font-weight:700;color:var(--ink);background:var(--lime);padding:4px 10px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;display:inline-block}
 .rules a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
-.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
 .steps li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:4px}
 .steps li:nth-child(1){background:#f1fbd9}.steps li:nth-child(2){background:#fff6d6}.steps li:nth-child(3){background:#e3eaff}.steps li:nth-child(4){background:#ffe2ee}
 .stepic{font-size:34px;line-height:1}.steps b{font:700 15px var(--caps);letter-spacing:.04em}.steps span:last-child{font-size:15px;color:var(--soft)}
@@ -197,6 +199,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <label for="who-sel"><h2>Who are <span>you?</span></h2></label>
  <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden><button class="btn go enter" type="submit">ENTER ▶</button></div>
  <p id="startMsg" role="status"></p>
+ <p class="rulesLink"><a href="#rules">New here? See how it works and how scoring works →</a></p>
 </form></div></section>
 
 <section id="v-picks"><div class="wrap">
@@ -309,6 +312,8 @@ const Q=[
 const SECTION_COLORS={"Science and capabilities":["#b6f22a","#f1fbd9"],"Companies and markets":["#ffd23f","#fff6d6"],"Government and security":["#3d6dff","#e3eaff"],"Culture and daily life":["#ff4f9a","#ffe2ee"]};
 const BUY_IN=5,CLOSE=new Date(2026,11,12,23,59,59); // end of Saturday Dec 12, viewer's local time
 const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
+// Display numbers follow the on-page order; stored IDs (q[0]) never change.
+const DISP={};{let n=0;for(const q of qs)DISP[q[0]]=q[0].endsWith("b")?n+"b":String(++n)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -347,7 +352,7 @@ if(innerWidth<700)$("floaties").hidden=true;
 let sec="",n=0;
 $("list").innerHTML=Q.map(q=>{if(q.length===1){sec=q[0];const[c]=SECTION_COLORS[sec];return`<h3 class="sec" style="--c:${c}">${esc(sec)}</h3>`}
 const [qid,title,crit,notes,by]=q,id="q"+qid,[c,tint]=SECTION_COLORS[sec],k=ART[id],child=qid.endsWith("b"),tilt=child?0:((n++%3)-1)*0.6;
-return`<div class="q${child?" child":""}" id="${id}" style="--c:${c};--tint:${tint};--tilt:${tilt}deg;--hov:${-tilt||.5}deg"><div class="art">${sprite(id)}</div><div><div class="qhead"><span class="tags"><span class="qno">#${qid}</span>${child?'<span class="bonus">2X BONUS</span>':""}</span>${by?`<span class="by">Suggested by <b>${esc(by)}</b></span>`:""}</div><h3 class="qt" id="${id}t">${esc(title)}</h3><p class="crit" id="${id}x"><b>Resolves YES if</b>${esc(crit)}</p>${notes.length?`<ul>${notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t ${id}x"><label class="read"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="--" aria-labelledby="${id}t ${id}x"><span>%</span></label><button class="link" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
+return`<div class="q${child?" child":""}" id="${id}" style="--c:${c};--tint:${tint};--tilt:${tilt}deg;--hov:${-tilt||.5}deg"><div class="art">${sprite(id)}</div><div><div class="qhead"><span class="tags"><span class="qno">#${DISP[qid]}</span>${child?'<span class="bonus">2X BONUS</span>':""}</span>${by?`<span class="by">Suggested by <b>${esc(by)}</b></span>`:""}</div><h3 class="qt" id="${id}t">${esc(title)}</h3><p class="crit" id="${id}x"><b>Resolves YES if</b>${esc(crit)}</p>${notes.length?`<ul>${notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t ${id}x"><label class="read"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="--" aria-labelledby="${id}t ${id}x"><span>%</span></label><button class="link" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
 $("segs").innerHTML=ids.map(()=>"<i></i>").join("");
 const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".q").forEach(el=>io?io.observe(el):el.classList.add("in"));
@@ -390,13 +395,13 @@ $("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).
 const rows=ps.map(p=>({...p,s:score(p.o)})).sort((a,b)=>(a.s??0)-(b.s??0)||a.n.localeCompare(b.n));
 $("tbl").tBodies[0].innerHTML=rows.map(p=>`<tr><td>${done?1+rows.filter(x=>x.s<p.s-1e-9).length:"–"}</td><td>${esc(p.n)}</td><td class="r">${p.s===null?"–":p.s.toFixed(3)}</td></tr>`).join("");
 const cur=$("hl").value;$("hl").innerHTML='<option value="">Nobody</option>'+ps.map(p=>`<option>${esc(p.n)}</option>`).join("");$("hl").value=ps.some(p=>p.n===cur)?cur:ps.some(p=>p.n===draft.n.trim())?draft.n.trim():"";
-$("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>#${q[0]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
+$("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
 $("hl").addEventListener("change",drawSt);
 const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
 const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
-const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${q[0]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
+const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
 const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
@@ -418,7 +423,7 @@ $("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":
 $("dr").addEventListener("input",demo);demo();
 $("cheat").innerHTML=[0,10,30,50,70,90,100].map(p=>`<tr><td>${p}%</td><td class="r">${f2(pen(p,1))}</td><td class="r">${f2(pen(p,0))}</td></tr>`).join("");
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
-const gate=!named()&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
+const gate=!named()&&h!=="organizer"&&h!=="rules";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}if(named())greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
 for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=v!==h;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.hash==="#"+h);useView()};
 addEventListener("hashchange",()=>{go();scrollTo(0,0)});
