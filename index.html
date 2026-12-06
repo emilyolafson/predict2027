@@ -4,12 +4,12 @@
 <meta name="description" content="Predict what AI does in 2027. Top three split the pot 60/30/10.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23b6f22a'/><path d='M1 2h2v1H2v1h1v1H1V4h1V3H1zM4 2h3v1H6v3H5V3H4z' fill='%2315171f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* LOOK  arcade card table on white: lime + ink, with pink / blue / amber accents.
    TYPE  Pixelify Sans for UI, VT323 for every number, Space Grotesk for reading. */
 :root{color-scheme:light;--bg:#f4f6ee;--ink:#15171f;--soft:#5b6070;--line:#15171f22;--lime:#b6f22a;--lime2:#5f9f14;--pink:#ff4f9a;--blue:#3d6dff;--amber:#ffd23f;--card:#fff;--lcd:#14180c;
---px:"Pixelify Sans",ui-monospace,monospace;--num:"VT323",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif;--caps:"Silkscreen",ui-monospace,monospace}
+--px:"Pixelify Sans",ui-monospace,monospace;--num:"VT323",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif;--caps:"VT323",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);background:var(--bg);overflow-x:clip;min-height:100vh}
@@ -22,7 +22,7 @@ p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}a{color:var
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.btn{font-family:var(--caps);font-weight:700;font-size:17px;min-height:46px;padding:8px 20px;border:3px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;letter-spacing:.03em}
+.btn{font-family:var(--caps);font-weight:400;font-size:22px;min-height:46px;padding:8px 20px;border:3px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;letter-spacing:.03em}
 .btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.go{background:var(--lime)}
@@ -34,15 +34,15 @@ input[type=text],select,textarea{background:#fff;border:3px solid var(--ink);bor
 header.wrap{padding-top:18px;padding-bottom:8px;max-width:1100px}
 .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px}
-.brand h1{font-family:var(--caps);font-size:19px;text-transform:uppercase;letter-spacing:.06em}
+.brand h1{font-family:var(--caps);font-weight:400;font-size:25px;text-transform:uppercase;letter-spacing:.06em}
 .brand .chip{width:28px;height:28px;flex:none;image-rendering:pixelated}
 .cursor{display:inline-block;width:.55em;height:1em;background:var(--lime2);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .stats{display:flex;flex-wrap:wrap;gap:10px}
 .lcd{background:var(--lcd);color:var(--lime);border-radius:10px;padding:6px 14px 8px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;gap:0}
-.lcd small{font:700 12px var(--caps);letter-spacing:.12em;color:#c9f27a99;text-transform:uppercase}
+.lcd small{font:400 16px var(--caps);letter-spacing:.12em;color:#c9f27a99;text-transform:uppercase}
 .lcd b{font:400 34px/0.9 var(--num);text-shadow:0 0 10px #b6f22a88}
-.lcd .split{font:700 12px/1.2 var(--caps);color:#fff;letter-spacing:.08em}
+.lcd .split{font:400 16px/1.2 var(--caps);color:#fff;letter-spacing:.08em}
 .lcd.pink b{color:var(--pink);text-shadow:0 0 10px #ff4f9a88}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 nav a{font:700 15px var(--px);color:var(--ink);text-decoration:none;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);letter-spacing:.04em}
@@ -51,11 +51,11 @@ nav a.on{background:var(--ink);color:var(--lime)}
 /* player select */
 #v-start .wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding-block:24px 80px;position:relative}
 .select-card{position:relative;width:min(640px,100%);background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--lime),10px 10px 0 4px var(--ink);padding:clamp(24px,5vw,44px);animation:deal .6s cubic-bezier(.2,1.4,.4,1) both}
-.select-card .kicker{font:700 13px var(--caps);letter-spacing:.2em;color:var(--lime2)}
+.select-card .kicker{font:400 17px var(--caps);letter-spacing:.2em;color:var(--lime2)}
 .select-card h2{font-size:clamp(40px,9vw,72px);margin:6px 0 22px}
 .select-card h2 span{color:var(--pink)}
 .pick-row{display:grid;gap:14px}
-#who-sel,#who-new{width:100%;font:700 clamp(22px,4vw,30px) var(--caps);min-height:76px;padding:10px 54px 10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+#who-sel,#who-new{width:100%;font:400 clamp(29px,4vw,39px) var(--caps);min-height:76px;padding:10px 54px 10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
 #who-sel{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z' fill='%2315171f'/%3E%3C/svg%3E") no-repeat right 18px center/22px 13px}
 #who-sel:focus,#who-new:focus{outline:0;box-shadow:0 6px 0 var(--ink),0 0 0 6px var(--lime)}
 #who-new{cursor:text}
@@ -69,7 +69,7 @@ nav a.on{background:var(--ink);color:var(--lime)}
 .hello h2{font-size:clamp(30px,6vw,46px)}
 .hello h2 .nm{background:var(--lime);padding:0 8px;border-radius:6px;box-shadow:0 4px 0 var(--ink);border:3px solid var(--ink);display:inline-block;transform:rotate(-1.5deg)}
 .intro{color:var(--soft)}
-.sec{display:inline-flex;align-items:center;gap:10px;margin:40px 0 14px;font:700 19px var(--caps);letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);background:var(--c)}
+.sec{display:inline-flex;align-items:center;gap:10px;margin:40px 0 14px;font:400 25px var(--caps);letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);background:var(--c)}
 .q{--c:var(--lime);position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:18px 18px 16px;margin:0 0 18px;box-shadow:6px 6px 0 var(--c),6px 6px 0 3px var(--ink);transition:transform .2s cubic-bezier(.2,1.5,.4,1),box-shadow .2s;opacity:0;transform:translateY(28px) rotate(var(--tilt,0deg))}
 .q.in{opacity:1;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
 .q.in:hover{transform:translateY(-3px) rotate(var(--hov,.4deg))}
@@ -79,15 +79,15 @@ nav a.on{background:var(--ink);color:var(--lime)}
 .art.wide img{width:170px;height:170px;position:absolute;left:-74px;top:-34px;transform-origin:70% 50%}
 .qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
 .qno{font:400 30px/0.8 var(--num);background:var(--ink);color:var(--lime);padding:3px 8px 1px;border-radius:6px}
-.bonus{font:700 12px var(--caps);letter-spacing:.1em;background:var(--pink);color:#fff;border:2px solid var(--ink);padding:2px 8px;border-radius:999px;animation:wobble 2.4s ease-in-out infinite}
+.bonus{font:400 16px var(--caps);letter-spacing:.1em;background:var(--pink);color:#fff;border:2px solid var(--ink);padding:2px 8px;border-radius:999px;animation:wobble 2.4s ease-in-out infinite}
 @keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}}
 .qhead{justify-content:space-between}
 .qhead .tags{display:flex;align-items:center;gap:8px}
-.by{font:400 13px var(--caps);letter-spacing:.04em;color:var(--soft);background:#f2f4ec;border:2px solid #15171f26;border-radius:999px;padding:2px 10px}
+.by{font:400 17px var(--caps);letter-spacing:.04em;color:var(--soft);background:#f2f4ec;border:2px solid #15171f26;border-radius:999px;padding:2px 10px}
 .by b{color:var(--ink)}
 .qt{font:700 clamp(21px,3vw,26px)/1.1 var(--px);margin:2px 0 10px}
 .crit{font-size:15px;line-height:1.45;background:var(--tint);border-left:4px solid var(--ink);border-radius:4px 10px 10px 4px;padding:8px 12px;margin:0}
-.crit b{display:block;font:700 13px var(--caps);letter-spacing:.14em;color:var(--soft);margin-bottom:2px}
+.crit b{display:block;font:400 17px var(--caps);letter-spacing:.14em;color:var(--soft);margin-bottom:2px}
 .q.child{margin-left:72px;--tilt:0deg!important}
 .q.child::before{content:"";position:absolute;left:-46px;top:-24px;width:40px;height:72px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);border-bottom-left-radius:14px}
 .q.child .art{width:84px;height:84px}.q.child .art img{width:66px;height:66px}
@@ -136,23 +136,24 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 @media (max-width:700px){.steps{grid-template-columns:1fr 1fr}}
 .steps li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:4px}
 .steps li:nth-child(1){background:#f1fbd9}.steps li:nth-child(2){background:#fff6d6}.steps li:nth-child(3){background:#e3eaff}.steps li:nth-child(4){background:#ffe2ee}
-.stepic{font-size:34px;line-height:1}.steps b{font:700 15px var(--caps);letter-spacing:.04em}.steps span:last-child{font-size:15px;color:var(--soft)}
+.stepic{font-size:34px;line-height:1}.steps b{font:400 20px var(--caps);letter-spacing:.04em}.steps span:last-child{font-size:15px;color:var(--soft)}
 .lowest{display:flex;gap:14px;align-items:center;margin:26px 0 4px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 5px 0 var(--lime2)}
-.lowest>span{font-size:40px}.lowest b{display:block;font:700 clamp(22px,4vw,32px) var(--caps);color:var(--lime);letter-spacing:.04em}
+.lowest>span{font-size:40px}.lowest b{display:block;font:400 clamp(29px,4vw,42px) var(--caps);color:var(--lime);letter-spacing:.04em}
 .demo{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:16px;margin:12px 0}
 .demo .read output{font:400 34px var(--num);color:var(--lime);min-width:2.2ch;text-align:right}
-.cheat th{font:700 13px var(--caps)!important}
+.cheat th{font:400 17px var(--caps)!important}
 .twox .bonus{flex-shrink:0;white-space:nowrap}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out.yes{background:#f1fbd9}.out.no{background:#ffe2ee}
-.out small{font:700 12px var(--caps);letter-spacing:.1em;text-transform:uppercase}
+.out small{font:400 16px var(--caps);letter-spacing:.1em;text-transform:uppercase}
 .pen{font:400 44px/1 var(--num);margin:6px 0}
 .bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
 .math{font:400 19px var(--num);color:var(--soft);margin-top:6px}
 .cheat{max-width:460px;margin:8px 0}.cheat td{padding:6px 8px}
 .twox{display:flex;gap:14px;align-items:flex-start;background:#ffe2ee;border:3px solid var(--ink);border-radius:14px;padding:14px}.twox p{margin:0}
 @media (max-width:560px){.outs{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:700 13px var(--caps);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
+.crit b,.by,.bonus,.kicker,.lcd small,.lcd .split,.steps b,.out small,th,.btn,.sec,.qno{text-transform:uppercase}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:400 17px var(--caps);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
 #tbl td:first-child{font:400 34px/1 var(--num);width:56px;color:var(--lime2)}
 .strip{border-top:2px solid var(--line);padding:16px 0}.strip p{margin:0;font-weight:600;max-width:none}
 .line{position:relative;height:30px;margin:10px 10px 0;border-bottom:3px solid var(--ink)}
@@ -264,7 +265,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 const Q=[
 // [id, headline, resolves-yes-if criteria, fine print, suggested by]
 ["Science and capabilities"],
-["4", "AI makes GTA 6 from one prompt", "An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of GTA 6. The public can play it, and it gets a Metacritic critic score of at least 80 from 10 or more professional critics.", [], ""],
+["4", "AI makes a GTA-level game from one prompt", "An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of a Grand Theft Auto game. The public can play it, and it gets a Metacritic critic score of at least 80 from 10 or more professional critics.", [], ""],
 ["5", "We can talk to whales or dolphins", "A peer-reviewed paper published in 2027 reports that wild whales or dolphins responded as predicted to a call an AI model created. The paper must say what response was predicted before the call was played, such as approaching, diving or a specific call back. Replaying or editing a recording doesn't count, and neither do preprints.", [], "Nate"],
 ["6", "First AI-designed drug approved", "The FDA gives full or accelerated approval to at least one of these AI-designed drugs in 2027: zovegalisib, GB-0895, rentosertib or REC-4881.", ["Zovegalisib (Relay), breast cancer: in Phase 3, with FDA breakthrough status", "GB-0895 (Generate), severe asthma: in Phase 3, results expected 2028 or later", "Rentosertib (Insilico), lung fibrosis: in Phase 3, results expected 2029 or later", "REC-4881 (Recursion), inherited colon polyps (FAP): Phase 3 planned for late 2027", "Zasocitinib doesn't count, because it was designed mainly with physics simulations"], "Ashley"],
 ["2","AI speeds up AI research 4x","By March 31, 2027, an independent evaluation (such as METR) gives a point estimate that a frontier AI lab's rate of capability improvement is at least 4x its historical rate.",["METR's November 2026 report estimated 1.9x for Anthropic","Historical rate means March 2024 to October 2025"],""],
