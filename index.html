@@ -140,7 +140,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 html.modal-open,html.modal-open body{overflow:hidden}
 @media (max-width:560px){#howto{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}#howto .hw{padding:16px 16px 28px}#howto .steps{gap:8px}#howto .steps li{padding:10px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}#howto .stepic{font-size:26px}#howto .steps li span:last-child{flex-basis:100%}#howto .lowest b{font-size:24px}#howto .range3{grid-template-columns:repeat(3,1fr);gap:6px}#howto .range3 b{font-size:28px}#howto .range3 span{font-size:12px}#howto .hwbtns{padding:4px 0 0}}
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
-#howto .lowest{margin:10px 0 12px}.fn{font-size:13px;color:var(--soft);margin:-4px 0 8px}
+#howto .lowest{margin:10px 0 12px}.out{position:relative}.perfect{position:absolute;top:10px;right:10px;font:400 18px var(--caps);text-transform:uppercase;background:var(--lime);border:2px solid var(--ink);border-radius:8px;padding:0 8px;opacity:0;transform:scale(.6) rotate(-6deg);transition:.2s;pointer-events:none}.perfect.on{opacity:1;transform:scale(1) rotate(-4deg);animation:wobble 1.6s ease-in-out infinite}
+.fn{font-size:13px;color:var(--soft);margin:-4px 0 8px}
 .confused{display:block;width:100%;margin-top:12px;background:#fff6d6;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font:700 16px var(--sans);text-align:left;cursor:pointer;color:var(--ink)}.confused:hover{background:#ffd23f}
 #try{scroll-margin-top:16px}
 .exq{margin-bottom:12px}.exq h3{font:400 clamp(24px,3.4vw,30px)/1.05 var(--caps);margin:8px 0 4px}.exq p{margin:0;font-size:15px;color:var(--soft)}
@@ -284,8 +285,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3><p>Resolves YES if, before September 1, 2027, seven days pass in a row with no mention of AI by Emily, as verified by friends.</p></div>
 <div class="set"><input type="range" id="dr" min="0" max="100" value="70" aria-label="Example prediction"><label class="read"><output id="dn">70</output><span>%</span></label></div>
 <div class="outs">
-<div class="out yes"><small>If it happens</small><div class="pen" id="dy"></div><div class="bar"><i id="by"></i></div><div class="math" id="my"></div></div>
-<div class="out no"><small>If it doesn't</small><div class="pen" id="dno"></div><div class="bar"><i id="bn"></i></div><div class="math" id="mn"></div></div>
+<div class="out yes"><small>If it happens</small><div class="pen" id="dy"></div><span class="perfect" id="py">⭐ Perfect score</span><div class="bar"><i id="by"></i></div><div class="math" id="my"></div></div>
+<div class="out no"><small>If it doesn't</small><div class="pen" id="dno"></div><span class="perfect" id="pn">⭐ Perfect score</span><div class="bar"><i id="bn"></i></div><div class="math" id="mn"></div></div>
 </div>
 <p class="soft" id="dtip"></p>
 </div>
@@ -512,7 +513,7 @@ const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
 const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
 const demo=()=>{const p=+$("dr").value;$("dn").value=p;const a=pen(p,1),b=pen(p,0);
-$("dy").textContent=f2(a);$("dno").textContent=f2(b);$("by").style.width=a*100+"%";$("bn").style.width=b*100+"%";
+$("dy").textContent=f2(a);$("py").classList.toggle("on",p===100);$("pn").classList.toggle("on",p===0);$("dno").textContent=f2(b);$("by").style.width=a*100+"%";$("bn").style.width=b*100+"%";
 $("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;$("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
 $("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":p>50?`You're betting it happens. Right costs ${f2(a)}, wrong costs ${f2(b)}.`:`You're betting it doesn't. Right costs ${f2(b)}, wrong costs ${f2(a)}.`};
 $("dr").addEventListener("input",demo);demo();
