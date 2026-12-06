@@ -167,7 +167,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .cheat th{font:400 17px var(--caps)!important}
 .twox .bonus{flex-shrink:0;white-space:nowrap}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out{background:#fffbea;transition:background-color .35s ease,border-color .35s ease}.out.good{background:#e6f9c4}.out.bad{background:#ffe2e2}.pen{transition:color .3s}.pen.ouch{color:#b3122e}
+.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out{background:#fffbea;transition:background-color .35s ease,border-color .35s ease}.out.good{background:#e6f9c4}.out.bad{background:#ffe2e2}.ys{display:block;margin-top:8px;font:400 14px var(--caps);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.out .pen{margin:0 0 2px}
+.pen{transition:color .3s}.pen.ouch{color:#b3122e}
 .out small{display:block;font:400 22px/1.05 var(--caps);text-transform:uppercase}.out em{display:block;font-style:italic;font-weight:400;font-size:15px;color:var(--soft);margin-top:4px}
 .pen{font:400 44px/1 var(--num);margin:6px 0}
 .out .bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.out .bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
@@ -505,8 +506,8 @@ const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">E
 <div class="set"><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
 <div class="outs">
-<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><div class="pen dy"></div><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
-<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><div class="pen dno"></div><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div><div class="bar"><i class="bn"></i></div><div class="math mn"></div></div>
+<div class="out yes"><small>If Emily pulls it off</small><span class="ys">Your score</span><div class="pen dy"></div><em>Good for her!</em><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
+<div class="out no"><small>If she doesn't</small><span class="ys">Your score</span><div class="pen dno"></div><em>Not shocking ❤️</em><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div><div class="bar"><i class="bn"></i></div><div class="math mn"></div></div>
 </div><p class="soft dtip"></p>`;
 for(const box of document.querySelectorAll("[data-demo]")){box.innerHTML=DEMO;const q=c=>box.querySelector("."+c);
 const demo=()=>{const p=+q("dr").value;q("dn").value=p;const a=pen(p,1),b=pen(p,0);
