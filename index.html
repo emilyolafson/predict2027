@@ -142,7 +142,15 @@ html.modal-open,html.modal-open body{overflow:hidden}
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
 #howto .lowest{margin:10px 0 12px}.out{position:relative}.perfect{position:absolute;top:10px;right:10px;font:400 18px var(--caps);text-transform:uppercase;background:var(--lime);border:2px solid var(--ink);border-radius:8px;padding:0 8px;opacity:0;transform:scale(.6) rotate(-6deg);transition:.2s;pointer-events:none}.perfect.worst{background:#ff4f9a;color:#fff}
 .perfect.on{opacity:1;transform:scale(1) rotate(-4deg);animation:wobble 1.6s ease-in-out infinite}
+.rng{position:relative;padding-top:26px}
+.drag{position:absolute;top:0;left:70%;transform:translateX(-50%);white-space:nowrap;font:400 17px var(--caps);text-transform:uppercase;background:var(--ink);color:var(--lime);padding:1px 9px;border-radius:8px;pointer-events:none;animation:nudge 1.4s ease-in-out infinite;transition:opacity .3s}
+.drag::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@keyframes nudge{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 8px))}75%{transform:translateX(calc(-50% + 8px))}}
+.touched .drag{opacity:0;animation:none}
+[data-demo]:not(.touched) .dr::-webkit-slider-thumb{animation:thumbpulse 1.4s ease-in-out infinite}
+@keyframes thumbpulse{0%,100%{box-shadow:0 0 0 0 #b6f22a00}50%{box-shadow:0 0 0 8px #b6f22a88}}
 .ends2{display:flex;justify-content:space-between;gap:10px;margin:4px 82px 0 0;font-size:13px;color:var(--soft)}.ends2 b{font:400 18px var(--num);color:var(--ink);margin-right:4px}.ends2 span:last-child{text-align:right}
+#howto .hw{position:relative}#howto .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:3px solid var(--ink);border-radius:10px;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 #howto .lead{margin:0 0 12px;font-size:16px}#howto .demo{margin:0}
 .slot{position:relative;height:30px;margin:2px 0 4px}.out .perfect{position:absolute;left:0;top:2px;display:inline-block;width:max-content;max-width:100%;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1);animation:none}.out .perfect.on{opacity:1;transform:none;animation:wobble 2.4s ease-in-out .5s infinite}
 @media (max-width:560px){.out small{font-size:17px}.outs{grid-template-columns:1fr 1fr!important;gap:8px}.out{padding:10px}.out em{font-size:13px;font-weight:400}.pen{font-size:36px}.math{font-size:14px}.exq p{font-size:13px}.out .perfect{font-size:14px;max-width:100%}}
@@ -244,7 +252,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <p id="startMsg" role="status"></p>
 </form></div></section>
 
-<dialog id="howto" aria-labelledby="howtoH"><div class="hw">
+<dialog id="howto" aria-labelledby="howtoH"><div class="hw"><button class="x" id="howtoX" type="button" aria-label="Close">✕</button>
 <h2 id="howtoH">How scoring works</h2>
 <p class="lead"><b>Lowest score wins.</b> For each prediction, slide your odds from 0 to 100%. The closer you are to what actually happens, the smaller your penalty. Try it:</p>
 <div class="demo" data-demo></div>
@@ -252,7 +260,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 </div></dialog>
 <section id="v-picks"><div class="wrap">
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
-<p class="intro">How likely is each one, from 0 to 100%? Drag the slider or type a number. Blanks count as 50%. Unless it says otherwise, it has to happen in 2027.</p>
+
 <div id="list"></div>
 <div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Sunday, December 13. Your latest submission counts.</p></div>
 </div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span><span id="sstat"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
@@ -433,8 +441,11 @@ let jumpTo=null;
 const toTop=()=>{const land=()=>{if(jumpTo){$(jumpTo).scrollIntoView({block:"start"})}else scrollTo(0,0)};land();requestAnimationFrame(()=>{land();setTimeout(land,80)})};
 const openHowto=()=>{document.documentElement.classList.add("modal-open");const d=$("howto");d.showModal();d.scrollTop=0;$("howtoGo").focus({preventScroll:true})};
 $("howto").addEventListener("close",()=>{document.documentElement.classList.remove("modal-open");toTop()});
-$("howtoGo").addEventListener("click",()=>$("howto").close());
-$("howtoRules").addEventListener("click",()=>$("howto").close());
+let toRules=false;const closeHowto=()=>$("howto").close();
+$("howtoGo").addEventListener("click",closeHowto);$("howtoX").addEventListener("click",closeHowto);
+$("howtoRules").addEventListener("click",()=>{toRules=true;closeHowto()});
+$("howto").addEventListener("click",e=>{if(e.target===$("howto"))closeHowto()});
+$("howto").addEventListener("close",()=>{if(!toRules&&location.hash!=="#picks")location.hash="picks";toRules=false});
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
@@ -503,7 +514,7 @@ const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
 const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
 const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3><p>Resolves YES if, before September 1, 2027, seven days pass in a row with no mention of AI by Emily, as verified by friends.</p></div>
-<div class="set"><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"><label class="read"><output class="dn">70</output><span>%</span></label></div>
+<div class="set"><div class="rng"><span class="drag" aria-hidden="true">👈 Drag me 👉</span><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"></div><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
 <div class="outs">
 <div class="out yes"><small>If Emily pulls it off</small><span class="ys">Your score</span><div class="pen dy"></div><em>Good for her!</em><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
@@ -515,7 +526,7 @@ q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("o
 const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",v>.25)};tone(q("yes"),a);tone(q("no"),b);q("dy").classList.toggle("ouch",a>=.5);q("dno").classList.toggle("ouch",b>=.5);
 q("by").style.width=a*100+"%";q("bn").style.width=b*100+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
 q("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":p>50?`You're betting she does it. Right costs ${f2(a)}, wrong costs ${f2(b)}.`:`You're betting she doesn't. Right costs ${f2(b)}, wrong costs ${f2(a)}.`};
-q("dr").addEventListener("input",demo);demo()}
+q("dr").addEventListener("input",()=>{box.classList.add("touched");demo()});demo()}
 $("cheat").innerHTML=[0,10,30,50,70,90,100].map(p=>`<tr><td>${p}%</td><td class="r">${f2(pen(p,1))}</td><td class="r">${f2(pen(p,0))}</td></tr>`).join("");
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
 const gate=!named()&&h!=="organizer"&&h!=="rules";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}if(named())greet();
