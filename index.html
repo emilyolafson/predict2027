@@ -4,12 +4,12 @@
 <meta name="description" content="Predict what AI does in 2027. Top three split the pot 60/30/10.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23b6f22a'/><path d='M1 2h2v1H2v1h1v1H1V4h1V3H1zM4 2h3v1H6v3H5V3H4z' fill='%2315171f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Chakra+Petch:wght@600;700&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* LOOK  arcade card table on white: lime + ink, with pink / blue / amber accents.
    TYPE  Pixelify Sans for UI, VT323 for every number, Space Grotesk for reading. */
 :root{color-scheme:light;--bg:#f4f6ee;--ink:#15171f;--soft:#5b6070;--line:#15171f22;--lime:#b6f22a;--lime2:#5f9f14;--pink:#ff4f9a;--blue:#3d6dff;--amber:#ffd23f;--card:#fff;--lcd:#14180c;
---px:"Pixelify Sans",ui-monospace,monospace;--num:"VT323",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif;--caps:"Chakra Petch","Space Grotesk",system-ui,sans-serif}
+--px:"Pixelify Sans",ui-monospace,monospace;--num:"VT323",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif;--caps:"Silkscreen",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);background:var(--bg);overflow-x:clip;min-height:100vh}
@@ -40,7 +40,7 @@ header.wrap{padding-top:18px;padding-bottom:8px;max-width:1100px}
 @keyframes blink{50%{opacity:0}}
 .stats{display:flex;flex-wrap:wrap;gap:10px}
 .lcd{background:var(--lcd);color:var(--lime);border-radius:10px;padding:6px 14px 8px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;gap:0}
-.lcd small{font:700 11px var(--caps);letter-spacing:.12em;color:#c9f27a99;text-transform:uppercase}
+.lcd small{font:700 12px var(--caps);letter-spacing:.12em;color:#c9f27a99;text-transform:uppercase}
 .lcd b{font:400 34px/0.9 var(--num);text-shadow:0 0 10px #b6f22a88}
 .lcd .split{font:700 12px/1.2 var(--caps);color:#fff;letter-spacing:.08em}
 .lcd.pink b{color:var(--pink);text-shadow:0 0 10px #ff4f9a88}
@@ -81,8 +81,19 @@ nav a.on{background:var(--ink);color:var(--lime)}
 .qno{font:400 30px/0.8 var(--num);background:var(--ink);color:var(--lime);padding:3px 8px 1px;border-radius:6px}
 .bonus{font:700 12px var(--caps);letter-spacing:.1em;background:var(--pink);color:#fff;border:2px solid var(--ink);padding:2px 8px;border-radius:999px;animation:wobble 2.4s ease-in-out infinite}
 @keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}}
-.q .t{font-weight:500;font-size:17px;margin:0;max-width:none}
-.q ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)}
+.qhead{justify-content:space-between}
+.qhead .tags{display:flex;align-items:center;gap:8px}
+.by{font:400 13px var(--caps);letter-spacing:.04em;color:var(--soft);background:#f2f4ec;border:2px solid #15171f26;border-radius:999px;padding:2px 10px}
+.by b{color:var(--ink)}
+.qt{font:700 clamp(21px,3vw,26px)/1.1 var(--px);margin:2px 0 10px}
+.crit{font-size:15px;line-height:1.45;background:var(--tint);border-left:4px solid var(--ink);border-radius:4px 10px 10px 4px;padding:8px 12px;margin:0}
+.crit b{display:block;font:700 13px var(--caps);letter-spacing:.14em;color:var(--soft);margin-bottom:2px}
+.q.child{margin-left:72px;--tilt:0deg!important}
+.q.child::before{content:"";position:absolute;left:-46px;top:-24px;width:40px;height:72px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);border-bottom-left-radius:14px}
+.q.child .art{width:84px;height:84px}.q.child .art img{width:66px;height:66px}
+.q.child{grid-template-columns:84px minmax(0,1fr)}
+.q.child .qt{color:var(--pink)}
+.q ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;margin-top:14px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0;--v:50%}
 input[type=range]::-webkit-slider-runnable-track{height:16px;border:3px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--fill,#dfe3d6) var(--v),#fff var(--v))}
@@ -118,6 +129,27 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 /* standings, rules, organizer */
 .page{padding-bottom:70px}
 .page h2{font-size:30px;margin:34px 0 8px}
+.rules h2{margin-top:34px}
+.rules a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.steps li{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:4px}
+.steps li:nth-child(1){background:#f1fbd9}.steps li:nth-child(2){background:#fff6d6}.steps li:nth-child(3){background:#e3eaff}.steps li:nth-child(4){background:#ffe2ee}
+.stepic{font-size:34px;line-height:1}.steps b{font:700 15px var(--caps);letter-spacing:.04em}.steps span:last-child{font-size:15px;color:var(--soft)}
+.lowest{display:flex;gap:14px;align-items:center;margin:26px 0 4px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 5px 0 var(--lime2)}
+.lowest>span{font-size:40px}.lowest b{display:block;font:700 clamp(22px,4vw,32px) var(--caps);color:var(--lime);letter-spacing:.04em}
+.demo{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:16px;margin:12px 0}
+.demo .read output{font:400 34px var(--num);color:var(--lime);min-width:2.2ch;text-align:right}
+.cheat th{font:700 13px var(--caps)!important}
+.twox .bonus{flex-shrink:0;white-space:nowrap}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out.yes{background:#f1fbd9}.out.no{background:#ffe2ee}
+.out small{font:700 12px var(--caps);letter-spacing:.1em;text-transform:uppercase}
+.pen{font:400 44px/1 var(--num);margin:6px 0}
+.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
+.math{font:400 19px var(--num);color:var(--soft);margin-top:6px}
+.cheat{max-width:460px;margin:8px 0}.cheat td{padding:6px 8px}
+.twox{display:flex;gap:14px;align-items:flex-start;background:#ffe2ee;border:3px solid var(--ink);border-radius:14px;padding:14px}.twox p{margin:0}
+@media (max-width:560px){.outs{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:700 13px var(--caps);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
 #tbl td:first-child{font:400 34px/1 var(--num);width:56px;color:var(--lime2)}
 .strip{border-top:2px solid var(--line);padding:16px 0}.strip p{margin:0;font-weight:600;max-width:none}
@@ -125,8 +157,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .dot{position:absolute;bottom:-10px;width:16px;height:16px;margin-left:-8px;border-radius:4px;background:var(--ink);opacity:.35}.dot.me{background:var(--pink);opacity:1;width:22px;height:22px;margin-left:-11px;bottom:-13px;z-index:1;border:3px solid var(--ink)}
 .ends{display:flex;justify-content:space-between;font:400 18px var(--num);color:var(--soft);margin-top:12px}
 
-@media (max-width:560px){.q{grid-template-columns:1fr;gap:10px}.art{width:76px;height:76px}.art svg{width:60px;height:60px}.art img{width:62px;height:62px}.art.wide img{width:90px;height:90px;left:-26px;top:-6px}.set{grid-template-columns:minmax(0,1fr) auto}.set .link{grid-column:1/-1;justify-self:start;min-height:0;padding:0}}
+@media (max-width:560px){.q,.q.child{grid-template-columns:1fr;gap:10px}.q.child{margin-left:28px}.q.child::before{left:-24px;width:20px}.art{width:76px;height:76px}.art svg{width:60px;height:60px}.art img{width:62px;height:62px}.art.wide img{width:90px;height:90px;left:-26px;top:-6px}.set{grid-template-columns:minmax(0,1fr) auto}.set .link{grid-column:1/-1;justify-self:start;min-height:0;padding:0}}
 
+.car{position:absolute;left:-92px;top:6px;width:190px;height:86px;overflow:visible}
+.car .wheel{transform-box:fill-box;transform-origin:center;animation:spinw .5s linear infinite}@keyframes spinw{to{transform:rotate(360deg)}}
+@media (max-width:560px){.car{left:-40px;top:-4px;width:140px;height:64px}}
 /* art motion */
 .m-wiggle{animation:wiggle 1.4s ease-in-out infinite}@keyframes wiggle{25%{transform:rotate(-8deg) scaleX(1.05)}75%{transform:rotate(8deg) scaleX(.95)}}
 .m-spin{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
@@ -139,7 +174,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .m-sway{animation:sway 2.6s ease-in-out infinite;transform-origin:50% 5%}@keyframes sway{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
 .m-pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 6px #ff4f9a)}}
 .m-shake{animation:shake 2.4s ease-in-out infinite}@keyframes shake{0%,70%,100%{transform:none}75%{transform:translateX(-3px) rotate(-3deg)}85%{transform:translateX(3px) rotate(3deg)}}
-.m-drive{animation:drive 3.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes drive{0%,100%{transform:translateX(-14px)}45%,60%{transform:translateX(6px)}}
+.m-drive{animation:drive 3.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes drive{0%,100%{transform:translateX(-10px)}45%,60%{transform:translateX(8px)}}
 .m-zoom{animation:zoomy 1.8s ease-in-out infinite}@keyframes zoomy{50%{transform:translate(4px,-3px) rotate(-4deg)}}
 .m-sneak{animation:sneak 3.4s steps(6) infinite}@keyframes sneak{50%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.q{opacity:1;transform:none}}
@@ -175,12 +210,42 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <table id="tbl"><thead><tr><th>Rank</th><th>Player</th><th class="r">Score</th></tr></thead><tbody></tbody></table><p class="soft">Lower is better. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
 <h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
 
-<section id="v-rules" hidden><div class="wrap page"><h2>How scoring works</h2>
-<p>For each prediction, your penalty is the gap between your odds and what happened, squared. Say 70% and it happens: 0.3² = 0.09. Say 70% and it doesn't: 0.7² = 0.49. Your score is the average penalty, and <b>the lowest score wins</b>. This is called a Brier score.</p>
-<p>Your best strategy on each question is to say what you actually believe. Answering 0 or 100 to everything costs you badly on every confident miss.</p>
-<h2>Questions worth 2x</h2><p>Six bonus questions are marked 2x. They're scored separately from the question above them, and their penalty counts double, so being right helps twice as much and being wrong hurts twice as much.</p>
-<h2>The pot</h2><p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%. Pay Em directly.</p>
-<h2>Deadlines</h2><p>Submit your picks by the end of Saturday, December 12, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
+<section id="v-rules" hidden><div class="wrap page rules">
+<h2>How it works</h2>
+<ol class="steps">
+<li><span class="stepic">👤</span><b>1. Pick your name</b><span>From the dropdown on the picks page.</span></li>
+<li><span class="stepic">🎚️</span><b>2. Slide your odds</b><span>0% means "no way", 100% means "definitely". Say what you actually believe.</span></li>
+<li><span class="stepic">🚀</span><b>3. Hit submit</b><span>By Saturday, December 12. Submit again any time before then to change your picks.</span></li>
+<li><span class="stepic">🏆</span><b>4. Watch 2027 happen</b><span>Each question resolves YES or NO by December 31, 2027.</span></li>
+</ol>
+<p><a class="btn go" href="#picks">Make my picks →</a></p>
+
+<div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Every prediction earns a penalty, and you want as little as possible.</div></div>
+
+<h2>Try the scoring</h2>
+<p>Your penalty is the gap between your odds and what happened, squared. Drag the slider to see what each outcome would cost you.</p>
+<div class="demo">
+<div class="set"><input type="range" id="dr" min="0" max="100" value="70" aria-label="Example prediction"><label class="read"><output id="dn">70</output><span>%</span></label></div>
+<div class="outs">
+<div class="out yes"><small>If it happens</small><div class="pen" id="dy"></div><div class="bar"><i id="by"></i></div><div class="math" id="my"></div></div>
+<div class="out no"><small>If it doesn't</small><div class="pen" id="dno"></div><div class="bar"><i id="bn"></i></div><div class="math" id="mn"></div></div>
+</div>
+<p class="soft" id="dtip"></p>
+</div>
+<table class="cheat"><thead><tr><th>You said</th><th class="r">It happens</th><th class="r">It doesn't</th></tr></thead><tbody id="cheat"></tbody></table>
+<p class="soft">Your final score is the average penalty across all questions. Answering 0% or 100% everywhere is a trap: one confident miss costs a full point.</p>
+
+<h2>Bonus questions count 2x</h2>
+<div class="twox"><span class="bonus">2X BONUS</span><p>The six bonus questions hang off the question above them, like <b>"…for health reasons"</b> under <b>"Jensen Huang steps down"</b>. They're scored on their own, and their penalty counts <b>twice</b>. Say 70% and it doesn't happen: 0.49 on a normal question, <b>0.98</b> on a bonus.</p></div>
+
+<h2>Can I skip a question?</h2>
+<p>Yes. Leaving a question blank counts as 50%, which costs 0.25 whether it happens or not. That's the same as saying "no idea".</p>
+
+<h2>What counts</h2>
+<p>Events count if they happen between <b>December 13, 2026</b> (the day after picks close) and <b>December 31, 2027</b>, unless a question gives an earlier deadline.</p>
+
+<h2>The pot</h2><p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%.</p>
+</div></section>
 
 <section id="v-organizer" hidden><div class="wrap page">
 <p class="soft">Everything here is saved only in this browser. Nothing goes live until you download <b>results.json</b> and commit it to the site's repo.</p>
@@ -194,51 +259,52 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <script>
 {
 const Q=[
+// [id, headline, resolves-yes-if criteria, fine print, suggested by]
 ["Science and capabilities"],
-["1","A paper or preprint reports an AI model that explains at least 50% of the explainable variance (the part that isn't noise) in whole-brain C. elegans responses to stimulating neurons that were never stimulated in its training data.",["Based on feedback from Tyler"]],
-["2","A METR report published by March 31, 2027 gives a point estimate that a frontier AI lab's rate of capability improvement is at least 4x its historical rate.",["The November 2026 report estimated 1.9x for Anthropic","Historical rate means March 2024 to October 2025"]],
-["3","By June 30, 2027, OpenAI, Anthropic, Google, Meta or xAI officially announces that it has achieved recursive self-improvement.",["Must use the words \"recursive self-improvement\""]],
-["3b","By June 30, 2027, one of those labs officially announces that it has achieved artificial general intelligence.",["Must use the words \"artificial general intelligence\"","Suggested by Nate"]],
-["4","An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of GTA 6.",["The public can play it","Metacritic critic score of at least 80 from 10 or more professional critics"]],
-["5","A peer-reviewed paper reports that wild whales or dolphins responded as predicted to an AI-generated call, not simply a recording.",["The paper says an AI model created the call; replaying or editing a recording doesn't count","The paper says what response was predicted before playing it, such as approaching, diving or a specific call back","Published in a peer-reviewed journal or conference in 2027; preprints don't count","Suggested by Nate"]],
-["6","The FDA approves at least one of these AI-designed drugs in 2027.",["Zovegalisib (Relay), breast cancer: in Phase 3, with FDA breakthrough status","GB-0895 (Generate), severe asthma: in Phase 3, results expected 2028 or later","Rentosertib (Insilico), lung fibrosis: in Phase 3, results expected 2029 or later","REC-4881 (Recursion), inherited colon polyps (FAP): Phase 3 planned for late 2027","Full or accelerated approval counts. Zasocitinib doesn't, because it was designed mainly with physics simulations","Suggested by Ashley"]],
-["23","Someone proves that P ≠ NP: the proof is published in a peer-reviewed journal, or the Clay Mathematics Institute says the problem is solved.",["Preprints alone don't count","AI-assisted proofs count","Suggested by Nate"]],
-["24","A university in the top 50 of the QS World University Rankings 2027 announces it will close or phase out its mathematics department.",["Merging it into another department counts only if math stops being its own department","Suggested by parker"]],
-["25","A company launches the first piece of an orbital data center designed to grow to at least 1 megawatt of computing power.",["Single test satellites with a GPU on board, like Starcloud's in 2025, don't count","Suggested by parker"]],
+["4", "AI makes GTA 6 from one prompt", "An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of GTA 6. The public can play it, and it gets a Metacritic critic score of at least 80 from 10 or more professional critics.", [], ""],
+["5", "We can talk to whales or dolphins", "A peer-reviewed paper published in 2027 reports that wild whales or dolphins responded as predicted to a call an AI model created. The paper must say what response was predicted before the call was played, such as approaching, diving or a specific call back. Replaying or editing a recording doesn't count, and neither do preprints.", [], "Nate"],
+["6", "First AI-designed drug approved", "The FDA gives full or accelerated approval to at least one of these AI-designed drugs in 2027: zovegalisib, GB-0895, rentosertib or REC-4881.", ["Zovegalisib (Relay), breast cancer: in Phase 3, with FDA breakthrough status", "GB-0895 (Generate), severe asthma: in Phase 3, results expected 2028 or later", "Rentosertib (Insilico), lung fibrosis: in Phase 3, results expected 2029 or later", "REC-4881 (Recursion), inherited colon polyps (FAP): Phase 3 planned for late 2027", "Zasocitinib doesn't count, because it was designed mainly with physics simulations"], "Ashley"],
+["2","AI speeds up AI research 4x","By March 31, 2027, an independent evaluation (such as METR) gives a point estimate that a frontier AI lab's rate of capability improvement is at least 4x its historical rate.",["METR's November 2026 report estimated 1.9x for Anthropic","Historical rate means March 2024 to October 2025"],""],
+["3", "AI starts improving itself", "By June 30, 2027, OpenAI, Anthropic, Google, Meta or xAI officially announces that it has achieved \"recursive self-improvement\", using those exact words.", [], ""],
+["3b", "…and a lab declares AGI", "By June 30, 2027, one of those labs officially announces that it has achieved \"artificial general intelligence\", using those exact words.", [], "Nate"],
+["23", "P ≠ NP gets proven", "Someone proves that P ≠ NP, and the proof is published in a peer-reviewed journal or the Clay Mathematics Institute says the problem is solved. A preprint alone doesn't count. It still counts if AI helped find or write the proof.", [], "Nate"],
+["25", "Data center construction starts in orbit", "A company launches the first piece of an orbital data center designed to grow to at least 1 megawatt of computing power. Single test satellites with a GPU on board, like Starcloud's in 2025, don't count.", [], "parker"],
+["24", "A top university shuts down math", "A university in the top 50 of the QS World University Rankings 2027 announces it will close or phase out its mathematics department. A merger counts only if math stops being its own department.", [], "parker"],
+["1","Scientists use AI to predict worm behavior","A paper or preprint reports an AI model that explains at least 75% of the explainable variance (the part that isn't noise) in whole-brain C. elegans responses to stimulating neurons that were never stimulated in its training data.",[],"Tyler (feedback)"],
 ["Companies and markets"],
-["7","Anthropic withdraws a publicly released model from all customers by June 30, 2027.",[]],
-["8","Jensen Huang stops being Nvidia's CEO.",["Suggested by parker"]],
-["8b","Jensen Huang stops being Nvidia's CEO for health reasons, mental or physical.",[]],
-["9","Apple announces smart glasses at WWDC 2027 that can record both video and audio.",["They're rumored for WWDC, but it's unclear whether they'll record video"]],
-["10","OpenAI starts shipping its own hardware device to customers.",["Suggested by Ashley"]],
-["11","OpenAI shares start trading on a public exchange.",["Suggested by Nate and OJ"]],
-["11b","The S&P 500 closes at least 5% lower on OpenAI's first trading day or within the 4 trading days after, compared with its close the day before OpenAI started trading.",["Only counts if OpenAI starts trading in 2027","Suggested by OJ"]],
-["12","Tesla and SpaceX complete a merger.",["Announcing one isn't enough","Suggested by Ashley"]],
-["13","Anthropic closes a trading day with a market cap of at least $3 trillion.",["Suggested by Ashley"]],
-["14","The AI bubble pops: the Nasdaq-100 closes at least 30% below its highest earlier close in 2027.",["Uses Nasdaq's official daily closes; the high and the drop must both be in 2027, over any length of time","Suggested by parker and Ashley","parker: \"The AI bubble pops, the entire economy goes belly up, and we all cry about our 401k's\""]],
-["35","Muse financially ruins at least one person, with damages over $100,000.",["Must be reported by a major news outlet","Suggested by OJ"]],
-["26","Netflix releases a series that Netflix itself describes as made entirely or mostly with generative AI.",["Suggested by Ashley"]],
+["7","Anthropic pulls a model","By June 30, 2027, Anthropic withdraws a publicly released model from all customers.",[],""],
+["8","Jensen Huang steps down","Jensen Huang stops being Nvidia's CEO in 2027.",[],"parker"],
+["8b","…for health reasons","Jensen Huang stops being Nvidia's CEO for health reasons, mental or physical.",[],""],
+["9","Apple glasses that can film","Apple announces smart glasses at WWDC 2027 that can record both video and audio.",["They're rumored for WWDC, but it's unclear whether they'll record video"],""],
+["10","OpenAI ships its own gadget","OpenAI starts shipping its own hardware device to customers.",[],"Ashley"],
+["11","OpenAI goes public","OpenAI shares start trading on a public exchange.",[],"Nate and OJ"],
+["11b", "…and the market flinches", "OpenAI starts trading in 2027, and the S&P 500 closes at least 5% lower on its first trading day or within the 4 trading days after, compared with its close the day before.", [], "OJ"],
+["12", "Tesla and SpaceX merge", "Tesla and SpaceX complete a merger. Announcing one isn't enough.", [], "Ashley"],
+["13","Anthropic hits $3 trillion","Anthropic closes a trading day with a market cap of at least $3 trillion.",[],"Ashley"],
+["14", "The AI bubble pops", "The Nasdaq-100 closes at least 30% below its highest earlier close, with both the high and the drop in 2027, based on Nasdaq's official daily closes.", ["parker: \"The AI bubble pops, the entire economy goes belly up, and we all cry about our 401k's\""], "parker and Ashley"],
+["35", "Muse ruins someone", "A major news outlet reports that Muse financially ruined at least one person, with damages over $100,000.", [], "OJ"],
+["26","Netflix drops an AI series","Netflix releases a series that Netflix itself describes as made entirely or mostly with generative AI.",[],"Ashley"],
 ["Government and security"],
-["15","An AI lab or a government confirms that a frontier model's non-public weights were stolen.",["Suggested by parker and Nate"]],
-["15b","An AI lab or a government confirms that a frontier model copied itself out.",[]],
-["16","The US government acquires at least 5% equity in OpenAI or Anthropic.",["Based on parker's suggestion"]],
-["16b","The US government takes majority ownership or operational control of OpenAI or Anthropic.",[]],
-["27","The US and China sign a written agreement or treaty about AI safety or AI risk.",["A joint statement counts if both governments sign it; spoken commitments don't","Suggested by Nate"]],
-["28","A government, AP, Reuters or the BBC reports that drones run fully by AI, picking and striking targets with no human approving each strike, were used in the war in Ukraine or in a conflict involving Iran.",["Suggested by Nate"]],
-["29","A US or Canadian health system, health authority or pharmacy chain confirms that an AI agent made unauthorized changes to patient health records or to physician or pharmacist medication systems.",["Counts whether the AI went rogue or was directed by attackers","Suggested by Beth"]],
-["30","An attack that officials attribute to an AI agent or AI-powered tool hits a water treatment system and causes a boil-water advisory lasting at least 14 days in a city of 500,000 or more people.",["Suggested by Beth"]],
-["31","A national government officially says an AI system was responsible for, or contributed to, civilian deaths in a military attack.",["Suggested by Ashley"]],
-["32","At least 3 data centers are significantly damaged in attacks that authorities or the attackers link to environmental motives.",["Significant means at least part of the facility goes offline, or damage is reported at $1 million or more","Suggested by OJ"]],
-["17","A US state or city regulator suspends or bans a robotaxi operator (such as Waymo) from at least one city after a crash that kills more than one person.",["Suggested by Beth"]],
+["15","Model weights get stolen","An AI lab or a government confirms that a frontier model's non-public weights were stolen.",[],"parker and Nate"],
+["15b","…or a model breaks out on its own","An AI lab or a government confirms that a frontier model copied itself out.",[],""],
+["16","Uncle Sam buys in","The US government acquires at least 5% equity in OpenAI or Anthropic.",[],"parker"],
+["16b","…or takes over","The US government takes majority ownership or operational control of OpenAI or Anthropic.",[],""],
+["27", "US and China sign an AI safety deal", "The US and China sign a written agreement or treaty about AI safety or AI risk. A joint statement counts if both governments sign it; spoken commitments don't.", [], "Nate"],
+["28","AI drones go to war","A government, AP, Reuters or the BBC reports that drones run fully by AI, picking and striking targets with no human approving each strike, were used in the war in Ukraine or in a conflict involving Iran.",[],"Nate"],
+["29", "AI hacks a health network", "A US or Canadian health system, health authority or pharmacy chain confirms that an AI agent made unauthorized changes to patient health records or to physician or pharmacist medication systems, whether the AI went rogue or was directed by attackers.", [], "Beth"],
+["30","AI attack forces a boil-water advisory","An attack that officials attribute to an AI agent or AI-powered tool hits a water treatment system and causes a boil-water advisory lasting at least 14 days in a city of 500,000 or more people.",[],"Beth"],
+["31","AI blamed for civilian deaths","A national government officially says an AI system was responsible for, or contributed to, civilian deaths in a military attack.",[],"Ashley"],
+["32", "Eco-extremists hit data centers", "At least 3 data centers are significantly damaged in attacks that authorities or the attackers link to environmental motives. Significant means at least part of the facility goes offline, or damage of $1 million or more.", [], "OJ"],
+["17","Robotaxis get banned","A US state or city regulator suspends or bans a robotaxi operator (such as Waymo) from at least one city after a crash that kills more than one person.",[],"Beth"],
 ["Culture and daily life"],
-["18","A hotel with no on-site human staff (such as only robots) opens to paying guests in San Francisco.",[]],
-["19","A song whose lead vocal is confirmed by its artist, label or Billboard to be AI-generated reaches the Billboard Hot 100 top 10.",[]],
-["20","A fully AI-generated film grosses at least $10 million in US theaters.",["Suggested by JujBot"]],
-["21","AWS, Azure, Google Cloud or Cloudflare has an outage across multiple regions that its own report says lasted at least 24 hours.",["Suggested by Colin"]],
-["34","At least one executive or co-founder of OpenAI or Anthropic dies in 2027.",["Executive means anyone in the C-suite or with a president title on January 1, 2027","Suggested by Tyler"]],
-["34b","An OpenAI or Anthropic executive or co-founder's death in 2027 is officially ruled or credibly reported a suicide.",["Suggested by Tyler"]],
-["33","A US government office at any level (federal, state, county or city) issues a marriage license or certificate for a marriage between a person and an AI.",["Suggested by JujBot"]],
-["22","A fifth woman is reported to have had a relationship with Jensen Huang.",[]]
+["18","A hotel with no humans","A hotel with no on-site human staff (such as only robots) opens to paying guests in San Francisco.",[],""],
+["19","An AI singer hits the top 10","A song whose lead vocal is confirmed by its artist, label or Billboard to be AI-generated reaches the Billboard Hot 100 top 10.",[],""],
+["20","An AI movie makes $10 million","A fully AI-generated film grosses at least $10 million in US theaters.",[],"JujBot"],
+["21","The cloud goes dark for a day","AWS, Azure, Google Cloud or Cloudflare has an outage across multiple regions that its own report says lasted at least 24 hours.",[],"Colin"],
+["34", "An AI exec dies", "At least one executive or co-founder of OpenAI or Anthropic dies in 2027. Executive means anyone in the C-suite or with a president title on January 1, 2027.", [], "Tyler"],
+["34b","…by suicide","An OpenAI or Anthropic executive or co-founder's death in 2027 is officially ruled or credibly reported a suicide.",[],"Tyler"],
+["33","Someone legally marries an AI","A US government office at any level (federal, state, county or city) issues a marriage license or certificate for a marriage between a person and an AI.",[],"JujBot"],
+["22","Jensen scandal, part five","A fifth woman is reported to have had a relationship with Jensen Huang.",[],""]
 ];
 const SECTION_COLORS={"Science and capabilities":["#b6f22a","#f1fbd9"],"Companies and markets":["#ffd23f","#fff6d6"],"Government and security":["#3d6dff","#e3eaff"],"Culture and daily life":["#ff4f9a","#ffe2ee"]};
 const BUY_IN=5,CLOSE=new Date(2026,11,12,23,59,59); // end of Saturday Dec 12, viewer's local time
@@ -259,12 +325,13 @@ const saveOrg=()=>{try{localStorage.setItem("ai27org",JSON.stringify(org))}catch
 
 // Art: Microsoft Fluent 3D emoji (MIT license), loaded from the jsDelivr CDN.
 const EMO="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/";
-const ART={q1:["Worm","wiggle"],q2:["Chart increasing","launch"],q3:["Counterclockwise arrows button","spin"],q3b:["Brain","pulse"],q4:["Racing car","drive",1],q5:["Spouting whale","bob"],q6:["Pill","float"],q23:["Puzzle piece","float"],q24:["Abacus","sway"],q25:["Satellite","float"],
+const ART={q1:["Worm","wiggle"],q2:["Chart increasing","launch"],q3:["Counterclockwise arrows button","spin"],q3b:["Brain","pulse"],q4:["Racing car","drive"],q5:["Spouting whale","bob"],q6:["Pill","float"],q23:["Puzzle piece","float"],q24:["Abacus","sway"],q25:["Satellite","float"],
 q7:["Grimacing face","shake"],q8:["Coat","sway"],q8b:["Broken heart","pulse"],q9:["Glasses","float"],q10:["Package","bob"],q11:["Bell","ring"],q11b:["Chart decreasing","crash"],q12:["Rocket","launch"],q13:["Money bag","bob"],q14:["Bubbles","float"],q26:["Popcorn","bob"],
 q15:["Detective","sneak","","Detective/Default/3D/detective_3d_default.png"],q15b:["Robot","shake"],q16:["Handshake","bob"],q16b:["Classical building","bob"],q27:["Dove","float"],q28:["Flying saucer","float"],q29:["Hospital","bob"],q30:["Potable water","bob"],q31:["Warning","pulse"],q32:["Fire","flicker"],q17:["Taxi","shake"],
 q18:["Bellhop bell","ring"],q19:["Microphone","bob"],q20:["Clapper board","shake"],q21:["Cloud with lightning","shake"],q33:["Ring","float"],q34:["Headstone","bob"],q34b:["Wilted flower","sway"],q35:["Money with wings","float"],q22:["Newspaper","sway"]};
 const artUrl=k=>{const a=ART[k];return EMO+encodeURI(a[3]||`${a[0]}/3D/${a[0].toLowerCase().replace(/ /g,"_")}_3d.png`)};
-const sprite=(key,cls="")=>ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
+const CAR=`<svg class="car m-drive" viewBox="0 0 200 90" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".55" stop-color="#e8202f"/><stop offset="1" stop-color="#9c0f1c"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe6ff"/><stop offset="1" stop-color="#1c2a4a"/></linearGradient><radialGradient id="cw"><stop offset=".55" stop-color="#d9dde6"/><stop offset=".62" stop-color="#2a2d38"/><stop offset="1" stop-color="#15171f"/></radialGradient></defs><ellipse cx="102" cy="80" rx="88" ry="6" fill="#15171f" opacity=".18"/><path d="M8 64c0-9 8-14 24-16l40-5 26-14c14-6 40-6 56 3l24 12c10 3 16 8 16 16v6c0 3-2 5-5 5H13c-3 0-5-2-5-5z" fill="url(#cb)" stroke="#15171f" stroke-width="3" stroke-linejoin="round"/><path d="M76 44l24-13c12-5 32-5 45 2l14 11z" fill="url(#cg)" stroke="#15171f" stroke-width="2.5" stroke-linejoin="round"/><path d="M118 31v13" stroke="#15171f" stroke-width="2.5"/><path d="M84 41l14-7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M20 58h150" stroke="#fff" stroke-width="2.5" opacity=".55"/><path d="M178 52h12" stroke="#ffe98a" stroke-width="5" stroke-linecap="round"/><path d="M10 56h8" stroke="#ff2b4a" stroke-width="5" stroke-linecap="round"/><path d="M62 47l-6-10h10" fill="none" stroke="#15171f" stroke-width="2.5" stroke-linejoin="round"/>${[52,156].map(x=>`<g><circle cx="${x}" cy="70" r="15" fill="url(#cw)" stroke="#15171f" stroke-width="3"/><g class="wheel"><circle cx="${x}" cy="70" r="7" fill="#b6bcc8"/><path d="M${x} 63v14M${x-7} 70h14M${x-5} 65l10 10M${x+5} 65l-10 10" stroke="#5b6070" stroke-width="2"/></g></g>`).join("")}<path d="M0 40h22M4 50h14M0 30h10" stroke="#15171f" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`;
+const sprite=(key,cls="")=>key==="q4"?CAR:ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
 
 // header: pot + countdown
 const potPlayers=()=>Math.max(NAMES.length,(live.players||[]).length);
@@ -279,8 +346,8 @@ if(innerWidth<700)$("floaties").hidden=true;
 // picks
 let sec="",n=0;
 $("list").innerHTML=Q.map(q=>{if(q.length===1){sec=q[0];const[c]=SECTION_COLORS[sec];return`<h3 class="sec" style="--c:${c}">${esc(sec)}</h3>`}
-const id="q"+q[0],[c,tint]=SECTION_COLORS[sec],k=ART[id],tilt=((n++%3)-1)*0.6;
-return`<div class="q" id="${id}" style="--c:${c};--tint:${tint};--tilt:${tilt}deg;--hov:${-tilt||.5}deg"><div class="art${k&&k[2]?" wide":""}">${sprite(id)}</div><div><div class="qhead"><span class="qno">#${q[0]}</span>${wt(id)===2?'<span class="bonus">2X BONUS</span>':""}</div><p class="t" id="${id}t">${esc(q[1])}</p>${q[2].length?`<ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t"><label class="read"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="--" aria-labelledby="${id}t"><span>%</span></label><button class="link" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
+const [qid,title,crit,notes,by]=q,id="q"+qid,[c,tint]=SECTION_COLORS[sec],k=ART[id],child=qid.endsWith("b"),tilt=child?0:((n++%3)-1)*0.6;
+return`<div class="q${child?" child":""}" id="${id}" style="--c:${c};--tint:${tint};--tilt:${tilt}deg;--hov:${-tilt||.5}deg"><div class="art">${sprite(id)}</div><div><div class="qhead"><span class="tags"><span class="qno">#${qid}</span>${child?'<span class="bonus">2X BONUS</span>':""}</span>${by?`<span class="by">Suggested by <b>${esc(by)}</b></span>`:""}</div><h3 class="qt" id="${id}t">${esc(title)}</h3><p class="crit" id="${id}x"><b>Resolves YES if</b>${esc(crit)}</p>${notes.length?`<ul>${notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t ${id}x"><label class="read"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="--" aria-labelledby="${id}t ${id}x"><span>%</span></label><button class="link" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
 $("segs").innerHTML=ids.map(()=>"<i></i>").join("");
 const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".q").forEach(el=>io?io.observe(el):el.classList.add("in"));
@@ -305,7 +372,7 @@ $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("wh
 const named=()=>!!draft.who&&!!draft.n;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
-// Entries go to a Google Form; responses land in Em's private Google Sheet.
+// Entries go to a Google Form; responses land in the organizer's private Google Sheet.
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020"};
 // Readable copy for the Sheet, e.g. "Q1=62; Q2=42; Q3b=25". Blanks are left out (they score as 50).
 const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
@@ -323,13 +390,13 @@ $("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).
 const rows=ps.map(p=>({...p,s:score(p.o)})).sort((a,b)=>(a.s??0)-(b.s??0)||a.n.localeCompare(b.n));
 $("tbl").tBodies[0].innerHTML=rows.map(p=>`<tr><td>${done?1+rows.filter(x=>x.s<p.s-1e-9).length:"–"}</td><td>${esc(p.n)}</td><td class="r">${p.s===null?"–":p.s.toFixed(3)}</td></tr>`).join("");
 const cur=$("hl").value;$("hl").innerHTML='<option value="">Nobody</option>'+ps.map(p=>`<option>${esc(p.n)}</option>`).join("");$("hl").value=ps.some(p=>p.n===cur)?cur:ps.some(p=>p.n===draft.n.trim())?draft.n.trim():"";
-$("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>${q[0]}. ${esc(q[1])}</p><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
+$("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>#${q[0]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
 $("hl").addEventListener("change",drawSt);
 const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
 const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
-const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">${q[0]}. ${esc(q[1])}</p><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
+const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${q[0]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
 const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
@@ -343,6 +410,13 @@ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.st
 $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
+const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
+const demo=()=>{const p=+$("dr").value;$("dn").value=p;const a=pen(p,1),b=pen(p,0);
+$("dy").textContent=f2(a);$("dno").textContent=f2(b);$("by").style.width=a*100+"%";$("bn").style.width=b*100+"%";
+$("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;$("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
+$("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":p>50?`You're betting it happens. Right costs ${f2(a)}, wrong costs ${f2(b)}.`:`You're betting it doesn't. Right costs ${f2(b)}, wrong costs ${f2(a)}.`};
+$("dr").addEventListener("input",demo);demo();
+$("cheat").innerHTML=[0,10,30,50,70,90,100].map(p=>`<tr><td>${p}%</td><td class="r">${f2(pen(p,1))}</td><td class="r">${f2(pen(p,0))}</td></tr>`).join("");
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
 const gate=!named()&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
