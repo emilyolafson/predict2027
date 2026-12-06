@@ -138,7 +138,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 #howto::backdrop{background:#15171fb3}
 #howto{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto}
 html.modal-open,html.modal-open body{overflow:hidden}
-@media (max-width:560px){#howto{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}#howto .hw{padding:16px 16px 28px}#howto .steps{gap:8px}#howto .steps li{padding:10px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}#howto .stepic{font-size:26px}#howto .steps li span:last-child{flex-basis:100%}#howto .lowest b{font-size:24px}#howto .range3{grid-template-columns:repeat(3,1fr);gap:6px}#howto .range3 b{font-size:28px}#howto .range3 span{font-size:12px}#howto .hwbtns{position:sticky;bottom:0;background:var(--bg,#f7f8f2);padding:10px 0;margin-bottom:-28px}}
+@media (max-width:560px){#howto{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;box-shadow:none}#howto .hw{padding:16px 16px 28px}#howto .steps{gap:8px}#howto .steps li{padding:10px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}#howto .stepic{font-size:26px}#howto .steps li span:last-child{flex-basis:100%}#howto .lowest b{font-size:24px}#howto .range3{grid-template-columns:repeat(3,1fr);gap:6px}#howto .range3 b{font-size:28px}#howto .range3 span{font-size:12px}#howto .hwbtns{padding:4px 0 0}}
 #howto .hw{padding:20px 22px}#howto h2{font:400 clamp(28px,4vw,36px)/1 var(--caps);text-transform:uppercase;margin:6px 0 10px}
 #howto .lowest{margin:10px 0 12px}.confused{display:block;width:100%;margin-top:12px;background:#fff6d6;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font:700 16px var(--sans);text-align:left;cursor:pointer;color:var(--ink)}.confused:hover{background:#ffd23f}
 #try{scroll-margin-top:16px}
@@ -246,8 +246,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2>How does scoring work?</h2>
 <div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Each prediction earns a penalty: the gap between your odds and what happened, squared. Bonus questions count 2x.</div></div>
 <div class="range3"><div><b>0</b><span>Best: 100% sure and right.</span></div><div><b>0.25</b><span>Saying 50%, or skipping.</span></div><div><b>1</b><span>Worst: 100% sure and wrong.</span></div></div>
-<div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full rules</a></div>
 <button class="confused" id="howtoTry" type="button">🤔 I'm still confused about the scoring →</button>
+<div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full rules</a></div>
 </div></dialog>
 <section id="v-picks"><div class="wrap">
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
@@ -435,11 +435,12 @@ $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
 if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();toTop();openHowto()});
-const toTop=()=>{scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,0);setTimeout(()=>scrollTo(0,0),60)})};
+let jumpTo=null;
+const toTop=()=>{const land=()=>{if(jumpTo){$(jumpTo).scrollIntoView({block:"start"})}else scrollTo(0,0)};land();requestAnimationFrame(()=>{land();setTimeout(land,80)})};
 const openHowto=()=>{document.documentElement.classList.add("modal-open");const d=$("howto");d.showModal();d.scrollTop=0;$("howtoGo").focus({preventScroll:true})};
 $("howto").addEventListener("close",()=>{document.documentElement.classList.remove("modal-open");toTop()});
 $("howtoGo").addEventListener("click",()=>$("howto").close());
-$("howtoTry").addEventListener("click",()=>{$("howto").close();location.hash="rules";setTimeout(()=>{$("try").scrollIntoView({block:"start"});$("dr").focus({preventScroll:true})},250)});$("howtoRules").addEventListener("click",()=>$("howto").close());
+$("howtoTry").addEventListener("click",()=>{jumpTo="try";$("howto").close();if(location.hash==="#rules")toTop();else location.hash="rules";setTimeout(()=>{$("try").scrollIntoView({block:"start"});$("dr").focus({preventScroll:true});jumpTo=null},400)});$("howtoRules").addEventListener("click",()=>$("howto").close());
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
