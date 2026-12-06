@@ -1,75 +1,195 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 2027 Forecasting Tournament</title>
-<meta name="description" content="Predict what AI does in 2027. $5 buy-in, Brier scoring, top three split the pot.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f9cfc9'/><text x='50' y='72' font-size='60' text-anchor='middle' font-family='Impact,sans-serif' fill='%232a0f24'>27</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Predict what AI does in 2027. Top three split the pot 60/30/10.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23b6f22a'/><path d='M1 2h2v1H2v1h1v1H1V4h1V3H1zM4 2h3v1H6v3H5V3H4z' fill='%2315171f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f9cfc9,#2b1322);--ink:light-dark(#2a0f24,#fbd9d4);--soft:light-dark(#6b3a56,#d9a5ab);--rule:light-dark(#2a0f2455,#fbd9d444);--blue:light-dark(#1733c9,#9fb0ff);--on:light-dark(#fff,#1a0b16);--paper:light-dark(#fde6e2,#3a1b2f)}
+/* LOOK  arcade card table on white: lime + ink, with pink / blue / amber accents.
+   TYPE  Pixelify Sans for UI, VT323 for every number, Space Grotesk for reading. */
+:root{color-scheme:light;--bg:#f4f6ee;--ink:#15171f;--soft:#5b6070;--line:#15171f22;--lime:#b6f22a;--lime2:#5f9f14;--pink:#ff4f9a;--blue:#3d6dff;--amber:#ffd23f;--card:#fff;--lcd:#14180c;
+--px:"Pixelify Sans",ui-monospace,monospace;--num:"VT323",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
-.wrap{max-width:960px;margin:auto;padding:0 max(16px,4vw)}
-h1,h2{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
-h2{font-size:34px;border-top:4px solid var(--ink);padding-top:10px;margin:36px 0 4px}
-p{margin:8px 0;max-width:66ch}.soft{color:var(--soft);font-size:14px}a{color:var(--blue)}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:none;font-weight:600;cursor:pointer;border-radius:3px}
-button.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
-button:disabled{opacity:.45;cursor:default}
-input[type=text],input[type=number],select,textarea{background:var(--paper);border:2px solid var(--ink);border-radius:3px;min-height:44px;padding:6px 10px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header.wrap{padding-top:24px}.q .t,.strip p{max-width:none}h1{font-size:clamp(40px,8vw,72px);text-transform:uppercase}
-.sub{display:flex;flex-wrap:wrap;gap:2px 22px;border-block:2px solid var(--ink);padding:7px 0;margin-top:10px;font-weight:600;font-size:15px}
-nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
-nav a{color:inherit;text-decoration:none;font-weight:600;padding:11px 0;border-bottom:4px solid transparent}nav a.on{border-color:var(--blue)}
-#who{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 0}#who input{width:min(280px,100%)}
-.q{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--rule);padding:16px 0}
-.q .n{font:400 34px/1 "League Gothic",Impact,sans-serif}.q .t{font-weight:600;margin:0}.q ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
-.tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;padding:1px 8px;border-radius:2px;margin-right:6px}
-.set{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;gap:12px;align-items:center;margin-top:8px}
-.set input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}.q:not(.done) input[type=range]{opacity:.45}
-.num{display:flex;align-items:center;gap:5px}.num input{width:70px;min-height:44px;padding:6px}.clr{border:0;padding:0;font-size:14px;text-decoration:underline}
-.bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);margin-top:28px;z-index:2}.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
-.bar button{border-color:var(--bg)}.bar button.main{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-#codeBox{width:100%;height:110px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-top:1px solid var(--rule)}th{font-size:14px;border:0}.r{text-align:right;font-variant-numeric:tabular-nums}
-#tbl td:first-child{font:400 30px/1 "League Gothic",Impact,sans-serif;width:52px}
-.strip{border-top:1px solid var(--rule);padding:14px 0}.strip p{margin:0;font-weight:600}.line{position:relative;height:30px;margin:8px 8px 0;border-bottom:2px solid var(--ink)}
-.dot{position:absolute;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);opacity:.45}.dot.me{background:var(--blue);opacity:1;width:22px;height:22px;margin-left:-11px;bottom:-12px;z-index:1}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:12px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);background:var(--bg);overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-40px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(#15171f0d 1px,transparent 1px),linear-gradient(90deg,#15171f0d 1px,transparent 1px);background-size:32px 32px;animation:grid 18s linear infinite}
+@keyframes grid{to{transform:translate(32px,32px)}}
+.wrap{max-width:900px;margin:auto;padding:0 max(16px,4vw)}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{font-family:var(--px);font-weight:700;font-size:17px;min-height:46px;padding:8px 20px;border:3px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;letter-spacing:.03em}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--lime)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.link{border:0;background:none;padding:6px 2px;font-size:14px;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+input[type=text],select,textarea{background:#fff;border:3px solid var(--ink);border-radius:10px;min-height:46px;padding:6px 12px}
+
+/* header: small title, pot, countdown */
+header.wrap{padding-top:18px;padding-bottom:8px;max-width:1100px}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:18px;text-transform:uppercase;letter-spacing:.06em}
+.brand .chip{width:28px;height:28px;flex:none;image-rendering:pixelated}
+.cursor{display:inline-block;width:.55em;height:1em;background:var(--lime2);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.lcd{background:var(--lcd);color:var(--lime);border-radius:10px;padding:6px 14px 8px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;gap:0}
+.lcd small{font:600 11px var(--px);letter-spacing:.12em;color:#c9f27a99;text-transform:uppercase}
+.lcd b{font:400 34px/0.9 var(--num);text-shadow:0 0 10px #b6f22a88}
+.lcd .split{font:400 18px/1 var(--num);color:#fff;letter-spacing:.04em}
+.lcd.pink b{color:var(--pink);text-shadow:0 0 10px #ff4f9a88}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav a{font:700 15px var(--px);color:var(--ink);text-decoration:none;padding:8px 14px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);letter-spacing:.04em}
+nav a.on{background:var(--ink);color:var(--lime)}
+
+/* player select */
+#v-start .wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding-block:24px 80px;position:relative}
+.select-card{position:relative;width:min(640px,100%);background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--lime),10px 10px 0 4px var(--ink);padding:clamp(24px,5vw,44px);animation:deal .6s cubic-bezier(.2,1.4,.4,1) both}
+.select-card .kicker{font:700 13px var(--px);letter-spacing:.2em;color:var(--lime2)}
+.select-card h2{font-size:clamp(40px,9vw,72px);margin:6px 0 22px}
+.select-card h2 span{color:var(--pink)}
+.pick-row{display:grid;gap:14px}
+#who-sel,#who-new{width:100%;font:700 clamp(22px,4vw,30px) var(--px);min-height:76px;padding:10px 54px 10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+#who-sel{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z' fill='%2315171f'/%3E%3C/svg%3E") no-repeat right 18px center/22px 13px}
+#who-sel:focus,#who-new:focus{outline:0;box-shadow:0 6px 0 var(--ink),0 0 0 6px var(--lime)}
+#who-new{cursor:text}
+.enter{font-size:24px;min-height:70px;border-width:4px;border-radius:14px;box-shadow:0 6px 0 var(--ink)}
+#startMsg{color:#c2186a;font-weight:600;min-height:1.5em;margin:12px 0 0}
+.floaty{position:absolute;width:88px;height:88px;pointer-events:none}.floaty img{width:100%;height:100%;filter:drop-shadow(0 8px 8px #15171f30)}
+@keyframes deal{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.95)}}
+
+/* picks */
+.hello{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:18px 0 4px}
+.hello h2{font-size:clamp(30px,6vw,46px)}
+.hello h2 .nm{background:var(--lime);padding:0 8px;border-radius:6px;box-shadow:0 4px 0 var(--ink);border:3px solid var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+.intro{color:var(--soft)}
+.sec{display:inline-flex;align-items:center;gap:10px;margin:40px 0 14px;font:700 20px var(--px);letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);background:var(--c)}
+.q{--c:var(--lime);position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:18px 18px 16px;margin:0 0 18px;box-shadow:6px 6px 0 var(--c),6px 6px 0 3px var(--ink);transition:transform .2s cubic-bezier(.2,1.5,.4,1),box-shadow .2s;opacity:0;transform:translateY(28px) rotate(var(--tilt,0deg))}
+.q.in{opacity:1;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
+.q.in:hover{transform:translateY(-3px) rotate(var(--hov,.4deg))}
+.q.done{--c:var(--lime)}
+.art{width:104px;height:104px;border:3px solid var(--ink);border-radius:12px;background:var(--tint);display:grid;place-items:center;position:relative;overflow:visible}
+.art img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 6px #15171f33)}
+.art.wide img{width:170px;height:170px;position:absolute;left:-74px;top:-34px;transform-origin:70% 50%}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.qno{font:400 30px/0.8 var(--num);background:var(--ink);color:var(--lime);padding:3px 8px 1px;border-radius:6px}
+.bonus{font:700 12px var(--px);letter-spacing:.1em;background:var(--pink);color:#fff;border:2px solid var(--ink);padding:2px 8px;border-radius:999px;animation:wobble 2.4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}}
+.q .t{font-weight:500;font-size:17px;margin:0;max-width:none}
+.q ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;margin-top:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0;--v:50%}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border:3px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--fill,#dfe3d6) var(--v),#fff var(--v))}
+input[type=range]::-moz-range-track{height:10px;border:3px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--fill,#dfe3d6) var(--v),#fff var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border:3px solid var(--ink);border-radius:8px;background:var(--thumb,#fff);box-shadow:0 3px 0 var(--ink);transition:transform .1s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(--ink);border-radius:8px;background:var(--thumb,#fff);box-shadow:0 3px 0 var(--ink)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg)}
+.q.done input[type=range]{--fill:var(--lime);--thumb:var(--lime)}
+.read{display:flex;align-items:baseline;background:var(--lcd);border:3px solid var(--ink);border-radius:10px;padding:0 10px 0 4px;box-shadow:0 3px 0 var(--ink)}
+.read input{width:58px;background:transparent;border:0;color:var(--lime);font:400 38px/1.1 var(--num);text-align:right;padding:0;text-shadow:0 0 10px #b6f22a88;-moz-appearance:textfield}
+.read input::-webkit-inner-spin-button{display:none}
+.read input::placeholder{color:#b6f22a55}
+.read span{color:#b6f22a99;font:400 24px var(--num)}
+.q.pop .read{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.12)}}
+
+/* sticky submit bar */
+.bar{position:sticky;bottom:0;z-index:5;margin-top:30px;background:var(--ink);color:#fff;border-top:4px solid var(--lime)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
+.meter{display:flex;align-items:center;gap:12px;font:400 26px var(--num);color:var(--lime)}
+.segs{display:flex;gap:3px}.segs i{width:8px;height:20px;background:#ffffff22;border-radius:2px}.segs i.on{background:var(--lime);box-shadow:0 0 8px #b6f22a99}
+.bar .btn{border-color:#fff;box-shadow:0 4px 0 #ffffff55}
+.bar .btn.go{color:var(--ink);font-size:19px;padding-inline:24px}
+
+/* submitted card + confetti */
+.panel{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:20px 22px;box-shadow:6px 6px 0 var(--c,var(--lime)),6px 6px 0 3px var(--ink);margin:26px 0}
+#codeOut{animation:deal .5s cubic-bezier(.2,1.4,.4,1) both}
+#codeOut h2{font-size:32px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:10px;height:10px;animation:fall 1.6s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+
+/* standings, rules, organizer */
+.page{padding-bottom:70px}
+.page h2{font-size:30px;margin:34px 0 8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:700 13px var(--px);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
+#tbl td:first-child{font:400 34px/1 var(--num);width:56px;color:var(--lime2)}
+.strip{border-top:2px solid var(--line);padding:16px 0}.strip p{margin:0;font-weight:600;max-width:none}
+.line{position:relative;height:30px;margin:10px 10px 0;border-bottom:3px solid var(--ink)}
+.dot{position:absolute;bottom:-10px;width:16px;height:16px;margin-left:-8px;border-radius:4px;background:var(--ink);opacity:.35}.dot.me{background:var(--pink);opacity:1;width:22px;height:22px;margin-left:-11px;bottom:-13px;z-index:1;border:3px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font:400 18px var(--num);color:var(--soft);margin-top:12px}
+
+@media (max-width:560px){.q{grid-template-columns:1fr;gap:10px}.art{width:76px;height:76px}.art svg{width:60px;height:60px}.art img{width:62px;height:62px}.art.wide img{width:90px;height:90px;left:-26px;top:-6px}.set{grid-template-columns:minmax(0,1fr) auto}.set .link{grid-column:1/-1;justify-self:start;min-height:0;padding:0}}
+
+/* art motion */
+.m-wiggle{animation:wiggle 1.4s ease-in-out infinite}@keyframes wiggle{25%{transform:rotate(-8deg) scaleX(1.05)}75%{transform:rotate(8deg) scaleX(.95)}}
+.m-spin{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+.m-ring{animation:ring 2s ease-in-out infinite;transform-origin:50% 10%}@keyframes ring{0%,60%,100%{transform:none}65%{transform:rotate(14deg)}75%{transform:rotate(-12deg)}85%{transform:rotate(8deg)}}
+.m-launch{animation:launch 2.4s ease-in-out infinite}@keyframes launch{50%{transform:translate(5px,-8px)}}
+.m-crash{animation:crash 2.6s ease-in infinite}@keyframes crash{0%,40%{transform:none}55%{transform:translateY(6px) rotate(4deg)}70%,100%{transform:none}}
+.m-flicker{animation:flicker 1.2s ease-in-out infinite}@keyframes flicker{50%{transform:scale(1.08,.94);filter:drop-shadow(0 0 10px #ff8a1e)}}
+.m-bob{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.m-float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px) rotate(-3deg)}}
+.m-sway{animation:sway 2.6s ease-in-out infinite;transform-origin:50% 5%}@keyframes sway{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+.m-pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 6px #ff4f9a)}}
+.m-shake{animation:shake 2.4s ease-in-out infinite}@keyframes shake{0%,70%,100%{transform:none}75%{transform:translateX(-3px) rotate(-3deg)}85%{transform:translateX(3px) rotate(3deg)}}
+.m-drive{animation:drive 3.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes drive{0%,100%{transform:translateX(-14px)}45%,60%{transform:translateX(6px)}}
+.m-zoom{animation:zoomy 1.8s ease-in-out infinite}@keyframes zoomy{50%{transform:translate(4px,-3px) rotate(-4deg)}}
+.m-sneak{animation:sneak 3.4s steps(6) infinite}@keyframes sneak{50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.q{opacity:1;transform:none}}
 </style></head><body>
-<header class="wrap"><h1>AI 2027 Forecasting Tournament</h1>
-<div class="sub"><span>$5 buy-in</span><span>Top three split the pot 60/30/10</span><span>Entries close December 31, 2026</span></div>
-<nav aria-label="Sections" id="nav"><a href="#picks">Make your picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav></header>
+<header class="wrap">
+<div class="top">
+ <div class="brand"><svg class="chip" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect width="8" height="8" fill="#b6f22a"/><path d="M1 2h2v1H2v1h1v1H1V4h1V3H1zM4 2h3v1H6v3H5V3H4z" fill="#15171f"/></svg><h1>AI 2027 Forecasting Tournament<span class="cursor" aria-hidden="true"></span></h1></div>
+ <div class="stats">
+  <div class="lcd"><small>Total pot</small><b id="pot">$0</b><span class="split">TOP 3 SPLIT 60/30/10%</span></div>
+  <div class="lcd pink"><small id="closeLbl">Entries close Sat Dec 12</small><b id="clock">--:--:--</b></div>
+ </div>
+</div>
+<nav aria-label="Sections" id="nav"><a href="#picks">Make picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav>
+</header>
 <main>
-<section id="v-start" hidden><div class="wrap" style="padding-block:40px 80px">
-<form id="startForm" novalidate><label for="who-sel"><h2 style="border:0;padding:0;margin:0 0 12px">Who are you?</h2></label>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><select id="who-sel" style="width:min(360px,100%)"></select><input id="who-new" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" hidden style="width:min(360px,100%)"><button class="main" type="submit">Enter</button></div>
-<p id="startMsg" class="soft" role="status"></p></form></div></section>
+<section id="v-start" hidden><div class="wrap">
+<div id="floaties" aria-hidden="true"></div>
+<form id="startForm" class="select-card" novalidate>
+ <div class="kicker">PLAYER SELECT</div>
+ <label for="who-sel"><h2>Who are <span>you?</span></h2></label>
+ <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden><button class="btn go enter" type="submit">ENTER ▶</button></div>
+ <p id="startMsg" role="status"></p>
+</form></div></section>
+
 <section id="v-picks"><div class="wrap">
-<div id="who"><h2 id="welcome" style="border:0;padding:0;margin:0"></h2><button class="clr" id="notMe" type="button">Not you?</button><button class="clr" id="clearAll" type="button">Clear all my picks</button></div>
-<p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
+<div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
+<p class="intro">How likely is each one, from 0 to 100%? Drag the slider or type a number. Blanks count as 50%. Unless it says otherwise, it has to happen in 2027.</p>
 <div id="list"></div>
-<div id="codeOut" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before December 31. Your latest submission counts.</p></div>
-</div><div class="bar"><div class="wrap"><span id="count" role="status"></span><span><button id="addOwn" hidden>Add to pool</button> <button class="main" id="copy">Submit my picks</button></span></div></div></section>
-<section id="v-standings" hidden><div class="wrap" style="padding-bottom:60px"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="st" hidden>
+<div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Saturday, December 12. Your latest submission counts.</p></div>
+</div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
+
+<section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="st" hidden>
 <table id="tbl"><thead><tr><th>Rank</th><th>Player</th><th class="r">Score</th></tr></thead><tbody></tbody></table><p class="soft">Lower is better. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
 <h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
-<section id="v-rules" hidden><div class="wrap" style="padding-bottom:60px"><h2>How scoring works</h2>
+
+<section id="v-rules" hidden><div class="wrap page"><h2>How scoring works</h2>
 <p>For each prediction, your penalty is the gap between your odds and what happened, squared. Say 70% and it happens: 0.3² = 0.09. Say 70% and it doesn't: 0.7² = 0.49. Your score is the average penalty, and <b>the lowest score wins</b>. This is called a Brier score.</p>
 <p>Your best strategy on each question is to say what you actually believe. Answering 0 or 100 to everything costs you badly on every confident miss.</p>
-<h2>Questions worth 2x</h2><p>Four bonus questions are marked 2x. They're scored separately from the question above them, and their penalty counts double, so being right helps twice as much and being wrong hurts twice as much.</p>
-<h2>The pot</h2><p>It's $5 to enter. First place gets 60% of the pot, second gets 30% and third gets 10%. Pay Em directly.</p>
-<h2>Deadlines</h2><p>Send Em your entry by the end of December 31, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
-<section id="v-organizer" hidden><div class="wrap" style="padding-bottom:60px">
+<h2>Questions worth 2x</h2><p>Six bonus questions are marked 2x. They're scored separately from the question above them, and their penalty counts double, so being right helps twice as much and being wrong hurts twice as much.</p>
+<h2>The pot</h2><p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%. Pay Em directly.</p>
+<h2>Deadlines</h2><p>Submit your picks by the end of Saturday, December 12, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
+
+<section id="v-organizer" hidden><div class="wrap page">
 <p class="soft">Everything here is saved only in this browser. Nothing goes live until you download <b>results.json</b> and commit it to the site's repo.</p>
-<h2>Add entries</h2><p>Copy the whole <b>Picks</b> column from the <a href="https://docs.google.com/spreadsheets/d/14DGukmCxupuFnga2w6SMS3a6kKUIks9HEeIsmshpt14/edit" target="_blank" rel="noopener">responses Sheet</a> and paste it here. The latest submission under each name replaces earlier ones.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
+<h2>Add entries</h2><p>Copy the whole <b>Picks</b> column from the <a href="https://docs.google.com/spreadsheets/d/14DGukmCxupuFnga2w6SMS3a6kKUIks9HEeIsmshpt14/edit" target="_blank" rel="noopener">responses Sheet</a> and paste it here. The latest submission under each name replaces earlier ones.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="btn go" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
 <h2>Who's in</h2><div id="ents"></div>
 <h2>Record results</h2><p>The standings preview here updates as soon as you change one.</p><div id="outs"></div>
 <h2>Publish</h2><p>Downloads <b>results.json</b> with everyone's picks and the results so far. Replace the file in the repo and push; the site updates in a minute or two. Wait until entries close before the first publish, so nobody can copy.</p>
 <p><label><input type="checkbox" id="sealed"> Keep picks sealed (publish results only)</label></p>
-<p><button id="pub">Download results.json</button> <button id="load">Load the live results.json</button></p><p id="pubMsg" role="status"></p></div></section>
+<p><button class="btn" id="pub">Download results.json</button> <button class="btn" id="load">Load the live results.json</button></p><p id="pubMsg" role="status"></p></div></section>
 </main>
 <script>
 {
@@ -82,6 +202,9 @@ const Q=[
 ["4","An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of GTA 6.",["The public can play it","Metacritic critic score of at least 80 from 10 or more professional critics"]],
 ["5","A peer-reviewed paper reports that wild whales or dolphins responded as predicted to an AI-generated call, not simply a recording.",["The paper says an AI model created the call; replaying or editing a recording doesn't count","The paper says what response was predicted before playing it, such as approaching, diving or a specific call back","Published in a peer-reviewed journal or conference in 2027; preprints don't count","Suggested by Nate"]],
 ["6","The FDA approves at least one of these AI-designed drugs in 2027.",["Zovegalisib (Relay), breast cancer: in Phase 3, with FDA breakthrough status","GB-0895 (Generate), severe asthma: in Phase 3, results expected 2028 or later","Rentosertib (Insilico), lung fibrosis: in Phase 3, results expected 2029 or later","REC-4881 (Recursion), inherited colon polyps (FAP): Phase 3 planned for late 2027","Full or accelerated approval counts. Zasocitinib doesn't, because it was designed mainly with physics simulations","Suggested by Ashley"]],
+["23","Someone proves that P ≠ NP: the proof is published in a peer-reviewed journal, or the Clay Mathematics Institute says the problem is solved.",["Preprints alone don't count","AI-assisted proofs count","Suggested by Nate"]],
+["24","A university in the top 50 of the QS World University Rankings 2027 announces it will close or phase out its mathematics department.",["Merging it into another department counts only if math stops being its own department","Suggested by parker"]],
+["25","A company launches the first piece of an orbital data center designed to grow to at least 1 megawatt of computing power.",["Single test satellites with a GPU on board, like Starcloud's in 2025, don't count","Suggested by parker"]],
 ["Companies and markets"],
 ["7","Anthropic withdraws a publicly released model from all customers by June 30, 2027.",[]],
 ["8","Jensen Huang stops being Nvidia's CEO.",["Suggested by parker"]],
@@ -89,25 +212,40 @@ const Q=[
 ["9","Apple announces smart glasses at WWDC 2027 that can record both video and audio.",["They're rumored for WWDC, but it's unclear whether they'll record video"]],
 ["10","OpenAI starts shipping its own hardware device to customers.",["Suggested by Ashley"]],
 ["11","OpenAI shares start trading on a public exchange.",["Suggested by Nate and OJ"]],
+["11b","The S&P 500 closes at least 5% lower on OpenAI's first trading day or within the 4 trading days after, compared with its close the day before OpenAI started trading.",["Only counts if OpenAI starts trading in 2027","Suggested by OJ"]],
 ["12","Tesla and SpaceX complete a merger.",["Announcing one isn't enough","Suggested by Ashley"]],
 ["13","Anthropic closes a trading day with a market cap of at least $3 trillion.",["Suggested by Ashley"]],
-["14","The AI bubble pops: the Nasdaq-100 closes at least 30% below its highest earlier close in 2027.",["Uses Nasdaq's official daily closes; the high and the drop must both be in 2027, over any length of time","Suggested by parker and Ashley"]],
+["14","The AI bubble pops: the Nasdaq-100 closes at least 30% below its highest earlier close in 2027.",["Uses Nasdaq's official daily closes; the high and the drop must both be in 2027, over any length of time","Suggested by parker and Ashley","parker: \"The AI bubble pops, the entire economy goes belly up, and we all cry about our 401k's\""]],
+["35","Muse financially ruins at least one person, with damages over $100,000.",["Must be reported by a major news outlet","Suggested by OJ"]],
+["26","Netflix releases a series that Netflix itself describes as made entirely or mostly with generative AI.",["Suggested by Ashley"]],
 ["Government and security"],
 ["15","An AI lab or a government confirms that a frontier model's non-public weights were stolen.",["Suggested by parker and Nate"]],
 ["15b","An AI lab or a government confirms that a frontier model copied itself out.",[]],
 ["16","The US government acquires at least 5% equity in OpenAI or Anthropic.",["Based on parker's suggestion"]],
 ["16b","The US government takes majority ownership or operational control of OpenAI or Anthropic.",[]],
+["27","The US and China sign a written agreement or treaty about AI safety or AI risk.",["A joint statement counts if both governments sign it; spoken commitments don't","Suggested by Nate"]],
+["28","A government, AP, Reuters or the BBC reports that drones run fully by AI, picking and striking targets with no human approving each strike, were used in the war in Ukraine or in a conflict involving Iran.",["Suggested by Nate"]],
+["29","A US or Canadian health system, health authority or pharmacy chain confirms that an AI agent made unauthorized changes to patient health records or to physician or pharmacist medication systems.",["Counts whether the AI went rogue or was directed by attackers","Suggested by Beth"]],
+["30","An attack that officials attribute to an AI agent or AI-powered tool hits a water treatment system and causes a boil-water advisory lasting at least 14 days in a city of 500,000 or more people.",["Suggested by Beth"]],
+["31","A national government officially says an AI system was responsible for, or contributed to, civilian deaths in a military attack.",["Suggested by Ashley"]],
+["32","At least 3 data centers are significantly damaged in attacks that authorities or the attackers link to environmental motives.",["Significant means at least part of the facility goes offline, or damage is reported at $1 million or more","Suggested by OJ"]],
 ["17","A US state or city regulator suspends or bans a robotaxi operator (such as Waymo) from at least one city after a crash that kills more than one person.",["Suggested by Beth"]],
 ["Culture and daily life"],
 ["18","A hotel with no on-site human staff (such as only robots) opens to paying guests in San Francisco.",[]],
 ["19","A song whose lead vocal is confirmed by its artist, label or Billboard to be AI-generated reaches the Billboard Hot 100 top 10.",[]],
 ["20","A fully AI-generated film grosses at least $10 million in US theaters.",["Suggested by JujBot"]],
 ["21","AWS, Azure, Google Cloud or Cloudflare has an outage across multiple regions that its own report says lasted at least 24 hours.",["Suggested by Colin"]],
+["34","At least one executive or co-founder of OpenAI or Anthropic dies in 2027.",["Executive means anyone in the C-suite or with a president title on January 1, 2027","Suggested by Tyler"]],
+["34b","An OpenAI or Anthropic executive or co-founder's death in 2027 is officially ruled or credibly reported a suicide.",["Suggested by Tyler"]],
+["33","A US government office at any level (federal, state, county or city) issues a marriage license or certificate for a marriage between a person and an AI.",["Suggested by JujBot"]],
 ["22","A fifth woman is reported to have had a relationship with Jensen Huang.",[]]
 ];
+const SECTION_COLORS={"Science and capabilities":["#b6f22a","#f1fbd9"],"Companies and markets":["#ffd23f","#fff6d6"],"Government and security":["#3d6dff","#e3eaff"],"Culture and daily life":["#ff4f9a","#ffe2ee"]};
+const BUY_IN=5,CLOSE=new Date(2026,11,12,23,59,59); // end of Saturday Dec 12, viewer's local time
 const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Players pick their display name from the interest-form list. No emails are collected.
 const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura Bell","Nate","OJ","parker","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
@@ -118,11 +256,37 @@ const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
 try{const s=JSON.parse(localStorage.getItem("ai27org"));if(s){org.entries=(s.entries||[]).map(clean).filter(Boolean);org.outcomes=cleanOut(s.outcomes);admin=true}}catch{}
 const saveOrg=()=>{try{localStorage.setItem("ai27org",JSON.stringify(org))}catch{}};
+
+// Art: Microsoft Fluent 3D emoji (MIT license), loaded from the jsDelivr CDN.
+const EMO="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/";
+const ART={q1:["Worm","wiggle"],q2:["Chart increasing","launch"],q3:["Counterclockwise arrows button","spin"],q3b:["Brain","pulse"],q4:["Racing car","drive",1],q5:["Spouting whale","bob"],q6:["Pill","float"],q23:["Puzzle piece","float"],q24:["Abacus","sway"],q25:["Satellite","float"],
+q7:["Grimacing face","shake"],q8:["Coat","sway"],q8b:["Broken heart","pulse"],q9:["Glasses","float"],q10:["Package","bob"],q11:["Bell","ring"],q11b:["Chart decreasing","crash"],q12:["Rocket","launch"],q13:["Money bag","bob"],q14:["Bubbles","float"],q26:["Popcorn","bob"],
+q15:["Detective","sneak","","Detective/Default/3D/detective_3d_default.png"],q15b:["Robot","shake"],q16:["Handshake","bob"],q16b:["Classical building","bob"],q27:["Dove","float"],q28:["Flying saucer","float"],q29:["Hospital","bob"],q30:["Potable water","bob"],q31:["Warning","pulse"],q32:["Fire","flicker"],q17:["Taxi","shake"],
+q18:["Bellhop bell","ring"],q19:["Microphone","bob"],q20:["Clapper board","shake"],q21:["Cloud with lightning","shake"],q33:["Ring","float"],q34:["Headstone","bob"],q34b:["Wilted flower","sway"],q35:["Money with wings","float"],q22:["Newspaper","sway"]};
+const artUrl=k=>{const a=ART[k];return EMO+encodeURI(a[3]||`${a[0]}/3D/${a[0].toLowerCase().replace(/ /g,"_")}_3d.png`)};
+const sprite=(key,cls="")=>ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
+
+// header: pot + countdown
+const potPlayers=()=>Math.max(NAMES.length,(live.players||[]).length);
+const countUp=(el,to)=>{if(reduce){el.textContent="$"+to;return}let n=0;const t=setInterval(()=>{n=Math.min(to,n+Math.ceil(to/18));el.textContent="$"+n;if(n>=to)clearInterval(t)},45)};
+const tick=()=>{const ms=CLOSE-Date.now();if(ms<=0){$("closeLbl").textContent="Entries";$("clock").textContent="CLOSED";return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=n=>String(n).padStart(2,"0");$("clock").textContent=`${d}D ${p(h)}:${p(m)}:${p(s)}`};
+tick();setInterval(tick,1000);countUp($("pot"),BUY_IN*potPlayers());
+
+// player select: floating sprites around the card
+$("floaties").innerHTML=[["q3b","6%","10%"],["q5","82%","8%"],["q1","3%","70%"],["q19","87%","66%"],["q12","72%","86%"],["q25","16%","88%"]].map(([k,x,y],i)=>`<div class="floaty" style="left:${x};top:${y};animation:bob ${2+i*.3}s ease-in-out ${i*.2}s infinite">${sprite(k)}</div>`).join("");
+if(innerWidth<700)$("floaties").hidden=true;
+
 // picks
-$("list").innerHTML=Q.map(q=>{if(q.length===1)return`<h2>${esc(q[0])}</h2>`;const id="q"+q[0];return`<div class="q" id="${id}"><div class="n">${q[0]}</div><div><p class="t" id="${id}t">${wt(id)===2?'<span class="tag">2x bonus</span>':""}${esc(q[1])}</p>${q[2].length?`<ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t"><span class="num"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="–" aria-labelledby="${id}t">%</span><button class="clr" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
-const paint=id=>{const v=draft.o[id],has=ok(v);$(id).classList.toggle("done",has);$(id+"r").value=has?v:50;if(document.activeElement!==$(id+"n"))$(id+"n").value=has?v:"";$(id+"c").style.visibility=has?"visible":"hidden"};
-const tally=()=>{$("count").textContent=ids.filter(i=>ok(draft.o[i])).length+" of "+ids.length+" answered"};
-const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true};
+let sec="",n=0;
+$("list").innerHTML=Q.map(q=>{if(q.length===1){sec=q[0];const[c]=SECTION_COLORS[sec];return`<h3 class="sec" style="--c:${c}">${esc(sec)}</h3>`}
+const id="q"+q[0],[c,tint]=SECTION_COLORS[sec],k=ART[id],tilt=((n++%3)-1)*0.6;
+return`<div class="q" id="${id}" style="--c:${c};--tint:${tint};--tilt:${tilt}deg;--hov:${-tilt||.5}deg"><div class="art${k&&k[2]?" wide":""}">${sprite(id)}</div><div><div class="qhead"><span class="qno">#${q[0]}</span>${wt(id)===2?'<span class="bonus">2X BONUS</span>':""}</div><p class="t" id="${id}t">${esc(q[1])}</p>${q[2].length?`<ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t"><label class="read"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="--" aria-labelledby="${id}t"><span>%</span></label><button class="link" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
+$("segs").innerHTML=ids.map(()=>"<i></i>").join("");
+const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".q").forEach(el=>io?io.observe(el):el.classList.add("in"));
+const paint=id=>{const v=draft.o[id],has=ok(v);$(id).classList.toggle("done",has);$(id+"r").value=has?v:50;$(id+"r").style.setProperty("--v",(has?v:50)+"%");if(document.activeElement!==$(id+"n"))$(id+"n").value=has?v:"";$(id+"c").style.visibility=has?"visible":"hidden"};
+const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length;[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
+const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true;const q=$(id);q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")};
 for(const id of ids){paint(id);
 $(id+"r").addEventListener("input",e=>put(id,+e.target.value));
 $(id+"r").addEventListener("click",e=>put(id,+e.target.value));
@@ -130,12 +294,12 @@ $(id+"n").addEventListener("input",e=>{const s=e.target.value;put(id,s===""?null
 $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
-const greet=()=>{$("welcome").textContent="Welcome "+draft.n};
-const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
+const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>"};
+const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name…</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
 $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
-if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go()});
+if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();scrollTo(0,0)});
 $("clearAll").addEventListener("click",e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really clear all?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Clear all my picks"},4000);return}delete b.dataset.sure;b.textContent="Clear all my picks";draft.o={};keep();ids.forEach(paint);tally();$("codeOut").hidden=true});
 $("notMe").addEventListener("click",()=>{draft.n="";draft.who=false;keep();$("who-sel").value="";$("who-new").hidden=true;$("who-new").value="";go();$("who-sel").focus()});
 const named=()=>!!draft.who&&!!draft.n;
@@ -145,15 +309,17 @@ const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020"};
 // Readable copy for the Sheet, e.g. "Q1=62; Q2=42; Q3b=25". Blanks are left out (they score as 50).
 const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
+const confetti=()=>{if(reduce)return;const box=document.createElement("div");box.className="confetti";const cols=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#15171f"];
+box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
-const b=$("copy");b.disabled=true;b.textContent="Submitting…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n;$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
-catch{$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit my picks again."}
-b.disabled=false;b.textContent="Submit my picks";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally()});
+const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
+let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")}
+catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
+b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
 const score=o=>{let s=0,w=0;for(const id of ids)if(outcomes[id]===0||outcomes[id]===1){const p=(ok(o[id])?o[id]:50)/100;s+=wt(id)*(p-outcomes[id])**2;w+=wt(id)}return w?s/w:null};
 const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean);if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
-$("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;$("stMsg").textContent=(admin?"Preview from this browser. ":"")+ps.length+(ps.length===1?" player":" players")+", $"+ps.length*5+" pot. "+done+" of "+ids.length+" questions resolved.";
+$("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;$("stMsg").textContent=(admin?"Preview from this browser. ":"")+ps.length+(ps.length===1?" player":" players")+", $"+ps.length*BUY_IN+" pot. "+done+" of "+ids.length+" questions resolved.";
 const rows=ps.map(p=>({...p,s:score(p.o)})).sort((a,b)=>(a.s??0)-(b.s??0)||a.n.localeCompare(b.n));
 $("tbl").tBodies[0].innerHTML=rows.map(p=>`<tr><td>${done?1+rows.filter(x=>x.s<p.s-1e-9).length:"–"}</td><td>${esc(p.n)}</td><td class="r">${p.s===null?"–":p.s.toFixed(3)}</td></tr>`).join("");
 const cur=$("hl").value;$("hl").innerHTML='<option value="">Nobody</option>'+ps.map(p=>`<option>${esc(p.n)}</option>`).join("");$("hl").value=ps.some(p=>p.n===cur)?cur:ps.some(p=>p.n===draft.n.trim())?draft.n.trim():"";
@@ -162,21 +328,21 @@ $("hl").addEventListener("change",drawSt);
 const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
-const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
+const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
 const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">${q[0]}. ${esc(q[1])}</p><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
 const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
 $("add").addEventListener("click",()=>{const codes=$("paste").value.match(/AI27:[A-Za-z0-9+/=]+/g)||[],good=[];let bad=0;for(const c of codes){try{const e=dec(c.slice(5));if(e)good.push(e);else bad++}catch{bad++}}
 if(!good.length){say("orgMsg","No valid entry code found. Codes start with AI27:");return}addAll(good);$("paste").value="";say("orgMsg","Added "+good.map(e=>e.n).join(", ")+"."+(bad?" "+bad+" code couldn't be read; ask for it again.":""))});
-$("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added to the pool")});
+$("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added")});
 $("ents").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really remove?";return}org.entries.splice(+b.dataset.del,1);drawOrg()});
 $("outs").addEventListener("change",e=>{const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v==="")delete org.outcomes[id];else org.outcomes[id]=+v;drawOrg()});
 $("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="results.json";a.click();say("pubMsg","Downloaded results.json with "+data.players.length+" entries. Commit it to the repo to go live.")});
 $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
-// routing
+// routing: nothing but the player select until a name is chosen
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
 const gate=!named()&&h!=="organizer";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
