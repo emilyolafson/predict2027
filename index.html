@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 2027 Forecasting Tournament</title>
+<meta name="description" content="Predict what AI does in 2027. $5 buy-in, Brier scoring, top three split the pot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f9cfc9'/><text x='50' y='72' font-size='60' text-anchor='middle' font-family='Impact,sans-serif' fill='%232a0f24'>27</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f9cfc9,#2b1322);--ink:light-dark(#2a0f24,#fbd9d4);--soft:light-dark(#6b3a56,#d9a5ab);--rule:light-dark(#2a0f2455,#fbd9d444);--blue:light-dark(#1733c9,#9fb0ff);--on:light-dark(#fff,#1a0b16);--paper:light-dark(#fde6e2,#3a1b2f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:auto;padding:0 max(16px,4vw)}
+h1,h2{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:34px;border-top:4px solid var(--ink);padding-top:10px;margin:36px 0 4px}
+p{margin:8px 0;max-width:66ch}.soft{color:var(--soft);font-size:14px}a{color:var(--blue)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:none;font-weight:600;cursor:pointer;border-radius:3px}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],select,textarea{background:var(--paper);border:2px solid var(--ink);border-radius:3px;min-height:44px;padding:6px 10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.wrap{padding-top:24px}.q .t,.strip p{max-width:none}h1{font-size:clamp(40px,8vw,72px);text-transform:uppercase}
+.sub{display:flex;flex-wrap:wrap;gap:2px 22px;border-block:2px solid var(--ink);padding:7px 0;margin-top:10px;font-weight:600;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
+nav a{color:inherit;text-decoration:none;font-weight:600;padding:11px 0;border-bottom:4px solid transparent}nav a.on{border-color:var(--blue)}
+#who{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 0}#who input{width:min(280px,100%)}
+.q{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--rule);padding:16px 0}
+.q .n{font:400 34px/1 "League Gothic",Impact,sans-serif}.q .t{font-weight:600;margin:0}.q ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;padding:1px 8px;border-radius:2px;margin-right:6px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 92px 62px;gap:12px;align-items:center;margin-top:8px}
+.set input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}.q:not(.done) input[type=range]{opacity:.45}
+.num{display:flex;align-items:center;gap:5px}.num input{width:70px;min-height:44px;padding:6px}.clr{border:0;padding:0;font-size:14px;text-decoration:underline}
+.bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);margin-top:28px;z-index:2}.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar button{border-color:var(--bg)}.bar button.main{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#codeBox{width:100%;height:110px;margin-top:8px;font-size:13px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-top:1px solid var(--rule)}th{font-size:14px;border:0}.r{text-align:right;font-variant-numeric:tabular-nums}
+#tbl td:first-child{font:400 30px/1 "League Gothic",Impact,sans-serif;width:52px}
+.strip{border-top:1px solid var(--rule);padding:14px 0}.strip p{margin:0;font-weight:600}.line{position:relative;height:30px;margin:8px 8px 0;border-bottom:2px solid var(--ink)}
+.dot{position:absolute;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);opacity:.45}.dot.me{background:var(--blue);opacity:1;width:22px;height:22px;margin-left:-11px;bottom:-12px;z-index:1}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:12px}
+</style></head><body>
+<header class="wrap"><h1>AI 2027 Forecasting Tournament</h1>
+<div class="sub"><span>$5 buy-in</span><span>Top three split the pot 60/30/10</span><span>Entries close December 31, 2026</span></div>
+<nav aria-label="Sections"><a href="#picks">Make your picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav></header>
+<main>
+<section id="v-picks"><div class="wrap">
+<div id="who"><label for="pname"><b>Your name</b></label><input id="pname" type="text" maxlength="40" autocomplete="nickname"><span class="soft">Saved in this browser as you go.</span></div>
+<p>How likely is each one, from 0 to 100%? Anything left blank counts as 50%. Unless it says otherwise, it has to happen in 2027.</p>
+<div id="list"></div>
+<div id="codeOut" hidden><h2>Last step: send this to Em</h2><p id="codeMsg" role="status"></p><textarea id="codeBox" readonly aria-label="Your entry code"></textarea><p class="soft">You're not entered until Em has it. To change your picks before the deadline, send a new one under the same name.</p></div>
+</div><div class="bar"><div class="wrap"><span id="count" role="status"></span><span><button id="addOwn" hidden>Add to pool</button> <button class="main" id="copy">Copy my entry</button></span></div></div></section>
+<section id="v-standings" hidden><div class="wrap" style="padding-bottom:60px"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="st" hidden>
+<table id="tbl"><thead><tr><th>Rank</th><th>Player</th><th class="r">Score</th></tr></thead><tbody></tbody></table><p class="soft">Lower is better. Until the year ends, standings favor people who bid high, because most yeses resolve early and most noes wait until December.</p>
+<h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
+<section id="v-rules" hidden><div class="wrap" style="padding-bottom:60px"><h2>How scoring works</h2>
+<p>For each prediction, your penalty is the gap between your odds and what happened, squared. Say 70% and it happens: 0.3² = 0.09. Say 70% and it doesn't: 0.7² = 0.49. Your score is the average penalty, and <b>the lowest score wins</b>. This is called a Brier score.</p>
+<p>Your best strategy on each question is to say what you actually believe. Answering 0 or 100 to everything costs you badly on every confident miss.</p>
+<h2>Questions worth 2x</h2><p>Four bonus questions are marked 2x. They're scored separately from the question above them, and their penalty counts double, so being right helps twice as much and being wrong hurts twice as much.</p>
+<h2>The pot</h2><p>It's $5 to enter. First place gets 60% of the pot, second gets 30% and third gets 10%. Pay Em directly.</p>
+<h2>Deadlines</h2><p>Send Em your entry by the end of December 31, 2026. Predictions count if they happen between January 1 and December 31, 2027, except where a question gives an earlier deadline. Em makes the final call on close ones.</p></div></section>
+<section id="v-organizer" hidden><div class="wrap" style="padding-bottom:60px">
+<p class="soft">Everything here is saved only in this browser. Nothing goes live until you download <b>results.json</b> and commit it to the site's repo.</p>
+<h2>Add entries</h2><p>Paste one or more entry codes. A new code under the same name replaces the old one.</p><textarea id="paste" style="width:100%;height:110px" aria-label="Entry codes"></textarea><p><button class="main" id="add">Add entries</button></p><p id="orgMsg" role="status"></p>
+<h2>Who's in</h2><div id="ents"></div>
+<h2>Record results</h2><p>The standings preview here updates as soon as you change one.</p><div id="outs"></div>
+<h2>Publish</h2><p>Downloads <b>results.json</b> with everyone's picks and the results so far. Replace the file in the repo and push; the site updates in a minute or two. Wait until entries close before the first publish, so nobody can copy.</p>
+<p><label><input type="checkbox" id="sealed"> Keep picks sealed (publish results only)</label></p>
+<p><button id="pub">Download results.json</button> <button id="load">Load the live results.json</button></p><p id="pubMsg" role="status"></p></div></section>
+</main>
+<script>
+{
+const Q=[
+["Science and capabilities"],
+["1","A paper or preprint reports an AI model that explains at least 50% of the explainable variance (the part that isn't noise) in whole-brain C. elegans responses to stimulating neurons that were never stimulated in its training data.",["Based on feedback from Tyler"]],
+["2","A METR report published by March 31, 2027 gives a point estimate that a frontier AI lab's rate of capability improvement is at least 4x its historical rate.",["The November 2026 report estimated 1.9x for Anthropic","Historical rate means March 2024 to October 2025"]],
+["3","By June 30, 2027, OpenAI, Anthropic, Google, Meta or xAI officially announces that it has achieved recursive self-improvement.",["Must use the words \"recursive self-improvement\""]],
+["3b","By June 30, 2027, one of those labs officially announces that it has achieved artificial general intelligence.",["Must use the words \"artificial general intelligence\"","Suggested by Nate"]],
+["4","An AI builds a GTA-style game from one prompt with no human edits, at the scale, detail and polish of GTA 6.",["The public can play it","Metacritic critic score of at least 80 from 10 or more professional critics"]],
+["5","A peer-reviewed paper reports that wild whales or dolphins responded as predicted to an AI-generated call, not simply a recording.",["The paper says an AI model created the call; replaying or editing a recording doesn't count","The paper says what response was predicted before playing it, such as approaching, diving or a specific call back","Published in a peer-reviewed journal or conference in 2027; preprints don't count","Suggested by Nate"]],
+["6","The FDA approves at least one of these AI-designed drugs in 2027.",["Zovegalisib (Relay), breast cancer: in Phase 3, with FDA breakthrough status","GB-0895 (Generate), severe asthma: in Phase 3, results expected 2028 or later","Rentosertib (Insilico), lung fibrosis: in Phase 3, results expected 2029 or later","REC-4881 (Recursion), inherited colon polyps (FAP): Phase 3 planned for late 2027","Full or accelerated approval counts. Zasocitinib doesn't, because it was designed mainly with physics simulations","Suggested by Ashley"]],
+["Companies and markets"],
+["7","Anthropic withdraws a publicly released model from all customers by June 30, 2027.",[]],
+["8","Jensen Huang stops being Nvidia's CEO.",["Suggested by parker"]],
+["8b","Jensen Huang stops being Nvidia's CEO for health reasons, mental or physical.",[]],
+["9","Apple announces smart glasses at WWDC 2027 that can record both video and audio.",["They're rumored for WWDC, but it's unclear whether they'll record video"]],
+["10","OpenAI starts shipping its own hardware device to customers.",["Suggested by Ashley"]],
+["11","OpenAI shares start trading on a public exchange.",["Suggested by Nate and OJ"]],
+["12","Tesla and SpaceX complete a merger.",["Announcing one isn't enough","Suggested by Ashley"]],
+["13","Anthropic closes a trading day with a market cap of at least $3 trillion.",["Suggested by Ashley"]],
+["14","The AI bubble pops: the Nasdaq-100 closes at least 30% below its highest earlier close in 2027.",["Uses Nasdaq's official daily closes; the high and the drop must both be in 2027, over any length of time","Suggested by parker and Ashley"]],
+["Government and security"],
+["15","An AI lab or a government confirms that a frontier model's non-public weights were stolen.",["Suggested by parker and Nate"]],
+["15b","An AI lab or a government confirms that a frontier model copied itself out.",[]],
+["16","The US government acquires at least 5% equity in OpenAI or Anthropic.",["Based on parker's suggestion"]],
+["16b","The US government takes majority ownership or operational control of OpenAI or Anthropic.",[]],
+["17","A US state or city regulator suspends or bans a robotaxi operator (such as Waymo) from at least one city after a crash that kills more than one person.",["Suggested by Beth"]],
+["Culture and daily life"],
+["18","A hotel with no on-site human staff (such as only robots) opens to paying guests in San Francisco.",[]],
+["19","A song whose lead vocal is confirmed by its artist, label or Billboard to be AI-generated reaches the Billboard Hot 100 top 10.",[]],
+["20","A fully AI-generated film grosses at least $10 million in US theaters.",["Suggested by JujBot"]],
+["21","AWS, Azure, Google Cloud or Cloudflare has an outage across multiple regions that its own report says lasted at least 24 hours.",["Suggested by Colin"]],
+["22","A fifth woman is reported to have had a relationship with Jensen Huang.",[]]
+];
+const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const ok=v=>typeof v==="number"&&v>=0&&v<=100;
+const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
+const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
+let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:String(d.n||""),o:clean({n:"x",o:d.o}).o}}catch{}
+const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
+// Organizer state lives only in this browser; the public site reads results.json.
+let admin=false,org={entries:[],outcomes:{}},live={players:[],outcomes:{}},board=null,outcomes={};
+try{const s=JSON.parse(localStorage.getItem("ai27org"));if(s){org.entries=(s.entries||[]).map(clean).filter(Boolean);org.outcomes=cleanOut(s.outcomes);admin=true}}catch{}
+const saveOrg=()=>{try{localStorage.setItem("ai27org",JSON.stringify(org))}catch{}};
+// picks
+$("list").innerHTML=Q.map(q=>{if(q.length===1)return`<h2>${esc(q[0])}</h2>`;const id="q"+q[0];return`<div class="q" id="${id}"><div class="n">${q[0]}</div><div><p class="t" id="${id}t">${wt(id)===2?'<span class="tag">2x bonus</span>':""}${esc(q[1])}</p>${q[2].length?`<ul>${q[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="set"><input type="range" id="${id}r" min="0" max="100" value="50" aria-labelledby="${id}t"><span class="num"><input type="number" id="${id}n" min="0" max="100" inputmode="numeric" placeholder="–" aria-labelledby="${id}t">%</span><button class="clr" id="${id}c" type="button">Clear</button></div></div></div>`}).join("");
+const paint=id=>{const v=draft.o[id],has=ok(v);$(id).classList.toggle("done",has);$(id+"r").value=has?v:50;if(document.activeElement!==$(id+"n"))$(id+"n").value=has?v:"";$(id+"c").style.visibility=has?"visible":"hidden"};
+const tally=()=>{$("count").textContent=ids.filter(i=>ok(draft.o[i])).length+" of "+ids.length+" answered"};
+const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true};
+for(const id of ids){paint(id);
+$(id+"r").addEventListener("input",e=>put(id,+e.target.value));
+$(id+"r").addEventListener("click",e=>put(id,+e.target.value));
+$(id+"n").addEventListener("input",e=>{const s=e.target.value;put(id,s===""?null:Math.max(0,Math.min(100,Math.round(+s)))) });
+$(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
+$(id+"c").addEventListener("click",()=>put(id,null))}
+tally();$("pname").value=draft.n;$("pname").addEventListener("input",e=>{draft.n=e.target.value;keep();$("codeOut").hidden=true});
+const named=()=>{if(draft.n.trim())return true;$("pname").focus();$("pname").scrollIntoView({block:"center"});$("count").textContent="Add your name first";return false};
+const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
+const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
+$("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;$("codeBox").value=c;$("codeOut").hidden=false;let m="Copied. Paste it into a text or email to Em.";try{await navigator.clipboard.writeText(c)}catch{m="Select the text below, copy it, and send it to Em."}
+$("codeMsg").textContent=m+(left?" You left "+left+" blank; those count as 50%.":"");$("codeOut").scrollIntoView({block:"center"});tally()});
+// scoring
+const score=o=>{let s=0,w=0;for(const id of ids)if(outcomes[id]===0||outcomes[id]===1){const p=(ok(o[id])?o[id]:50)/100;s+=wt(id)*(p-outcomes[id])**2;w+=wt(id)}return w?s/w:null};
+const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean);if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
+$("st").hidden=false;const done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;$("stMsg").textContent=(admin?"Preview from this browser. ":"")+ps.length+(ps.length===1?" player":" players")+", $"+ps.length*5+" pot. "+done+" of "+ids.length+" questions resolved.";
+const rows=ps.map(p=>({...p,s:score(p.o)})).sort((a,b)=>(a.s??0)-(b.s??0)||a.n.localeCompare(b.n));
+$("tbl").tBodies[0].innerHTML=rows.map(p=>`<tr><td>${done?1+rows.filter(x=>x.s<p.s-1e-9).length:"–"}</td><td>${esc(p.n)}</td><td class="r">${p.s===null?"–":p.s.toFixed(3)}</td></tr>`).join("");
+const cur=$("hl").value;$("hl").innerHTML='<option value="">Nobody</option>'+ps.map(p=>`<option>${esc(p.n)}</option>`).join("");$("hl").value=ps.some(p=>p.n===cur)?cur:ps.some(p=>p.n===draft.n.trim())?draft.n.trim():"";
+$("strips").innerHTML=qs.map(q=>{const id="q"+q[0],vs=ps.map(p=>({n:p.n,v:ok(p.o[id])?p.o[id]:50})),avg=Math.round(vs.reduce((a,x)=>a+x.v,0)/vs.length),r=outcomes[id];return`<div class="strip"><p>${q[0]}. ${esc(q[1])}</p><div class="soft">Average ${avg}%. ${r===1?"It happened.":r===0?"It didn't happen.":"Still open."}</div><div class="line">${vs.map(x=>`<span class="dot${x.n===$("hl").value?" me":""}" style="left:${x.v}%" title="${esc(x.n)}: ${x.v}%"></span>`).join("")}</div><div class="ends"><span>0%</span><span>100%</span></div></div>`}).join("")};
+$("hl").addEventListener("change",drawSt);
+const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes}else{board=live;outcomes=live.outcomes}drawSt()};
+// organizer
+const say=(el,t)=>{$(el).textContent=t};
+const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
+const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">${q[0]}. ${esc(q[1])}</p><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select></div>`}).join("")};
+const drawOrg=()=>{saveOrg();drawEnts();useView()};
+const addAll=list=>{for(const e of list){const k=e.n.toLowerCase();org.entries=org.entries.filter(x=>x.n.toLowerCase()!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
+$("add").addEventListener("click",()=>{const codes=$("paste").value.match(/AI27:[A-Za-z0-9+/=]+/g)||[],good=[];let bad=0;for(const c of codes){try{const e=dec(c.slice(5));if(e)good.push(e);else bad++}catch{bad++}}
+if(!good.length){say("orgMsg","No valid entry code found. Codes start with AI27:");return}addAll(good);$("paste").value="";say("orgMsg","Added "+good.map(e=>e.n).join(", ")+"."+(bad?" "+bad+" code couldn't be read; ask for it again.":""))});
+$("addOwn").addEventListener("click",()=>{if(!named())return;addAll([clean(draft)]);say("count","Added to the pool")});
+$("ents").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Really remove?";return}org.entries.splice(+b.dataset.del,1);drawOrg()});
+$("outs").addEventListener("change",e=>{const id=e.target.dataset.out;if(!id)return;const v=e.target.value;if(v==="")delete org.outcomes[id];else org.outcomes[id]=+v;drawOrg()});
+$("pub").addEventListener("click",()=>{const data={players:$("sealed").checked?[]:org.entries.map(({n,o})=>({n,o})),outcomes:org.outcomes,updated:new Date().toISOString().slice(0,10)};
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="results.json";a.click();say("pubMsg","Downloaded results.json with "+data.players.length+" entries. Commit it to the repo to go live.")});
+$("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes)};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
+const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
+// routing
+const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
+$("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
+for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=v!==h;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.hash==="#"+h);useView()};
+addEventListener("hashchange",()=>{go();scrollTo(0,0)});
+fetch("results.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){live={players:Array.isArray(d.players)?d.players:[],outcomes:cleanOut(d.outcomes)}}useView()}).catch(()=>{if(!admin)say("stMsg","Standings can't be loaded right now.")});
+go();
+}
+</script></body></html>
