@@ -132,6 +132,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15) rotate(8deg
 .page{padding-bottom:70px}
 .page h2{font-size:30px;margin:34px 0 8px}
 .rules h2,#v-standings h2{margin-top:34px;font:400 clamp(30px,4.5vw,40px)/1 var(--caps);text-transform:uppercase;letter-spacing:.02em}
+.golf{font:400 clamp(28px,4vw,40px)/1.1 var(--caps);text-transform:uppercase;letter-spacing:.02em;background:var(--ink);color:var(--lime);border-radius:12px;padding:12px 16px;margin:4px 0 14px}
 .rulesLink{margin:14px 0 0;text-align:center}.rulesLink a{font-weight:700;color:var(--ink);background:var(--lime);padding:4px 10px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;display:inline-block}
 .rules a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -285,6 +286,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2>FAQ</h2>
 <div class="faq">
 <details><summary>How does scoring work?</summary><div class="ans">
+<p class="golf">⛳ It's like golf: lower is better.</p>
 <p>Each prediction gets a penalty: the gap between your odds and what actually happened, squared. Try it:</p>
 <div class="demo" data-demo></div>
 <p>On one question, the best penalty is <b>0</b> (you said 100% and it happened, or 0% and it didn't) and the worst is <b>1</b> (you were 100% sure and wrong). Forecasters call this a <b>Brier score</b>.</p>
