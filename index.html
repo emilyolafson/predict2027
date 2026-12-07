@@ -560,7 +560,7 @@ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.st
 $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replace what's in this browser with the live results.json?"))return;org={entries:live.players.map(clean).filter(Boolean),outcomes:cleanOut(live.outcomes),dates:{...live.dates}};drawOrg();drawOuts();say("pubMsg","Loaded "+org.entries.length+" entries from the live site.")});
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
-const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
+const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2),f3=x=>(Math.round(x*1e4)/1e4).toFixed(3);
 const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3></div>
 <div class="set"><div class="rng"><span class="drag" aria-hidden="true">👈 Drag me 👉</span><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"></div><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
@@ -570,9 +570,9 @@ const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">E
 </div>`;
 for(const box of document.querySelectorAll("[data-demo]")){box.innerHTML=DEMO;const q=c=>box.querySelector("."+c);
 const demo=()=>{const p=+q("dr").value;q("dn").value=p;const a=pen(p,1),b=pen(p,0);
-const vd=v=>v===0?"The best you can do!":v<.25?"👍 Low is good: you beat a 50/50 guess (0.25)":v===.25?"Same as a 50/50 guess":v<1?"👎 Higher is worse: above a 50/50 guess (0.25)":"The worst you can do";q("vy").textContent=vd(a);q("vn").textContent=vd(b);q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
+const vd=v=>v===0?"The best you can do!":v<.25?"👍 Low is good: you beat a 50/50 guess (0.25)":v===.25?"Same as a 50/50 guess":v<1?"👎 Higher is worse: above a 50/50 guess (0.25)":"The worst you can do";q("vy").textContent=vd(a);q("vn").textContent=vd(b);q("dy").textContent=f3(a);q("dno").textContent=f3(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
 const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",v>.25)};tone(q("yes"),a);tone(q("no"),b);q("dy").classList.toggle("ouch",a>=.5);q("dno").classList.toggle("ouch",b>=.5);
-q("yp").textContent=q("np").textContent=p+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
+q("yp").textContent=q("np").textContent=p+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f3(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f3(b)}`;
 };
 q("dr").addEventListener("input",()=>{box.classList.add("touched");demo()});demo()}
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
