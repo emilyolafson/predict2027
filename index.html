@@ -153,7 +153,11 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @keyframes thumbpulse{0%,100%{box-shadow:0 0 0 0 #b6f22a00}50%{box-shadow:0 0 0 8px #b6f22a88}}
 .ends2{display:flex;justify-content:space-between;gap:10px;margin:4px 82px 0 0;font-size:13px;color:var(--soft)}.ends2 b{font:400 18px var(--num);color:var(--ink);margin-right:4px}.ends2 span:last-child{text-align:right}
 #howto .hw{position:relative}#howto .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:3px solid var(--ink);border-radius:10px;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
-.vd{font-size:13px;line-height:1.3;color:var(--soft);min-height:2.6em}
+.rcpt{margin:12px 0 4px;border:2px solid var(--ink);border-radius:10px;background:#fff}.rcpt summary{cursor:pointer;padding:8px 12px;font:400 20px var(--caps);text-transform:uppercase}.rcpt ol{list-style:none;margin:0;padding:0 12px 8px;max-height:320px;overflow:auto}.rcpt li{display:flex;gap:10px;justify-content:space-between;padding:5px 0;border-top:1px solid #0001;font-size:14px}.rcpt li b{font:400 18px var(--num);white-space:nowrap}.rcpt li.blank b{color:var(--soft);font-size:15px}.rcpt li.sub{padding-left:14px}.rcptBtn{margin-top:8px}
+.prior{margin:4px 0 14px;padding:8px 12px;border:2px dashed var(--ink);border-radius:10px;background:#fffbea;font-size:14px}
+.vd{font-size:13px;line-height:1.3;color:var(--soft)}
+.outs{grid-auto-rows:auto}.out{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start}.out .calc{grid-template-columns:minmax(0,1fr) max-content}.out .calc dd{white-space:nowrap}
+@media (max-width:560px){.out .calc{font-size:12.5px;gap:0 6px}.out .calc dd{font-size:16px}}
 #howto .hw{padding:14px 20px 16px}#howto h2{margin:2px 0 6px}#howto .lead{margin:0 0 8px}#howto .demo{padding:12px 14px}#howto .exq{margin-bottom:6px}#howto .exq h3{margin:6px 0 0}#howto .outs{margin-top:8px;gap:10px}#howto .out{padding:8px 12px}#howto .calc{margin:6px 0 0}#howto .ys{margin-top:4px}#howto .pen{font-size:36px;margin:2px 0}#howto .slot{height:26px;margin:0}#howto .ends2{margin-top:2px}
 #howto .hwbtns{margin:0 0 10px}#howto .lead{margin:0 0 10px;font-size:16px}#howto .demo{margin:0}
 .slot{position:relative;height:30px;margin:2px 0 4px}.out .perfect{position:absolute;left:0;top:2px;display:inline-block;width:max-content;max-width:100%;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1);animation:none}.out .perfect.on{opacity:1;transform:none;animation:wobble 2.4s ease-in-out .5s infinite}
@@ -274,10 +278,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 
 </div></dialog>
 <section id="v-picks"><div class="wrap">
-<div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
+<div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div><p id="prior" class="prior" hidden></p>
 
 <div id="list"></div>
-<div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Thursday, December 31. Your latest submission counts.</p></div>
+<div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><div id="receipt"></div><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Thursday, December 31. Your latest submission counts.</p></div>
 </div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span><span id="sstat"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
 
 <section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="race"></div><div class="range3 overall"><div><b>0</b><span>Best possible score: right with 100% confidence on every question.</span></div><div><b>0.25</b><span>Score for saying 50% to everything.</span></div><div><b>1</b><span>Worst possible score: wrong with 100% confidence on every question.</span></div></div><div id="st" hidden>
@@ -453,8 +457,17 @@ $("segs").innerHTML=ids.map(()=>"<i></i>").join("");
 const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".q").forEach(el=>io?io.observe(el):el.classList.add("in"));
 const paint=id=>{const v=draft.o[id],has=ok(v);$(id).classList.toggle("done",has);$(id+"r").value=has?v:50;$(id+"r").style.setProperty("--v",(has?v:50)+"%");if(document.activeElement!==$(id+"n"))$(id+"n").value=has?v:"";$(id+"c").style.visibility=has?"visible":"hidden"};
+const rcptRows=()=>qs.map(q=>{const id="q"+q[0],v=draft.o[id];return{n:DISP[q[0]],h:q[1],v:ok(v)?v+"%":null,sub:/[bs]$/.test(q[0])}});
+const receipt=()=>{const rows=rcptRows(),d=new Date().toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+$("receipt").innerHTML=`<details class="rcpt"><summary>Your picks, as submitted ${esc(d)}</summary><ol>${rows.map(r=>`<li class="${r.v?"":"blank"}${r.sub?" sub":""}"><span>#${r.n} ${esc(r.h)}</span><b>${r.v||"blank (50%)"}</b></li>`).join("")}</ol></details><button class="btn rcptBtn" id="rcptCopy" type="button">Copy my picks</button>`;
+$("rcptCopy").onclick=async e=>{const t=`My AI 2027 picks (${draft.n}, ${d})\n`+rows.map(r=>`#${r.n} ${r.h}: ${r.v||"blank (50%)"}`).join("\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied ✓"}catch{e.target.textContent="Couldn't copy"}}};
+// Who has submitted, from a published tab of the Sheet that lists only names and times (no picks, no emails).
+const SUBMITTED_CSV="";let prior=null;
+const checkPrior=async()=>{prior=null;$("prior").hidden=true;if(!SUBMITTED_CSV||!named())return;try{const t=await(await fetch(SUBMITTED_CSV+"&x="+Date.now())).text();const me=draft.n.trim().toLowerCase();
+for(const line of t.split(/\r?\n/).slice(1)){const m=line.match(/^"?(.*?)"?,"?(\d{4})-(\d\d)-(\d\d)/);if(m&&m[1].trim().toLowerCase()===me){prior=new Date(+m[2],m[3]-1,+m[4]);break}}}catch{}
+if(prior&&!draft.sent){$("prior").innerHTML=`You already submitted on <b>${prior.toLocaleDateString([], {month:"short",day:"numeric"})}</b> from another browser or device. Your picks aren't saved on this one, so if you submit here, these picks replace your earlier ones.`;$("prior").hidden=false}tally()};
 const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
-const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length+" picked";const st=$("sstat"),cur=readable(draft.o);if(!draft.sent){st.textContent="Not submitted yet";st.className="no"}else if(draft.sent!==cur){st.textContent="Changes not submitted";st.className="no"}else{st.textContent="Submitted ✓";st.className="yes"}[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
+const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length+" picked";const st=$("sstat"),cur=readable(draft.o);if(!draft.sent){st.textContent=prior?"Submitted elsewhere":"Not submitted yet";st.className=prior?"yes":"no"}else if(draft.sent!==cur){st.textContent="Changes not submitted";st.className="no"}else{st.textContent="Submitted ✓";st.className="yes"}[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
 const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true;const q=$(id);q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")};
 for(const id of ids){paint(id);
 $(id+"r").addEventListener("input",e=>put(id,+e.target.value));
@@ -463,7 +476,7 @@ $(id+"n").addEventListener("input",e=>{const s=e.target.value;put(id,s===""?null
 $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
-const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>"};
+const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>";checkPrior()};
 const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name…</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
 $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
@@ -490,7 +503,7 @@ const confetti=()=>{if(reduce)return;const box=document.createElement("div");box
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
 const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
+const again=!!draft.sent||!!prior;let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent=(again?"Picks updated, ":"You're in, ")+draft.n+"!";draft.sent=readable(draft.o);keep();receipt();$("prior").hidden=true;$("codeMsg").textContent=(again?"This replaces your earlier submission.":"Your picks are saved.")+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring

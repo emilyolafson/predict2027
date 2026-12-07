@@ -15,3 +15,8 @@ Art: Microsoft Fluent 3D emoji (MIT license), loaded from jsDelivr.
 Organizer data lives only in that browser's localStorage. Use **Load the live results.json** to restore it on another device.
 
 When you mark a question as happened or not in the Organizer tab, a "resolved on" date is filled in with today (edit it if needed). Standings use those dates to draw the penalty-over-time race chart. Until the first question resolves, Standings shows an example chart with sample players.
+
+## Confirmations
+- After submitting, players see a receipt of their picks on the page, with a Copy button. A second submission says "Picks updated".
+- The Sheet's **Submitted** tab lists only names and last-submitted times (no picks, no emails). Published to the web as CSV and set as `SUBMITTED_CSV` in `index.html`, it lets the site tell a player on a new browser that they've already submitted. The two old test usernames are filtered out of it.
+- `sheet-email-script.gs` emails each player a copy of their picks the moment they submit. It runs in the organizer's Google account as an Apps Script attached to the Sheet and reads emails from a private **Emails** tab (name, email). Setup steps are at the top of the file.
