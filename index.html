@@ -312,11 +312,17 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <details><summary>What is the pot?</summary><div class="ans">
 <p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%.</p>
 </div></details>
-<details><summary>Are AIs playing too?</summary><div class="ans">
-<p>Yes! Several AI models will make their own picks and show up in the standings as competitors (marked 🤖). They don't pay in and can't win money.</p>
+<details><summary>Are chatbots playing too?</summary><div class="ans">
+<p>Yes! Several chatbots will make their own picks and show up in the standings as competitors (marked 🤖). They don't pay in and can't win money.</p>
 </div></details>
-<details><summary>What happens if an AI wins?</summary><div class="ans">
-<p>Bragging rights only. Prize money goes to the top 3 <b>human</b> players, so if an AI finishes first, the best three people still split the pot 60/30/10.</p>
+<details><summary>What happens if a chatbot wins?</summary><div class="ans">
+<p>Bragging rights only. Prize money goes to the top 3 <b>human</b> players, so if a chatbot finishes first, the best three people still split the pot 60/30/10.</p>
+</div></details>
+<details><summary>Can I get a copy of my predictions?</summary><div class="ans">
+<p>Yes. After you submit, Emily will privately email you your predictions so you can keep track.</p>
+</div></details>
+<details><summary>Will everyone see what I predicted?</summary><div class="ans">
+<p>Unless anyone objects, Emily will share some level of detail about what everyone predicted. If you'd rather keep yours private, just tell her.</p>
 </div></details>
 </div>
 </div></section>
@@ -507,7 +513,7 @@ $("race").innerHTML=(example?'<span class="ex">Example</span>':"")+`<svg viewBox
 return series};
 const isAI=n=>/^🤖/.test(n),ini=n=>isAI(n)?"🤖":n.replace(/^Player /,"")[0].toUpperCase();
 const drawBoard=(ps,outs,dates,example)=>{let h=0;const rows=ps.map((p,i)=>({...p,c:PAL[i%PAL.length],s:scoreAt(p.o,outs,dates,null)})).sort((a,b)=>(a.s??9)-(b.s??9)||a.n.localeCompare(b.n));
-$("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>{const pr=!isAI(r.n)&&h<3?h++:-1;return`<li${isAI(r.n)?' class="ai"':""}><span class="pl">${pr>=0?["🥇","🥈","🥉"][pr]:i+1}</span><span class="ini" style="background:${r.c}">${esc(ini(r.n))}</span><span class="nm2">${esc(r.n)}${pr>=0&&!example?`<span class="pz">${[60,30,10][pr]}% of pot</span>`:isAI(r.n)&&!example?'<span class="pz">AI · no prize</span>':""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`}).join("")}</ol>`};
+$("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>{const pr=!isAI(r.n)&&h<3?h++:-1;return`<li${isAI(r.n)?' class="ai"':""}><span class="pl">${pr>=0?["🥇","🥈","🥉"][pr]:i+1}</span><span class="ini" style="background:${r.c}">${esc(ini(r.n))}</span><span class="nm2">${esc(r.n)}${pr>=0&&!example?`<span class="pz">${[60,30,10][pr]}% of pot</span>`:isAI(r.n)&&!example?'<span class="pz">Chatbot · no prize</span>':""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`}).join("")}</ol>`};
 const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean),done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;
 if(!ps.length||!done){const ex=sample();drawRace(ex.ps,ex.outs,ex.dates,true,ex.until);drawBoard(ex.ps,ex.outs,ex.dates,true);$("race").insertAdjacentHTML("beforeend",$("board").innerHTML);$("board").innerHTML=""}else drawRace(ps,outcomes,dates,false,null);
 if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
