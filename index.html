@@ -259,7 +259,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <div class="kicker">PLAYER SELECT</div>
  <label for="who-sel"><h2>Who are <span>you?</span></h2></label>
  <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden><button class="btn go enter" type="submit">ENTER ▶</button></div>
- <p id="payNote" class="pay" hidden>Welcome! Please send Emily $5 when you submit: Venmo <b>@Emily-Olafson-1</b></p>
+ <p id="payNote" class="pay" hidden>Welcome! Please send me $5 when you submit: Venmo <b>@Emily-Olafson-1</b></p>
  <p id="startMsg" role="status"></p>
 </form></div></section>
 
@@ -319,11 +319,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <p>Bragging rights only. Prize money goes to the top 3 <b>human</b> players, so if a chatbot finishes first, the best three people still split the pot 60/30/10.</p>
 </div></details>
 <details><summary>Can I get a copy of my predictions?</summary><div class="ans">
-<p>Yes. After you submit, Emily will privately email you your predictions so you can keep track. It won't be instant, so give her a little time.</p>
-<p>This site never asks for your email. Emily keeps the list matching names to emails in her own private Google account, not on the website or GitHub.</p>
+<p>Yes. After you submit, I'll privately email you your predictions so you can keep track. It won't be instant, so give me a little time.</p>
+<p>This site never asks for your email. I keep the list matching names to emails in my own private Google account, not on the website or GitHub.</p>
 </div></details>
 <details><summary>Will everyone see what I predicted?</summary><div class="ans">
-<p>Unless anyone objects, Emily will share some level of detail about what everyone predicted. If you'd rather keep yours private, just tell her.</p>
+<p>Unless anyone objects, I'll share some level of detail about what everyone predicted. If you'd rather keep yours private, just tell me.</p>
 </div></details>
 </div>
 </div></section>
@@ -486,7 +486,7 @@ const confetti=()=>{if(reduce)return;const box=document.createElement("div");box
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
 const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send Emily $5 on Venmo: @Emily-Olafson-1.")}
+let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent="You're in, "+draft.n+"!";draft.sent=readable(draft.o);keep();$("codeMsg").textContent="Your picks are saved."+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
