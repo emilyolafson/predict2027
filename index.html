@@ -50,6 +50,7 @@ nav a.on{background:var(--ink);color:var(--lime)}
 
 /* player select */
 #v-start .wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding-block:24px 80px;position:relative}
+@media (max-width:560px){#v-start .wrap{min-height:0;place-items:start center;padding-block:8px 40px}.stats{flex-wrap:nowrap;gap:8px}.stats .lcd{flex:1;min-width:0;padding:5px 10px 6px}.stats .lcd small{font-size:13px;letter-spacing:.02em;white-space:nowrap}.stats .lcd .split{font-size:12px}.stats .lcd b{font-size:28px;white-space:nowrap}}
 .select-card{position:relative;width:min(640px,100%);background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--lime),10px 10px 0 4px var(--ink);padding:clamp(24px,5vw,44px);animation:deal .6s cubic-bezier(.2,1.4,.4,1) both}
 .select-card .kicker{font:400 17px var(--caps);letter-spacing:.2em;color:var(--lime2)}
 .select-card h2{font-size:clamp(40px,9vw,72px);margin:6px 0 22px}
@@ -237,7 +238,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
  <div class="brand"><svg class="chip" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect width="8" height="8" fill="#b6f22a"/><path d="M2 1h4v1H2zM1 2h2v1H1zM5 2h2v1H5zM5 3h2v1H5zM3 4h3v1H3zM3 6h2v1H3z" fill="#15171f"/></svg><h1>AI 2027 Forecasting Tournament<span class="cursor" aria-hidden="true"></span></h1></div>
  <div class="stats">
   <div class="lcd"><small>Total pot</small><b id="pot">$0</b><span class="split">TOP 3 SPLIT 60/30/10%</span></div>
-  <div class="lcd pink"><small id="closeLbl">Entries close Sun Dec 13</small><b id="clock">--:--:--</b></div>
+  <div class="lcd pink"><small id="closeLbl">Entries close Dec 31</small><b id="clock">--:--:--</b></div>
  </div>
 </div>
 <nav aria-label="Sections" id="nav"><a href="#picks">Make picks</a><a href="#standings">Standings</a><a href="#rules">Rules</a><a href="#organizer" id="orgLink" hidden>Organizer</a></nav>
@@ -264,7 +265,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div>
 
 <div id="list"></div>
-<div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Sunday, December 13. Your latest submission counts.</p></div>
+<div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Thursday, December 31. Your latest submission counts.</p></div>
 </div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span><span id="sstat"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
 
 <section id="v-standings" hidden><div class="wrap page"><h2>Standings</h2><p id="stMsg" role="status">Loading standings…</p><div id="race"></div><div class="range3 overall"><div><b>0</b><span>Best possible score: right with 100% confidence on every question.</span></div><div><b>0.25</b><span>Score for saying 50% to everything.</span></div><div><b>1</b><span>Worst possible score: wrong with 100% confidence on every question.</span></div></div><div id="st" hidden>
@@ -275,10 +276,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2>How it works</h2>
 <ol class="steps">
 <li><span class="stepic">🎚️</span><b>1. Slide your odds</b><span>Do it for each prediction. 0% means no way it happens by the end of 2027. 100% means it definitely will.</span></li>
-<li><span class="stepic">🚀</span><b>2. Hit Submit</b><span>The Submit button is always at the bottom of your screen. Submit by Sunday, December 13, and again any time before then to change your picks.</span></li>
+<li><span class="stepic">🚀</span><b>2. Hit Submit</b><span>The Submit button is always at the bottom of your screen. Submit by Thursday, December 31, and again any time before then to change your picks.</span></li>
 <li><span class="stepic">🏆</span><b>3. Watch 2027 happen*</b><span>Standings update live as each prediction comes true or doesn't.</span></li>
 </ol>
-<p class="fn">*Technically, predictions can start coming true as soon as voting ends on Sunday, December 13. Anything from Monday, December 14 on counts.</p>
+<p class="fn">*Technically, predictions can start coming true as soon as voting ends on Thursday, December 31. Anything from January 1, 2027 on counts.</p>
 
 <h2>How does scoring work?</h2>
 <div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Every prediction earns a penalty, and you want as little as possible.</div></div>
@@ -300,7 +301,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <p>Yes. Leaving a question blank counts as 50%, which costs 0.25 whether it happens or not. That's the same as saying "no idea".</p>
 
 <h2>What counts</h2>
-<p>Events count if they happen between <b>December 14, 2026</b> (the day after picks close) and <b>December 31, 2027</b>, unless a question gives an earlier deadline.</p>
+<p>Events count if they happen between <b>January 1, 2027</b> (the day after picks close) and <b>December 31, 2027</b>, unless a question gives an earlier deadline.</p>
 
 <h2>The pot</h2><p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%.</p>
 </div></section>
@@ -366,7 +367,7 @@ const Q=[
 ["17","Robotaxis banned from a city after a tragedy","A US state or city regulator suspends or bans a robotaxi operator (such as Waymo) from at least one city after a crash that kills more than one person.",[],"Beth"]
 ];
 const SECTION_COLORS={"Science and capabilities":["#b6f22a","#f1fbd9"],"Companies and markets":["#ffd23f","#fff6d6"],"Government and security":["#3d6dff","#e3eaff"],"Culture and daily life":["#ff4f9a","#ffe2ee"]};
-const BUY_IN=5,CLOSE=new Date(2026,11,13,23,59,59); // end of Sunday Dec 13, viewer's local time
+const BUY_IN=5,CLOSE=new Date(2026,11,31,23,59,59); // end of Thursday Dec 31, viewer's local time
 const $=i=>document.getElementById(i),qs=Q.filter(q=>q.length>1),ids=qs.map(q=>"q"+q[0]),wt=id=>id.endsWith("b")?2:1;
 // Display numbers follow the on-page order; stored IDs (q[0]) never change.
 const DISP={};{let n=0;for(const q of qs)DISP[q[0]]=q[0].endsWith("b")?n+"b":String(++n)}
@@ -467,7 +468,7 @@ b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("c
 const scoreAt=(o,outs,dates,until)=>{let t=0,w=0;for(const id of ids)if((outs[id]===0||outs[id]===1)&&(!until||(dates[id]||"0")<=until)){const p=(ok(o[id])?o[id]:50)/100;t+=wt(id)*(p-outs[id])**2;w+=wt(id)}return w?t/w:null};
 const score=o=>scoreAt(o,outcomes,{},null);
 const PAL=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#ff8a3d","#9b5cff","#2ec4b6","#ff5a5a","#7bd389","#f7a8d8","#5ad1ff","#c9a227"];
-const START=new Date(2026,11,14),END=new Date(2027,11,31),iso=d=>d.toISOString().slice(0,10);
+const START=new Date(2027,0,1),END=new Date(2027,11,31),iso=d=>d.toISOString().slice(0,10);
 // Example race shown until real results exist, so people can see what's coming.
 const sample=()=>{let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const pick=ids.slice(0,14),outs={},dates={};pick.forEach((id,i)=>{outs[id]=rnd()<.45?1:0;dates[id]=iso(new Date(2027,Math.floor(i*11/pick.length),3+Math.floor(rnd()*24)))});
 const ps=[.9,.78,.66,.55,.45,.36,.27,.18,.1,.02,-.08,-.2,-.35].map((k,j)=>{const o={};for(const id of pick)o[id]=Math.round(Math.min(98,Math.max(2,50+k*(outs[id]?45:-45)+(rnd()-.5)*50)));return{n:"Player "+"ABCDEFGHIJKLM"[j],o}});return{ps,outs,dates,until:iso(new Date(2027,10,1))}};
@@ -500,7 +501,7 @@ const useView=()=>{if(admin){board={players:org.entries};outcomes=org.outcomes;d
 // organizer
 const say=(el,t)=>{$(el).textContent=t};
 const drawEnts=()=>{$("ents").innerHTML=org.entries.length?`<table><tbody>${org.entries.map((e,i)=>`<tr><td>${esc(e.n)}</td><td>${Object.keys(e.o).length} of ${ids.length} answered</td><td class="r"><button class="link" data-del="${i}">Remove</button></td></tr>`).join("")}</tbody></table>`:"<p>No entries yet.</p>"};
-const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select>${v===0||v===1?` <label>on <input type="date" data-date="${id}" value="${org.dates[id]||""}" min="2026-12-14" max="2027-12-31"></label>`:""}</div>`}).join("")};
+const drawOuts=()=>{$("outs").innerHTML=qs.map(q=>{const id="q"+q[0],v=org.outcomes[id];return`<div class="strip"><p id="${id}o">#${DISP[q[0]]} ${esc(q[1])}</p><div class="soft">${esc(q[2])}</div><select data-out="${id}" aria-labelledby="${id}o" style="margin-top:8px"><option value="">Still open</option><option value="1"${v===1?" selected":""}>It happened</option><option value="0"${v===0?" selected":""}>It didn't happen</option></select>${v===0||v===1?` <label>on <input type="date" data-date="${id}" value="${org.dates[id]||""}" min="2027-01-01" max="2027-12-31"></label>`:""}</div>`}).join("")};
 const drawOrg=()=>{saveOrg();drawEnts();useView()};
 const who=x=>x.n.toLowerCase();
 const addAll=list=>{for(const e of list){const k=who(e);org.entries=org.entries.filter(x=>who(x)!==k);org.entries.push(e)}org.entries.sort((a,b)=>a.n.localeCompare(b.n));drawOrg()};
