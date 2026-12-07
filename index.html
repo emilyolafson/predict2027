@@ -162,6 +162,14 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
 #howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
 .pay{margin:14px 0 0;background:#fff6d6;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
+.faq{display:grid;gap:10px;margin-top:8px}
+.faq details{background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:14px 48px 14px 16px;font:400 22px/1.1 var(--caps);text-transform:uppercase;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px var(--num);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details[open] summary{background:var(--lime);border-bottom:3px solid var(--ink)}
+.faq .ans{padding:4px 16px 14px}.faq .ans p{margin:10px 0}
 .rh{font:400 24px var(--caps);text-transform:uppercase;margin:18px 0 6px}
 .range3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.range3>div{border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}.range3>div:first-child{background:#f1fbd9}.range3>div:last-child{background:#ffe2ee}.range3 b{display:block;font:400 40px/1 var(--num)}.range3 span{font-size:14px;color:var(--soft)}
 @media (max-width:560px){.range3{grid-template-columns:1fr}}
@@ -202,7 +210,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .lb li:nth-child(-n+3){box-shadow:0 4px 0 var(--ink)}
 .lb .pl{font:400 30px var(--caps);text-align:center}
 .lb .ini{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:400 20px var(--caps)}
-.lb .nm2{font-weight:700;font-size:17px}.lb .pts{font:400 32px var(--num)}
+.lb .nm2{font-weight:700;font-size:17px}.lb li.ai{background:#eef2ff}
+.lb .pts{font:400 32px var(--num)}
 .lb .pz{font:400 15px var(--caps);color:var(--soft);text-transform:uppercase;margin-left:8px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:2px solid var(--line)}th{font:400 17px var(--caps);letter-spacing:.08em;border:0}.r{text-align:right;font:400 24px var(--num)}
 #tbl td:first-child{font:400 34px/1 var(--num);width:56px;color:var(--lime2)}
@@ -273,40 +282,40 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <h2>Everyone's odds</h2><p><label for="hl">Highlight </label><select id="hl"></select></p><div id="strips"></div></div></div></section>
 
 <section id="v-rules" hidden><div class="wrap page rules">
-<h2>How it works</h2>
-<ol class="steps">
-<li><span class="stepic">🎚️</span><b>1. Slide your odds</b><span>Do it for each prediction. 0% means no way it happens by the end of 2027. 100% means it definitely will.</span></li>
-<li><span class="stepic">🚀</span><b>2. Hit Submit</b><span>The Submit button is always at the bottom of your screen. Submit by Thursday, December 31, and again any time before then to change your picks.</span></li>
-<li><span class="stepic">🏆</span><b>3. Watch 2027 happen*</b><span>Standings update live as each prediction comes true or doesn't.</span></li>
-</ol>
-<p class="fn">*Technically, predictions can start coming true as soon as voting ends on Thursday, December 31. Anything from January 1, 2027 on counts.</p>
-
-<h2>How does scoring work?</h2>
+<h2>Rules</h2>
 <div class="lowest"><span>⛳</span><div><b>Lowest score wins</b>Like golf. Every prediction earns a penalty, and you want as little as possible.</div></div>
-<p>Each prediction gets a penalty: the gap between your odds and what happened, squared. Your score is the average penalty across all your predictions. This is called a <b>Brier score</b>, and it's what forecasters use to grade each other.</p>
-<h3 class="rh">Penalty on one question</h3>
-<div class="range3"><div><b>0</b><span>Best possible. You said 100% and it happened, or 0% and it didn't.</span></div><div><b>0.25</b><span>What you get for saying 50%, or skipping it.</span></div><div><b>1</b><span>Worst possible. You said 100% and it didn't happen, or 0% and it did.</span></div></div>
-<h3 class="rh">Your score for the whole competition</h3>
-<p>Your score is the average penalty across every question, so it also runs from <b>0</b> (perfect on everything) to <b>1</b> (confidently wrong on everything). Saying 50% to everything gets you 0.25.</p>
-<h2 id="try">Try the scoring</h2>
-<p>Drag the slider to see what each outcome would cost you on one prediction.</p>
+<div class="faq">
+<details open><summary>How does scoring work?</summary><div class="ans">
+<p>Each prediction gets a penalty: the gap between your odds and what actually happened, squared. Try it:</p>
 <div class="demo" data-demo></div>
-<table class="cheat"><thead><tr><th>You said</th><th class="r">It happens</th><th class="r">It doesn't</th></tr></thead><tbody id="cheat"></tbody></table>
-<p class="soft">Your final score is the average penalty across all questions. Answering 0% or 100% everywhere is a trap: one confident miss costs a full point.</p>
-
-<h2>Bonus questions count 2x</h2>
-<div class="twox"><span class="bonus">2X BONUS</span><p>The six bonus questions hang off the question above them, like <b>"…for health reasons"</b> under <b>"Jensen Huang steps down"</b>. They're scored on their own, and their penalty counts <b>twice</b>. Say 70% and it doesn't happen: 0.49 on a normal question, <b>0.98</b> on a bonus.</p></div>
-
-<h2>Can I skip a question?</h2>
-<p>Yes. Leaving a question blank counts as 50%, which costs 0.25 whether it happens or not. That's the same as saying "no idea".</p>
-
-<h2>What counts</h2>
-<p>Events count if they happen between <b>January 1, 2027</b> (the day after picks close) and <b>December 31, 2027</b>, unless a question gives an earlier deadline.</p>
-
-<h2>What if something happens before 2027?</h2>
+<p>On one question, the best penalty is <b>0</b> (you said 100% and it happened, or 0% and it didn't) and the worst is <b>1</b> (you were 100% sure and wrong). Forecasters call this a <b>Brier score</b>.</p>
+</div></details>
+<details><summary>How is my total score calculated?</summary><div class="ans">
+<p>Your total is the <b>average penalty</b> across every question, with bonus questions counted twice. It runs from <b>0</b> (perfect on everything) to <b>1</b> (confidently wrong on everything). Saying 50% to everything gets you 0.25.</p>
+<p>Answering 0% or 100% everywhere is a trap: one confident miss costs a full point.</p>
+</div></details>
+<details><summary>What are 2x bonus questions?</summary><div class="ans">
+<p>Six bonus questions hang off the question above them, like <b>"…for health reasons"</b> under <b>"Jensen Huang steps down"</b>. They're scored on their own, and their penalty counts <b>twice</b>. Say 70% and it doesn't happen: 0.49 on a normal question, <b>0.98</b> on a bonus.</p>
+</div></details>
+<details><summary>Can I skip a question?</summary><div class="ans">
+<p>Yes. A blank counts as 50%, which costs 0.25 whether it happens or not. Same as saying "no idea".</p>
+</div></details>
+<details><summary>When do predictions count?</summary><div class="ans">
+<p>Picks close at the end of <b>Thursday, December 31, 2026</b>, and you can resubmit as often as you like before then; your latest submission counts. Events count if they happen between <b>January 1, 2027</b> and <b>December 31, 2027</b>, unless a question gives an earlier deadline.</p>
+</div></details>
+<details><summary>What if something happens before 2027?</summary><div class="ans">
 <p>If a prediction comes true before January 1, 2027, while picks are still open, we'll remove that question from the competition. Nobody gets points for calling something that already happened.</p>
-
-<h2>The pot</h2><p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%.</p>
+</div></details>
+<details><summary>What is the pot?</summary><div class="ans">
+<p>Everyone puts in $5. First place takes 60% of the total pot, second 30% and third 10%.</p>
+</div></details>
+<details><summary>Are AIs playing too?</summary><div class="ans">
+<p>Yes! Several AI models will make their own picks and show up in the standings as competitors (marked 🤖). They don't pay in and can't win money.</p>
+</div></details>
+<details><summary>What happens if an AI wins?</summary><div class="ans">
+<p>Bragging rights only. Prize money goes to the top 3 <b>human</b> players, so if an AI finishes first, the best three people still split the pot 60/30/10.</p>
+</div></details>
+</div>
 </div></section>
 
 <section id="v-organizer" hidden><div class="wrap page">
@@ -488,11 +497,12 @@ const nx=xd(now);g+=`<line x1="${nx}" x2="${nx}" y1="${T}" y2="${B}" stroke="#ff
 let lines="",avs="";const ends=[];series.forEach(s=>{if(!s.pts.length)return;let path="",py=null;for(const[d,v]of s.pts){const x=xd(d),y=yv(v);path+=py==null?`M${x} ${y}`:`H${x}V${y}`;py=y}path+=`H${nx}`;
 lines+=`<path class="ln" d="${path}" stroke="${s.c}" style="--len:4000"/>`;ends.push({s,py,ay:py})});
 ends.sort((a,b)=>a.py-b.py);for(let i=1;i<ends.length;i++)ends[i].ay=Math.max(ends[i].ay,ends[i-1].ay+32);const over=ends.length?Math.max(0,ends[ends.length-1].ay-(B+10)):0;ends.forEach(e=>e.ay-=over);for(let i=ends.length-2;i>=0;i--)ends[i].ay=Math.min(ends[i].ay,ends[i+1].ay-32);
-const ax=nx+26;for(const{s,py,ay}of ends)avs+=`<g class="av"><path d="M${nx} ${py}L${ax-14} ${ay}" stroke="${s.c}" stroke-width="2.5" fill="none"/><circle cx="${ax}" cy="${ay}" r="14" fill="${s.c}" stroke="#15171f" stroke-width="3"/><text class="avt" x="${ax}" y="${ay+1}">${esc(s.n.replace(/^Player /,"")[0].toUpperCase())}</text><text x="${ax+20}" y="${ay+5}" style="fill:#15171f;font-size:17px">${esc(s.n)}</text></g>`;
+const ax=nx+26;for(const{s,py,ay}of ends)avs+=`<g class="av"><path d="M${nx} ${py}L${ax-14} ${ay}" stroke="${s.c}" stroke-width="2.5" fill="none"/><circle cx="${ax}" cy="${ay}" r="14" fill="${s.c}" stroke="#15171f" stroke-width="3"/><text class="avt" x="${ax}" y="${ay+1}">${esc(ini(s.n))}</text><text x="${ax+20}" y="${ay+5}" style="fill:#15171f;font-size:17px">${esc(s.n)}</text></g>`;
 $("race").innerHTML=(example?'<span class="ex">Example</span>':"")+`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Penalty over time for each player">${g}${lines}${avs}</svg>`+(example?'<p class="soft" style="margin:4px 8px">This is what the race will look like. Real lines start when the first prediction resolves.</p>':"");
 return series};
-const drawBoard=(ps,outs,dates,example)=>{const rows=ps.map((p,i)=>({...p,c:PAL[i%PAL.length],s:scoreAt(p.o,outs,dates,null)})).sort((a,b)=>(a.s??9)-(b.s??9)||a.n.localeCompare(b.n));
-$("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>`<li><span class="pl">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="ini" style="background:${r.c}">${esc(r.n.replace(/^Player /,"")[0].toUpperCase())}</span><span class="nm2">${esc(r.n)}${i<3&&!example?`<span class="pz">${[60,30,10][i]}% of pot</span>`:""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`).join("")}</ol>`};
+const isAI=n=>/^🤖/.test(n),ini=n=>isAI(n)?"🤖":n.replace(/^Player /,"")[0].toUpperCase();
+const drawBoard=(ps,outs,dates,example)=>{let h=0;const rows=ps.map((p,i)=>({...p,c:PAL[i%PAL.length],s:scoreAt(p.o,outs,dates,null)})).sort((a,b)=>(a.s??9)-(b.s??9)||a.n.localeCompare(b.n));
+$("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>{const pr=!isAI(r.n)&&h<3?h++:-1;return`<li${isAI(r.n)?' class="ai"':""}><span class="pl">${pr>=0?["🥇","🥈","🥉"][pr]:i+1}</span><span class="ini" style="background:${r.c}">${esc(ini(r.n))}</span><span class="nm2">${esc(r.n)}${pr>=0&&!example?`<span class="pz">${[60,30,10][pr]}% of pot</span>`:isAI(r.n)&&!example?'<span class="pz">AI · no prize</span>':""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`}).join("")}</ol>`};
 const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean),done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;
 if(!ps.length||!done){const ex=sample();drawRace(ex.ps,ex.outs,ex.dates,true,ex.until);drawBoard(ex.ps,ex.outs,ex.dates,true);$("race").insertAdjacentHTML("beforeend",$("board").innerHTML);$("board").innerHTML=""}else drawRace(ps,outcomes,dates,false,null);
 if(!ps.length){$("st").hidden=true;$("stMsg").textContent="Picks are sealed until entries close. Standings and everyone's odds will show up here.";return}
@@ -534,7 +544,6 @@ const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",
 q("yp").textContent=q("np").textContent=p+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
 };
 q("dr").addEventListener("input",()=>{box.classList.add("touched");demo()});demo()}
-$("cheat").innerHTML=[0,10,30,50,70,90,100].map(p=>`<tr><td>${p}%</td><td class="r">${f2(pen(p,1))}</td><td class="r">${f2(pen(p,0))}</td></tr>`).join("");
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
 const gate=!named()&&h!=="organizer"&&h!=="rules";$("v-start").hidden=!gate;$("nav").hidden=gate;if(gate){for(const v of["picks","standings","rules","organizer"])$("v-"+v).hidden=true;return}if(named())greet();
 $("orgLink").hidden=!admin;$("addOwn").hidden=!admin;if(h==="organizer"){drawEnts();drawOuts()}
