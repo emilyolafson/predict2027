@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.go{background:var(--lime)}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 .link{border:0;background:none;padding:6px 2px;font-size:14px;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
-input[type=text],select,textarea{background:#fff;border:3px solid var(--ink);border-radius:10px;min-height:46px;padding:6px 12px}
+input[type=text],input[type=email],select,textarea{background:#fff;border:3px solid var(--ink);border-radius:10px;min-height:46px;padding:6px 12px}
 
 /* header: small title, pot, countdown */
 header.wrap{padding-top:18px;padding-bottom:8px;max-width:1100px}
@@ -169,6 +169,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .exq{margin-bottom:12px}.exq h3{font:400 clamp(24px,3.4vw,30px)/1.05 var(--caps);margin:8px 0 4px}.exq p{margin:0;font-size:15px;color:var(--soft)}
 .hwbtns{display:flex;align-items:center;gap:18px;margin-top:14px}.hwbtns a{color:var(--ink);font-weight:700}
 #howto[open]{animation:pop2 .25s ease-out}@keyframes pop2{from{transform:scale(.92);opacity:0}}
+.mail label{display:block;margin-bottom:8px}.mail input{width:min(420px,100%)}
 .pay{margin:14px 0 0;background:#fff6d6;border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
 .faq{display:grid;gap:10px;margin-top:8px}
 .faq details{background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);overflow:hidden}
@@ -282,6 +283,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <div class="hello"><h2 id="welcome"></h2><span><button class="link" id="notMe" type="button">Not you?</button> <button class="link" id="clearAll" type="button">Clear all my picks</button></span></div><p id="prior" class="prior" hidden></p>
 
 <div id="list"></div>
+<div id="mailBox" class="panel mail" hidden><label for="mail"><b>Want a copy of your picks?</b> Add your email (optional) and you'll get one each time you submit.</label><input id="mail" type="email" autocomplete="email" inputmode="email" maxlength="100" placeholder="you@example.com"><p id="mailMsg" class="soft" role="status"></p></div>
 <div id="codeOut" class="panel" hidden><h2 id="codeHead">You're in</h2><p id="codeMsg" role="status"></p><div id="receipt"></div><p class="soft">Changed your mind? Move the sliders and submit again before entries close on Thursday, December 31. Your latest submission counts.</p></div>
 </div><div class="bar"><div class="wrap"><div class="meter"><span id="count" role="status"></span><span class="segs" id="segs" aria-hidden="true"></span><span id="sstat"></span></div><span><button class="btn" id="addOwn" hidden>Add to pool</button> <button class="btn go" id="copy">SUBMIT PICKS ▶</button></span></div></div></section>
 
@@ -329,7 +331,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 </div></details>
 <details><summary>Can I get a copy of my predictions?</summary><div class="ans">
 <p>Yes. As soon as you submit, you'll get an email with a copy of your picks. Submit again and you'll get a fresh copy. The page also shows your picks right after you submit, with a button to copy them.</p>
-<p>This site never asks for your email. I keep the list matching names to emails in my own private Google account, not on the website or GitHub.</p>
+<p>If you picked your name from the list, I already have your email, kept in my own private Google account, not on the website or GitHub. If you're not on the list, add your email in the box above the Submit button to get a copy. It goes only to my private sheet and is never shown on the site.</p>
 </div></details>
 <details><summary>Will everyone see what I predicted?</summary><div class="ans">
 <p>Unless anyone objects, I'll share some level of detail about what everyone predicted. If you'd rather keep yours private, just tell me.</p>
@@ -409,11 +411,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ok=v=>typeof v==="number"&&v>=0&&v<=100;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Players pick their display name from the interest-form list. No emails are collected.
-const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura B","Nate","OJ","parker","RT","Tyler"];
+const NAMES=["Ash","Ashley A","Ben","Beth O","Colin","Emily","Farshid","Jimbo","JujBot","Laura B","Nate","OJ","parker","RT","Tyler"];
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanDates=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(typeof o[id]==="string"&&/^\d{4}-\d\d-\d\d$/.test(o[id]))r[id]=o[id];return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
-let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),o:clean({n:"x",o:d.o}).o}}catch{}
+let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),e:typeof d.e==="string"?d.e.slice(0,100):"",o:clean({n:"x",o:d.o}).o}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
 let admin=false,org={entries:[],outcomes:{},dates:{}},live={players:[],outcomes:{},dates:{}},board=null,outcomes={},dates={};
@@ -478,12 +480,15 @@ $(id+"n").addEventListener("input",e=>{const s=e.target.value;put(id,s===""?null
 $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
-const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>";checkPrior()};
+const offList=()=>named()&&!NAMES.includes(draft.n.trim());
+const showMail=()=>{$("mailBox").hidden=!offList();$("mail").value=draft.e||"";$("mailMsg").textContent=""};
+$("mail").addEventListener("input",e=>{draft.e=e.target.value.trim();keep();$("mailMsg").textContent=""});
+const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>";showMail();checkPrior()};
 const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name…</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
 $("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
-if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();toTop();openHowto()});
+if(draft.owner&&draft.owner!==n){draft.o={};draft.e="";ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();toTop();openHowto()});
 let jumpTo=null;
 const toTop=()=>{const land=()=>{if(jumpTo){$(jumpTo).scrollIntoView({block:"start"})}else scrollTo(0,0)};land();requestAnimationFrame(()=>{land();setTimeout(land,80)})};
 const openHowto=()=>{document.documentElement.classList.add("modal-open");const d=$("howto");d.showModal();d.scrollTop=0;$("howtoGo").focus({preventScroll:true})};
@@ -499,13 +504,14 @@ const named=()=>!!draft.who&&!!draft.n;
 const enc=e=>"AI27:"+btoa(Array.from(new TextEncoder().encode(JSON.stringify(e)),b=>String.fromCharCode(b)).join(""));
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))));
 // Entries go to a Google Form; responses land in the organizer's private Google Sheet.
-const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020"};
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQAnmBr5_gizH-gBblW8tkVPg/formResponse",F={n:"entry.200026965",o:"entry.1296978970",r:"entry.984448020",e:"entry.482085929"};
 // Readable copy for the Sheet, e.g. "Q1=62; Q2=42; Q3b=25". Blanks are left out (they score as 50).
 const confetti=()=>{if(reduce)return;const box=document.createElement("div");box.className="confetti";const cols=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#15171f"];
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
-const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-const again=!!draft.sent||!!prior;let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent=(again?"Picks updated, ":"You're in, ")+draft.n+"!";draft.sent=readable(draft.o);keep();receipt();$("prior").hidden=true;$("codeMsg").textContent=(again?"This replaces your earlier submission.":"Your picks are saved.")+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
+const mail=offList()?(draft.e||"").trim():"";if(mail&&!$("mail").checkValidity()){$("mailMsg").textContent="That email doesn't look right. Fix it or leave it blank.";$("mailBox").scrollIntoView({block:"center"});$("mail").focus({preventScroll:true});return}
+const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});if(mail)body.set(F.e,mail);
+const again=!!draft.sent||!!prior;let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent=(again?"Picks updated, ":"You're in, ")+draft.n+"!";draft.sent=readable(draft.o);keep();receipt();$("prior").hidden=true;$("codeMsg").textContent=(again?"This replaces your earlier submission.":"Your picks are saved.")+(left?" You left "+left+" blank; those count as 50%.":"")+(mail?" A copy is on its way to "+mail+".":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring

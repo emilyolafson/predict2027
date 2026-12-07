@@ -3,7 +3,7 @@
 Static site at https://emilyolafson.github.io/predict2027/
 
 ## Running the tournament
-Players pick their display name from a dropdown (names from the interest form, plus "I'm not on the list"). No emails are collected. "Submit my picks" sends username and picks to a Google Form, and responses land in the private Google Sheet "AI 2027 Tournament entries". Its "Picks by question" tab shows one column per question. Question IDs never change once people have answered; new questions get new numbers (23+) so old entries still line up.
+Players pick their display name from a dropdown (names from the interest form, plus "I'm not on the list"). Players not on the list can type an optional email above the Submit button to get a copy of their picks. It goes to the form's Email question (`entry.482085929`) and never into `results.json`. "Submit my picks" sends username and picks to a Google Form, and responses land in the private Google Sheet "AI 2027 Tournament entries". Its "Picks by question" tab shows one column per question. Question IDs never change once people have answered; new questions get new numbers (23+) so old entries still line up.
 
 Art: Microsoft Fluent 3D emoji (MIT license), loaded from jsDelivr.
 
@@ -20,3 +20,5 @@ When you mark a question as happened or not in the Organizer tab, a "resolved on
 - After submitting, players see a receipt of their picks on the page, with a Copy button. A second submission says "Picks updated".
 - The Sheet's **Submitted** tab lists only names and last-submitted times (no picks, no emails). Published to the web as CSV and set as `SUBMITTED_CSV` in `index.html`, it lets the site tell a player on a new browser that they've already submitted. The two old test usernames are filtered out of it.
 - `sheet-email-script.gs` emails each player a copy of their picks the moment they submit. It runs in the organizer's Google account as an Apps Script attached to the Sheet and reads emails from a private **Emails** tab (name, email). Setup steps are at the top of the file.
+
+- A player who isn't on the list can type an email on the site. The script uses it for that submission and adds or updates their row in the **Emails** tab, so later resubmissions get a copy too.

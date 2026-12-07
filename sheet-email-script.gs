@@ -5,6 +5,9 @@
  * organizer's own Google account, and sends from the organizer's Gmail.
  * Player emails stay in a private "Emails" tab of the Sheet:
  *   column A = name exactly as picked on the site, column B = email.
+ * Players who aren't on the list can type an email on the site; it arrives
+ * in the form's Email question. It's used for that submission and added to
+ * the Emails tab, so their later resubmissions get a copy too.
  * Nothing here goes to the website or GitHub.
  *
  * Setup: add a trigger for sendPicksEmail, event source "From spreadsheet",
@@ -22,7 +25,14 @@ function sendPicksEmail(e) {
   const readable = String((v["Readable picks"] || [""])[0]);
   if (!name) return;
 
-  const email = lookupEmail(ss, name);
+  // An email typed on the site wins; otherwise use the Emails tab.
+  let typed = "";
+  Object.keys(v).forEach(function (k) {
+    if (/email/i.test(k) && !typed) typed = String((v[k] || [""])[0]).trim();
+  });
+  if (typed && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)) typed = "";
+  if (typed) rememberEmail(ss, name, typed);
+  const email = typed || lookupEmail(ss, name);
   if (!email) {
     // Tell the organizer so they can add the person to the Emails tab.
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
@@ -72,4 +82,18 @@ function lookupEmail(ss, name) {
     if (String(rows[i][0]).trim().toLowerCase() === want) return String(rows[i][1]).trim();
   }
   return "";
+}
+
+// Add or update the player's row in the Emails tab.
+function rememberEmail(ss, name, email) {
+  const sh = ss.getSheetByName(EMAILS_TAB) || ss.insertSheet(EMAILS_TAB);
+  const rows = sh.getDataRange().getValues();
+  const want = name.toLowerCase();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toLowerCase() === want) {
+      sh.getRange(i + 1, 2).setValue(email);
+      return;
+    }
+  }
+  sh.appendRow([name, email]);
 }
