@@ -175,7 +175,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .cheat th{font:400 17px var(--caps)!important}
 .twox .bonus{flex-shrink:0;white-space:nowrap}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out{background:#fffbea;transition:background-color .35s ease,border-color .35s ease}.out.good{background:#e6f9c4}.out.bad{background:#ffe2e2}.ys{display:block;margin-top:8px;font:400 14px var(--caps);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.out .pen{margin:0 0 2px}
+.out{border:3px solid var(--ink);border-radius:12px;padding:12px}.out{background:#fffbea;transition:background-color .35s ease,border-color .35s ease}.out.good{background:#e6f9c4}.out.bad{background:#ffe2e2}.calc{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin:10px 0 2px;font-size:14px}.calc dt{color:var(--soft)}.calc dd{margin:0;font:400 19px/1.1 var(--num);text-align:right}
+.ys{display:block;margin-top:8px;font:400 14px var(--caps);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}.out .pen{margin:0 0 2px}
 .pen{transition:color .3s}.pen.ouch{color:#b3122e}
 .out small{display:block;font:400 22px/1.05 var(--caps);text-transform:uppercase}.out em{display:block;font-style:italic;font-weight:400;font-size:15px;color:var(--soft);margin-top:4px}
 .pen{font:400 44px/1 var(--num);margin:6px 0}
@@ -254,7 +255,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 
 <dialog id="howto" aria-labelledby="howtoH"><div class="hw"><button class="x" id="howtoX" type="button" aria-label="Close">✕</button>
 <h2 id="howtoH">How scoring works</h2>
-<p class="lead"><b>Lowest score wins.</b> For each prediction, slide your odds from 0 to 100%. The closer you are to what actually happens, the smaller your penalty. Try it:</p>
+<p class="lead">The closer you are to what actually happens, the smaller your penalty.</p>
 <div class="demo" data-demo></div>
 <div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full rules</a></div>
 </div></dialog>
@@ -513,19 +514,19 @@ $("load").addEventListener("click",()=>{if(live.players.length&&!confirm("Replac
 const becomeAdmin=()=>{if(admin)return;admin=true;saveOrg()};
 // routing: nothing but the player select until a name is chosen
 const pen=(p,y)=>((p/100-y)**2),f2=x=>(Math.round(x*1e4)/1e4).toFixed(2);
-const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3><p>Resolves YES if, before September 1, 2027, seven days pass in a row with no mention of AI by Emily, as verified by friends.</p></div>
+const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">EXAMPLE</span><h3>Emily goes a full week without mentioning AI</h3></div>
 <div class="set"><div class="rng"><span class="drag" aria-hidden="true">👈 Drag me 👉</span><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"></div><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
 <div class="outs">
-<div class="out yes"><small>If Emily pulls it off</small><span class="ys">Your score</span><div class="pen dy"></div><em>Good for her!</em><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div><div class="bar"><i class="by"></i></div><div class="math my"></div></div>
-<div class="out no"><small>If she doesn't</small><span class="ys">Your score</span><div class="pen dno"></div><em>Not shocking ❤️</em><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div><div class="bar"><i class="bn"></i></div><div class="math mn"></div></div>
-</div><p class="soft dtip"></p>`;
+<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><dl class="calc"><dt>You predicted</dt><dd class="yp"></dd><dt>True outcome</dt><dd>100%</dd></dl><div class="math my"></div><span class="ys">Your score</span><div class="pen dy"></div><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div></div>
+<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><dl class="calc"><dt>You predicted</dt><dd class="np"></dd><dt>True outcome</dt><dd>0%</dd></dl><div class="math mn"></div><span class="ys">Your score</span><div class="pen dno"></div><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div></div>
+</div>`;
 for(const box of document.querySelectorAll("[data-demo]")){box.innerHTML=DEMO;const q=c=>box.querySelector("."+c);
 const demo=()=>{const p=+q("dr").value;q("dn").value=p;const a=pen(p,1),b=pen(p,0);
 q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
 const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",v>.25)};tone(q("yes"),a);tone(q("no"),b);q("dy").classList.toggle("ouch",a>=.5);q("dno").classList.toggle("ouch",b>=.5);
-q("by").style.width=a*100+"%";q("bn").style.width=b*100+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
-q("dtip").textContent=p===50?"50% costs 0.25 either way, the same as skipping.":p>50?`You're betting she does it. Right costs ${f2(a)}, wrong costs ${f2(b)}.`:`You're betting she doesn't. Right costs ${f2(b)}, wrong costs ${f2(a)}.`};
+q("yp").textContent=q("np").textContent=p+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
+};
 q("dr").addEventListener("input",()=>{box.classList.add("touched");demo()});demo()}
 $("cheat").innerHTML=[0,10,30,50,70,90,100].map(p=>`<tr><td>${p}%</td><td class="r">${f2(pen(p,1))}</td><td class="r">${f2(pen(p,0))}</td></tr>`).join("");
 const go=()=>{let h=location.hash.slice(1);if(h==="organizer")becomeAdmin();if(!["picks","standings","rules","organizer"].includes(h))h="picks";
