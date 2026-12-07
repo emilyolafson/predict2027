@@ -5,6 +5,9 @@
  * organizer's own Google account, and sends from the organizer's Gmail.
  * Player emails stay in a private "Emails" tab of the Sheet:
  *   column A = name exactly as picked on the site, column B = email.
+ * Players who aren't on the list can type an optional email on the site. It
+ * lands in the form's Email column, and this script copies it into the Emails
+ * tab so later submissions from any device get a copy too.
  * Nothing here goes to the website or GitHub.
  *
  * Setup: add a trigger for sendPicksEmail, event source "From spreadsheet",
@@ -22,7 +25,9 @@ function sendPicksEmail(e) {
   const readable = String((v["Readable picks"] || [""])[0]);
   if (!name) return;
 
-  const email = lookupEmail(ss, name);
+  const typed = String((v["Email"] || v["Email Address"] || [""])[0]).trim();
+  if (typed) saveEmail(ss, name, typed);
+  const email = typed || lookupEmail(ss, name);
   if (!email) {
     // Tell the organizer so they can add the person to the Emails tab.
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
@@ -61,6 +66,19 @@ function sendPicksEmail(e) {
     "\n\nStandings: " + SITE + "#standings\n";
 
   MailApp.sendEmail(email, "Your AI 2027 picks", body);
+}
+
+function saveEmail(ss, name, email) {
+  const sh = ss.getSheetByName(EMAILS_TAB) || ss.insertSheet(EMAILS_TAB);
+  const rows = sh.getDataRange().getValues();
+  const want = name.toLowerCase();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toLowerCase() === want) {
+      sh.getRange(i + 1, 2).setValue(email);
+      return;
+    }
+  }
+  sh.appendRow([name, email]);
 }
 
 function lookupEmail(ss, name) {

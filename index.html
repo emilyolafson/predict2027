@@ -156,6 +156,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .rcpt{margin:12px 0 4px;border:2px solid var(--ink);border-radius:10px;background:#fff}.rcpt summary{cursor:pointer;padding:8px 12px;font:400 20px var(--caps);text-transform:uppercase}.rcpt ol{list-style:none;margin:0;padding:0 12px 8px;max-height:320px;overflow:auto}.rcpt li{display:flex;gap:10px;justify-content:space-between;padding:5px 0;border-top:1px solid #0001;font-size:14px}.rcpt li b{font:400 18px var(--num);white-space:nowrap}.rcpt li.blank b{color:var(--soft);font-size:15px}.rcpt li.sub{padding-left:14px}.rcptBtn{margin-top:8px}
 .prior{margin:4px 0 14px;padding:8px 12px;border:2px dashed var(--ink);border-radius:10px;background:#fffbea;font-size:14px}
 .pw{margin:6px 0 0;font-size:13px;color:var(--soft)}.pw b{font:400 17px var(--num);color:var(--ink)}.pw b.ouch{color:#b3122e}.pw i{font-style:normal;color:#e0337d;font-weight:600}
+.emailBox{margin:0}.emailBox input{width:100%;font:inherit;font-size:17px;min-height:52px;padding:10px 18px;border:4px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 6px 0 var(--ink)}.emailBox input:focus{outline:0;box-shadow:0 6px 0 var(--ink),0 0 0 6px var(--lime)}.emailBox small{margin-top:10px}.emailBox small{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
 .vd{font-size:13px;line-height:1.3;color:var(--soft)}
 .outs{grid-auto-rows:auto}.out{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start}.out .calc{grid-template-columns:minmax(0,1fr) max-content}.out .calc dd{white-space:nowrap}
 @media (max-width:560px){.out .calc{font-size:12.5px;gap:0 6px}.out .calc dd{font-size:16px}}
@@ -266,7 +267,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <form id="startForm" class="select-card" novalidate>
  <div class="kicker">PLAYER SELECT</div>
  <label for="who-sel"><h2>Who are <span>you?</span></h2></label>
- <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden><button class="btn go enter" type="submit">ENTER ▶</button></div>
+ <div class="pick-row"><select id="who-sel"></select><input id="who-new" type="text" maxlength="40" placeholder="Type your name" aria-label="Your name" hidden> <div id="emailBox" class="emailBox" hidden><input id="who-email" type="email" maxlength="100" placeholder="Email (optional)" aria-label="Email (optional)" autocomplete="email"><small>Optional. Add it and I'll email you a copy of your picks each time you submit. Only I see it; it's never shown on the site.</small></div><button class="btn go enter" type="submit">ENTER ▶</button></div>
  <p id="payNote" class="pay" hidden>Welcome! Please send me $5 when you submit: Venmo <b>@Emily-Olafson-1</b></p>
  <p id="startMsg" role="status"></p>
 </form></div></section>
@@ -329,7 +330,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 </div></details>
 <details><summary>Can I get a copy of my predictions?</summary><div class="ans">
 <p>Yes. As soon as you submit, you'll get an email with a copy of your picks. Submit again and you'll get a fresh copy. The page also shows your picks right after you submit, with a button to copy them.</p>
-<p>This site never asks for your email. I keep the list matching names to emails in my own private Google account, not on the website or GitHub.</p>
+<p>If you're on the name list, I already have your email. If you're not, you can add one (optional) when you enter your name. Either way, emails only go to my own private Google account and are never shown on the website or GitHub.</p>
 </div></details>
 <details><summary>Will everyone see what I predicted?</summary><div class="ans">
 <p>Unless anyone objects, I'll share some level of detail about what everyone predicted. If you'd rather keep yours private, just tell me.</p>
@@ -413,7 +414,7 @@ const NAMES=["Ash","Ashley A","Beth O","Colin","Emily","Farshid","Jimbo","JujBot
 const clean=(e)=>{if(!e||typeof e.n!=="string"||!e.n.trim()||typeof e.o!=="object"||!e.o)return null;const o={};for(const id of ids)if(ok(e.o[id]))o[id]=Math.round(e.o[id]);return{n:e.n.trim().slice(0,40),o}};
 const cleanDates=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(typeof o[id]==="string"&&/^\d{4}-\d\d-\d\d$/.test(o[id]))r[id]=o[id];return r};
 const cleanOut=o=>{const r={};if(o&&typeof o==="object")for(const id of ids)if(o[id]===0||o[id]===1)r[id]=o[id];return r};
-let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),o:clean({n:"x",o:d.o}).o}}catch{}
+let draft={n:"",o:{}};try{const d=JSON.parse(localStorage.getItem("ai27"));if(d&&d.o)draft={n:d.who?String(d.n||"").slice(0,40):"",who:!!d.who,owner:typeof d.owner==="string"?d.owner:(d.who?String(d.n||""):""),o:clean({n:"x",o:d.o}).o,sent:typeof d.sent==="string"?d.sent:undefined,sentOk:!!d.sentOk||(typeof d.sent==="string"&&d.sent!==""),email:typeof d.email==="string"?d.email.slice(0,100):""}}catch{}
 const keep=()=>{try{localStorage.setItem("ai27",JSON.stringify(draft))}catch{}};
 // Organizer state lives only in this browser; the public site reads results.json.
 let admin=false,org={entries:[],outcomes:{},dates:{}},live={players:[],outcomes:{},dates:{}},board=null,outcomes={},dates={};
@@ -440,10 +441,10 @@ const JACKET=`<svg class="jk m-sway" viewBox="0 0 120 120" aria-hidden="true"><d
 const sprite=(key,cls="")=>key==="q4"?CAR:key==="q8"?JACKET:ART[key]?`<img class="m-${ART[key][1]} ${cls}" src="${artUrl(key)}" alt="" loading="lazy" decoding="async">`:"";
 
 // header: pot + countdown
-const potPlayers=()=>Math.max(NAMES.length,(live.players||[]).length);
-const countUp=(el,to)=>{if(reduce){el.textContent="$"+to;return}let n=0;const t=setInterval(()=>{n=Math.min(to,n+Math.ceil(to/18));el.textContent="$"+n;if(n>=to)clearInterval(t)},45)};
+const potPlayers=()=>Math.max(NAMES.length+EXTRA.length,(live.players||[]).length);
+const countUp=(el,to)=>{clearInterval(el._t);if(reduce){el.textContent="$"+to;return}let n=0;const t=el._t=setInterval(()=>{n=Math.min(to,n+Math.ceil(to/18));el.textContent="$"+n;if(n>=to)clearInterval(t)},45)};
 const tick=()=>{const ms=CLOSE-Date.now();if(ms<=0){$("closeLbl").textContent="Entries";$("clock").textContent="CLOSED";return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=n=>String(n).padStart(2,"0");$("clock").textContent=`${d}D ${p(h)}:${p(m)}:${p(s)}`};
-tick();setInterval(tick,1000);countUp($("pot"),BUY_IN*potPlayers());
+tick();setInterval(tick,1000);
 
 // player select: floating sprites around the card
 $("floaties").innerHTML=[["q3b","6%","10%"],["q5","82%","8%"],["q1","3%","70%"],["q19","87%","66%"],["q12","72%","86%"],["q25","16%","88%"]].map(([k,x,y],i)=>`<div class="floaty" style="left:${x};top:${y};animation:bob ${2+i*.3}s ease-in-out ${i*.2}s infinite">${sprite(k)}</div>`).join("");
@@ -465,11 +466,11 @@ $("receipt").innerHTML=`<details class="rcpt"><summary>Your picks, as submitted 
 $("rcptCopy").onclick=async e=>{const t=`My AI 2027 picks (${draft.n}, ${d})\n`+rows.map(r=>`#${r.n} ${r.h}: ${r.v||"blank (50%)"}`).join("\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied ✓"}catch{e.target.textContent="Couldn't copy"}}};
 // Who has submitted, from a published tab of the Sheet that lists only names and times (no picks, no emails).
 const SUBMITTED_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2R54CnD2irm4MVrE747fr2u-SiQ-KDh-rCM3t5-HusyR2FSlO3fc1sG1yrCVkAukqIAIW8l19Kd9/pub?gid=1595550472&single=true&output=csv";let prior=null;
-const checkPrior=async()=>{prior=null;$("prior").hidden=true;if(!SUBMITTED_CSV||!named())return;try{const t=await(await fetch(SUBMITTED_CSV+"&x="+Date.now())).text();const me=draft.n.trim().toLowerCase();
-for(const line of t.split(/\r?\n/).slice(1)){const m=line.match(/^"?(.*?)"?,"?(\d{4})-(\d\d)-(\d\d)/);if(m&&m[1].trim().toLowerCase()===me){prior=new Date(+m[2],m[3]-1,+m[4]);break}}}catch{}
-if(prior&&!draft.sent){$("prior").innerHTML=`You already submitted on <b>${prior.toLocaleDateString([], {month:"short",day:"numeric"})}</b> from another browser or device. Your picks aren't saved on this one, so if you submit here, these picks replace your earlier ones.`;$("prior").hidden=false}tally()};
+let subP=null;const getSubmitted=()=>subP||(subP=(async()=>{if(!SUBMITTED_CSV)return[];try{const t=await(await fetch(SUBMITTED_CSV+"&x="+Date.now())).text();const out=[];for(const line of t.split(/\r?\n/).slice(1)){const m=line.match(/^"?(.*?)"?,"?(\d{4})-(\d\d)-(\d\d)/);if(m&&m[1].trim())out.push({n:m[1].trim().replace(/""/g,'"'),d:new Date(+m[2],m[3]-1,+m[4])})}return out}catch{return[]}})());
+const checkPrior=async()=>{prior=null;$("prior").hidden=true;if(!named())return;const me=draft.n.trim().toLowerCase();for(const r of await getSubmitted())if(r.n.toLowerCase()===me){prior=r.d;break}
+if(prior&&!draft.sentOk){$("prior").innerHTML=`You already submitted on <b>${prior.toLocaleDateString([], {month:"short",day:"numeric"})}</b> from another browser or device. Your picks aren't saved on this one, so if you submit here, these picks replace your earlier ones.`;$("prior").hidden=false}tally()};
 const readable=o=>ids.filter(i=>ok(o[i])).map(i=>i.toUpperCase()+"="+o[i]).join("; ");
-const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length+" picked";const st=$("sstat"),cur=readable(draft.o);if(!draft.sent){st.textContent=prior?"Already in ✓":"Not submitted yet";st.className=prior?"yes":"no"}else if(draft.sent!==cur){st.textContent="Changes not submitted";st.className="no"}else{st.textContent="Submitted ✓";st.className="yes"}[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
+const tally=()=>{const c=ids.filter(i=>ok(draft.o[i])).length;$("count").textContent=String(c).padStart(2,"0")+"/"+ids.length+" picked";const st=$("sstat"),cur=readable(draft.o);if(!draft.sentOk){st.textContent=prior?"Already in ✓":"Not submitted yet";st.className=prior?"yes":"no"}else if(draft.sent!==cur){st.textContent="Changes not submitted";st.className="no"}else{st.textContent="Submitted ✓";st.className="yes"}[...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<c))};
 const put=(id,v)=>{if(v===null)delete draft.o[id];else draft.o[id]=v;keep();paint(id);tally();$("codeOut").hidden=true;const q=$(id);q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")};
 for(const id of ids){paint(id);
 $(id+"r").addEventListener("input",e=>put(id,+e.target.value));
@@ -479,11 +480,15 @@ $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
 const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>";checkPrior()};
-const OTHER="__other";$("who-sel").innerHTML='<option value="">Choose your name…</option>'+NAMES.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;
-$("who-sel").addEventListener("change",()=>{const o=$("who-sel").value===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;if(o)$("who-new").focus();$("startMsg").textContent=""});
+const OTHER="__other";let EXTRA=[];const listed=n=>[...NAMES,...EXTRA].some(x=>x.toLowerCase()===String(n).trim().toLowerCase());
+const fillNames=()=>{const sel=$("who-sel"),cur=sel.value,all=[...NAMES,...EXTRA].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));sel.innerHTML='<option value="">Choose your name…</option>'+all.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;if(cur)sel.value=cur};fillNames();
+countUp($("pot"),BUY_IN*potPlayers());
+getSubmitted().then(rows=>{EXTRA=[...new Set(rows.map(r=>r.n))].filter(n=>!/^🤖/.test(n)&&!NAMES.some(x=>x.toLowerCase()===n.toLowerCase()));if(EXTRA.length){fillNames();countUp($("pot"),BUY_IN*potPlayers())}});
+$("who-sel").addEventListener("change",()=>{const v=$("who-sel").value,o=v===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;$("emailBox").hidden=!(o||EXTRA.includes(v));if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
-if(draft.owner&&draft.owner!==n){draft.o={};ids.forEach(paint);tally()}draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();toTop();openHowto()});
+const em=$("emailBox").hidden?"":$("who-email").value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("startMsg").textContent="That email doesn't look right. Fix it or leave it blank.";$("who-email").focus();return}
+if(draft.owner&&draft.owner!==n){draft.o={};draft.sent=undefined;draft.sentOk=false;ids.forEach(paint);tally()}if(!$("emailBox").hidden)draft.email=em;else if(draft.owner!==n)draft.email="";draft.owner=n;draft.n=n;draft.who=true;keep();$("startMsg").textContent="";greet();$("codeOut").hidden=true;if(location.hash&&location.hash!=="#picks")location.hash="picks";else go();toTop();openHowto()});
 let jumpTo=null;
 const toTop=()=>{const land=()=>{if(jumpTo){$(jumpTo).scrollIntoView({block:"start"})}else scrollTo(0,0)};land();requestAnimationFrame(()=>{land();setTimeout(land,80)})};
 const openHowto=()=>{document.documentElement.classList.add("modal-open");const d=$("howto");d.showModal();d.scrollTop=0;$("howtoGo").focus({preventScroll:true})};
@@ -504,8 +509,8 @@ const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfqqDNRPQOR0rBifr8aYi-CgrQA
 const confetti=()=>{if(reduce)return;const box=document.createElement("div");box.className="confetti";const cols=["#b6f22a","#ff4f9a","#3d6dff","#ffd23f","#15171f"];
 box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.4}s"></i>`).join("");document.body.append(box);setTimeout(()=>box.remove(),2400)};
 $("copy").addEventListener("click",async()=>{if(!named())return;const c=enc({n:draft.n.trim(),o:draft.o}),left=ids.filter(i=>!ok(draft.o[i])).length;
-const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});
-const again=!!draft.sent||!!prior;let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent=(again?"Picks updated, ":"You're in, ")+draft.n+"!";draft.sent=readable(draft.o);keep();receipt();$("prior").hidden=true;$("codeMsg").textContent=(again?"This replaces your earlier submission.":"Your picks are saved.")+(left?" You left "+left+" blank; those count as 50%.":"")+(NAMES.includes(draft.n.trim())?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
+const b=$("copy");b.disabled=true;b.textContent="SENDING…";const body=new URLSearchParams({[F.n]:draft.n.trim(),[F.o]:c,[F.r]:readable(draft.o)});if(draft.email)body.set("emailAddress",draft.email);
+const again=!!draft.sentOk||!!prior;let good=true;try{await fetch(FORM,{method:"POST",mode:"no-cors",body});$("codeHead").textContent=(again?"Picks updated, ":"You're in, ")+draft.n+"!";draft.sent=readable(draft.o);draft.sentOk=true;keep();receipt();$("prior").hidden=true;$("codeMsg").textContent=(again?"This replaces your earlier submission.":"Your picks are saved.")+(left?" You left "+left+" blank; those count as 50%.":"")+(listed(draft.n)?"":" Don't forget to send me $5 on Venmo: @Emily-Olafson-1.")}
 catch{good=false;$("codeHead").textContent="That didn't go through";$("codeMsg").textContent="Check your connection and press Submit picks again."}
 b.disabled=false;b.textContent="SUBMIT PICKS ▶";$("codeOut").hidden=false;$("codeOut").scrollIntoView({block:"center"});tally();if(good)confetti()});
 // scoring
