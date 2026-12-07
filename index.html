@@ -153,7 +153,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @keyframes thumbpulse{0%,100%{box-shadow:0 0 0 0 #b6f22a00}50%{box-shadow:0 0 0 8px #b6f22a88}}
 .ends2{display:flex;justify-content:space-between;gap:10px;margin:4px 82px 0 0;font-size:13px;color:var(--soft)}.ends2 b{font:400 18px var(--num);color:var(--ink);margin-right:4px}.ends2 span:last-child{text-align:right}
 #howto .hw{position:relative}#howto .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:3px solid var(--ink);border-radius:10px;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
-#howto .hwbtns{margin:0 0 14px}#howto .lead{margin:0 0 10px;font-size:16px}#howto .demo{margin:0}
+.vd{font-size:13px;line-height:1.3;color:var(--soft);min-height:2.6em}
+#howto .hw{padding:14px 20px 16px}#howto h2{margin:2px 0 6px}#howto .lead{margin:0 0 8px}#howto .demo{padding:12px 14px}#howto .exq{margin-bottom:6px}#howto .exq h3{margin:6px 0 0}#howto .outs{margin-top:8px;gap:10px}#howto .out{padding:8px 12px}#howto .calc{margin:6px 0 0}#howto .ys{margin-top:4px}#howto .pen{font-size:36px;margin:2px 0}#howto .slot{height:26px;margin:0}#howto .ends2{margin-top:2px}
+#howto .hwbtns{margin:0 0 10px}#howto .lead{margin:0 0 10px;font-size:16px}#howto .demo{margin:0}
 .slot{position:relative;height:30px;margin:2px 0 4px}.out .perfect{position:absolute;left:0;top:2px;display:inline-block;width:max-content;max-width:100%;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1);animation:none}.out .perfect.on{opacity:1;transform:none;animation:wobble 2.4s ease-in-out .5s infinite}
 @media (max-width:560px){.out small{font-size:17px}.outs{grid-template-columns:1fr 1fr!important;gap:8px}.out{padding:10px}.out em{font-size:13px;font-weight:400}.pen{font-size:36px}.math{font-size:14px}.exq p{font-size:13px}.out .perfect{font-size:14px;max-width:100%}}
 .fn{font-size:13px;color:var(--soft);margin:-4px 0 8px}
@@ -266,8 +268,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 
 <dialog id="howto" aria-labelledby="howtoH"><div class="hw"><button class="x" id="howtoX" type="button" aria-label="Close">✕</button>
 <h2 id="howtoH">How scoring works</h2>
-<p class="golf">⛳ It's like golf: lower is better.</p>
-<p class="lead">The closer you are to what actually happens, the smaller your penalty.</p>
+<p class="lead">The closer you are to what actually happens, the smaller your penalty. <b>⛳ Like golf, lower is better.</b></p>
 <div class="hwbtns"><button class="btn go" id="howtoGo" type="button">GOT IT, LET'S GO ▶</button><a href="#rules" id="howtoRules">Full FAQ</a></div>
 <div class="demo" data-demo></div>
 
@@ -549,12 +550,12 @@ const DEMO=`<div class="exq"><span class="bonus" style="background:var(--ink)">E
 <div class="set"><div class="rng"><span class="drag" aria-hidden="true">👈 Drag me 👉</span><input type="range" class="dr" min="0" max="100" value="70" aria-label="Your odds that Emily goes a week without mentioning AI"></div><label class="read"><output class="dn">70</output><span>%</span></label></div>
 <div class="ends2"><span><b>0%</b> No chance</span><span><b>100%</b> She can definitely do it</span></div>
 <div class="outs">
-<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><dl class="calc"><dt>Your odds</dt><dd class="yp"></dd><dt>True outcome</dt><dd>100%</dd></dl><div class="math my"></div><span class="ys">Your score</span><div class="pen dy"></div><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div></div>
-<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><dl class="calc"><dt>Your odds</dt><dd class="np"></dd><dt>True outcome</dt><dd>0%</dd></dl><div class="math mn"></div><span class="ys">Your score</span><div class="pen dno"></div><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div></div>
+<div class="out yes"><small>If Emily pulls it off</small><em>Good for her!</em><dl class="calc"><dt>Your odds</dt><dd class="yp"></dd><dt>True outcome</dt><dd>100%</dd></dl><div class="math my"></div><span class="ys">Your score</span><div class="pen dy"></div><div class="vd vy"></div><div class="slot"><span class="perfect py">⭐ Perfect score</span><span class="perfect worst wy">💀 Worst score</span></div></div>
+<div class="out no"><small>If she doesn't</small><em>Not shocking ❤️</em><dl class="calc"><dt>Your odds</dt><dd class="np"></dd><dt>True outcome</dt><dd>0%</dd></dl><div class="math mn"></div><span class="ys">Your score</span><div class="pen dno"></div><div class="vd vn"></div><div class="slot"><span class="perfect pn">⭐ Perfect score</span><span class="perfect worst wn">💀 Worst score</span></div></div>
 </div>`;
 for(const box of document.querySelectorAll("[data-demo]")){box.innerHTML=DEMO;const q=c=>box.querySelector("."+c);
 const demo=()=>{const p=+q("dr").value;q("dn").value=p;const a=pen(p,1),b=pen(p,0);
-q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
+const vd=v=>v===0?"The best you can do!":v<.25?"👍 Low is good: you beat a 50/50 guess (0.25)":v===.25?"Same as a 50/50 guess":v<1?"👎 Higher is worse: above a 50/50 guess (0.25)":"The worst you can do";q("vy").textContent=vd(a);q("vn").textContent=vd(b);q("dy").textContent=f2(a);q("dno").textContent=f2(b);q("py").classList.toggle("on",p===100);q("pn").classList.toggle("on",p===0);q("wy").classList.toggle("on",p===0);q("wn").classList.toggle("on",p===100);
 const tone=(el,v)=>{el.classList.toggle("good",v<.25);el.classList.toggle("bad",v>.25)};tone(q("yes"),a);tone(q("no"),b);q("dy").classList.toggle("ouch",a>=.5);q("dno").classList.toggle("ouch",b>=.5);
 q("yp").textContent=q("np").textContent=p+"%";q("my").textContent=`(1 − ${f2(p/100)})² = ${f2(a)}`;q("mn").textContent=`(0 − ${f2(p/100)})² = ${f2(b)}`;
 };
