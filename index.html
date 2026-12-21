@@ -484,10 +484,12 @@ $(id+"n").addEventListener("blur",()=>setTimeout(()=>paint(id)));
 $(id+"c").addEventListener("click",()=>put(id,null))}
 tally();
 const greet=()=>{$("welcome").innerHTML='Welcome, <span class="nm">'+esc(draft.n)+"</span>";checkPrior()};
+// Chatbot players: a 🤖 prefix, or a model name like "GPT-6", "Claude Opus 5.5", "Gemini 3", "Grok 5".
+const isBot=n=>/^\s*(🤖|(chat)?gpt[\s-]|claude |gemini |grok |llama |deepseek |mistral )/i.test(String(n));
 const OTHER="__other";let EXTRA=[];const listed=n=>[...NAMES,...EXTRA].some(x=>x.toLowerCase()===String(n).trim().toLowerCase());
 const fillNames=()=>{const sel=$("who-sel"),cur=sel.value,all=[...NAMES,...EXTRA].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));sel.innerHTML='<option value="">Choose your name…</option>'+all.map(n=>`<option>${esc(n)}</option>`).join("")+`<option value="${OTHER}">I'm not on the list</option>`;if(cur)sel.value=cur};fillNames();
 $("pot").textContent="$…";
-getSubmitted().then(rows=>{EXTRA=[...new Set(rows.map(r=>r.n))].filter(n=>!/^🤖/.test(n)&&!NAMES.some(x=>x.toLowerCase()===n.toLowerCase()));if(EXTRA.length)fillNames();if(PAID===null)$("pot").textContent="$"+BUY_IN*NAMES.length;else countUp($("pot"),BUY_IN*potPlayers())});
+getSubmitted().then(rows=>{EXTRA=[...new Set(rows.map(r=>r.n))].filter(n=>!isBot(n)&&!NAMES.some(x=>x.toLowerCase()===n.toLowerCase()));if(EXTRA.length)fillNames();if(PAID===null)$("pot").textContent="$"+BUY_IN*NAMES.length;else countUp($("pot"),BUY_IN*potPlayers())});
 $("who-sel").addEventListener("change",()=>{const v=$("who-sel").value,o=v===OTHER;$("who-new").hidden=!o;$("payNote").hidden=!o;$("emailBox").hidden=!(o||(EXTRA.includes(v)&&!HASEMAIL.has(v.toLowerCase())));if(o)$("who-new").focus();$("startMsg").textContent=""});
 $("startForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who-sel").value,n=(v===OTHER?$("who-new").value:v).trim().slice(0,40);
 if(!n){$("startMsg").textContent=v===OTHER?"Type your name.":"Pick your name from the list.";(v===OTHER?$("who-new"):$("who-sel")).focus();return}
@@ -541,7 +543,7 @@ ends.sort((a,b)=>a.py-b.py);for(let i=1;i<ends.length;i++)ends[i].ay=Math.max(en
 const ax=nx+26;for(const{s,py,ay}of ends)avs+=`<g class="av"><path d="M${nx} ${py}L${ax-14} ${ay}" stroke="${s.c}" stroke-width="2.5" fill="none"/><circle cx="${ax}" cy="${ay}" r="14" fill="${s.c}" stroke="#15171f" stroke-width="3"/><text class="avt" x="${ax}" y="${ay+1}">${esc(ini(s.n))}</text><text x="${ax+20}" y="${ay+5}" style="fill:#15171f;font-size:17px">${esc(s.n)}</text></g>`;
 $("race").innerHTML=(example?'<span class="ex">Example</span>':"")+`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Penalty over time for each player">${g}${lines}${avs}</svg>`+(example?'<p class="soft" style="margin:4px 8px">This is what the race will look like. Real lines start when the first prediction resolves.</p>':"");
 return series};
-const isAI=n=>/^🤖/.test(n),ini=n=>isAI(n)?"🤖":n.replace(/^Player /,"")[0].toUpperCase();
+const isAI=n=>isBot(n),ini=n=>isAI(n)?"🤖":n.replace(/^Player /,"")[0].toUpperCase();
 const drawBoard=(ps,outs,dates,example)=>{let h=0;const rows=ps.map((p,i)=>({...p,c:PAL[i%PAL.length],s:scoreAt(p.o,outs,dates,null)})).sort((a,b)=>(a.s??9)-(b.s??9)||a.n.localeCompare(b.n));
 $("board").innerHTML=`<ol class="lb">${rows.map((r,i)=>{const pr=!isAI(r.n)&&h<3?h++:-1;return`<li${isAI(r.n)?' class="ai"':""}><span class="pl">${pr>=0?["🥇","🥈","🥉"][pr]:i+1}</span><span class="ini" style="background:${r.c}">${esc(ini(r.n))}</span><span class="nm2">${esc(r.n)}${pr>=0&&!example?`<span class="pz">${[60,30,10][pr]}% of pot</span>`:isAI(r.n)&&!example?'<span class="pz">Chatbot · no prize</span>':""}</span><span class="pts">${r.s==null?"--":r.s.toFixed(3)}</span></li>`}).join("")}</ol>`};
 const drawSt=()=>{const ps=(board&&Array.isArray(board.players)?board.players:[]).map(clean).filter(Boolean),done=ids.filter(i=>outcomes[i]===0||outcomes[i]===1).length;
